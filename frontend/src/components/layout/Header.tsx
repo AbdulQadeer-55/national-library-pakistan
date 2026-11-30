@@ -1,7 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Search, Menu, X, ChevronDown, ArrowRight } from 'lucide-react'
-import { navigation, pageLinks } from '@/data/navigation'
+import {
+  Search,
+  Menu,
+  X,
+  ChevronDown,
+  ArrowRight,
+  BookOpen,
+  Contact,
+} from 'lucide-react'
+import { navigation } from '@/data/navigation'
+import { searchPages } from '@/data/search'
 
 export default function Header() {
   const [active, setActive] = useState<number | null>(null)
@@ -10,42 +19,265 @@ export default function Header() {
   const [query, setQuery] = useState('')
   const header = useRef<HTMLElement>(null)
   const triggers = useRef<(HTMLButtonElement | null)[]>([])
+  const searchTrigger = useRef<HTMLButtonElement>(null)
+  const mobileTrigger = useRef<HTMLButtonElement>(null)
+  const searchInput = useRef<HTMLInputElement>(null)
   const location = useLocation()
-  useEffect(() => { setActive(null); setMobile(false); setSearchOpen(false) }, [location.pathname])
+  function reset() {
+    setActive(null)
+    setMobile(false)
+    setSearchOpen(false)
+  }
+  function closeMenu() {
+    if (active !== null) triggers.current[active]?.focus()
+    setActive(null)
+  }
   useEffect(() => {
-    function outside(event: PointerEvent) {
-      if (!header.current?.contains(event.target as Node)) { setActive(null); setSearchOpen(false); setMobile(false) }
+    setActive(null)
+    setMobile(false)
+    setSearchOpen(false)
+  }, [location.pathname])
+  useEffect(() => {
+    function outside(e: PointerEvent) {
+      if (!header.current?.contains(e.target as Node)) {
+        setActive(null)
+        setMobile(false)
+        setSearchOpen(false)
+      }
     }
     document.addEventListener('pointerdown', outside)
     return () => document.removeEventListener('pointerdown', outside)
   }, [])
-  const results = query.trim() ? pageLinks.filter(([name]) => name.toLowerCase().includes(query.trim().toLowerCase())) : []
+  useEffect(() => {
+    if (searchOpen) searchInput.current?.focus()
+  }, [searchOpen])
+  const normalized = query.trim().toLowerCase()
+  const results = searchPages(query)
+  const currentGroup = navigation.findIndex((group) =>
+    group.links.some(
+      ([, path]) =>
+        location.pathname === path || location.pathname.startsWith(path + '/'),
+    ),
+  )
   return (
-    <header ref={header} className="nlp-header" onKeyDown={event => {
-      if (event.key === 'Escape') { if (active !== null) triggers.current[active]?.focus(); setActive(null); setSearchOpen(false); setMobile(false) }
-    }}>
-      <a className="sr-only focus:not-sr-only" href="#main-content" onClick={event => { event.preventDefault(); document.getElementById('main-content')?.focus() }}>Skip to content</a>
-      <div className="nlp-utility"><div className="site-container flex flex-wrap justify-between items-center gap-3 py-2"><span>Government of Pakistan</span><div className="flex gap-6"><Link to="/contact">Contact</Link><Link to="/catalogue">Catalogue</Link></div></div></div>
-      <div className="site-container nlp-brand-row">
-        <Link to="/" className="nlp-brand" onClick={() => {setActive(null);setMobile(false);setSearchOpen(false)}}>
-          <img src="/images/emblem.jpg" alt="Government of Pakistan emblem" width="68" height="72" />
-          <span><strong>National Library<br className="sm:hidden"/> of Pakistan</strong><small>National Heritage & Culture Division</small></span>
-        </Link>
-        <div className="flex items-center gap-4">
-          <button type="button" className="nlp-search-trigger" aria-expanded={searchOpen} aria-controls="site-search-panel" onClick={() => {setSearchOpen(!searchOpen);setActive(null)}}><Search size={22}/><span className="hidden sm:inline">Search website</span></button>
-          <button type="button" className="lg:hidden p-2" aria-label="Toggle navigation" aria-expanded={mobile} aria-controls="main-navigation" onClick={() => {setMobile(!mobile);setActive(null)}}>{mobile ? <X/> : <Menu/>}</button>
+    <header
+      className="kb-inspired-header"
+      ref={header}
+      onBlur={(event) => {
+        if (
+          event.relatedTarget instanceof Node &&
+          !event.currentTarget.contains(event.relatedTarget)
+        )
+          reset()
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') {
+          if (active !== null) closeMenu()
+          else if (searchOpen) {
+            setSearchOpen(false)
+            searchTrigger.current?.focus()
+          } else if (mobile) {
+            setMobile(false)
+            mobileTrigger.current?.focus()
+          }
+        }
+      }}
+    >
+      <a
+        href="#main-content"
+        className="kb-skip"
+        onClick={(e) => {
+          e.preventDefault()
+          document.getElementById('main-content')?.focus()
+        }}
+      >
+        Skip to content
+      </a>
+      <div className="kb-head-inner">
+        <div className="kb-utility">
+          <span className="kb-government">
+            Government of Pakistan · National Heritage &amp; Culture Division
+          </span>
+          <div className="kb-utility-links">
+            <Link to="/catalogue" onClick={reset}>
+              <BookOpen size={19} aria-hidden="true" />
+              Catalogue
+            </Link>
+            <Link to="/contact" onClick={reset}>
+              <Contact size={19} aria-hidden="true" />
+              Contact
+            </Link>
+            <button
+              ref={searchTrigger}
+              type="button"
+              aria-expanded={searchOpen}
+              aria-controls="kb-search-panel"
+              onClick={() => {
+                setSearchOpen(!searchOpen)
+                setActive(null)
+                setMobile(false)
+              }}
+            >
+              <Search size={21} aria-hidden="true" />
+              Search
+            </button>
+          </div>
+        </div>
+        <div className="kb-main-row">
+          <Link to="/" className="kb-brand" onClick={reset}>
+            <img
+              src={import.meta.env.BASE_URL + 'images/optimized/nlp-logo.webp'}
+              alt=""
+              width="76"
+              height="76"
+            />
+            <span>
+              <strong>
+                National Library
+                <br />
+                of Pakistan
+              </strong>
+              <small lang="ur" dir="rtl">
+                قومی کتب خانہ پاکستان
+              </small>
+            </span>
+          </Link>
+          <button
+            className="kb-mobile-toggle"
+            type="button"
+            ref={mobileTrigger}
+            aria-expanded={mobile}
+            aria-controls="kb-nav"
+            onClick={() => {
+              setMobile(!mobile)
+              setActive(null)
+              setSearchOpen(false)
+            }}
+          >
+            {mobile ? <X /> : <Menu />}
+            <span>{mobile ? 'Close' : 'Menu'}</span>
+          </button>
+          <nav
+            className={'kb-nav' + (mobile ? ' is-open' : '')}
+            id="kb-nav"
+            aria-label="Main navigation"
+          >
+            {navigation.map((group, i) => (
+              <div className="kb-nav-group" key={group.title}>
+                <button
+                  type="button"
+                  ref={(el) => {
+                    triggers.current[i] = el
+                  }}
+                  className={
+                    'kb-nav-trigger' + (currentGroup === i ? ' is-current' : '')
+                  }
+                  onKeyDown={(event) => {
+                    if (event.key === 'ArrowDown') {
+                      event.preventDefault()
+                      setActive(i)
+                      requestAnimationFrame(() =>
+                        document
+                          .querySelector<HTMLAnchorElement>(
+                            '#kb-panel-' + i + ' a',
+                          )
+                          ?.focus(),
+                      )
+                    }
+                  }}
+                  aria-expanded={active === i}
+                  aria-controls={'kb-panel-' + i}
+                  onClick={() => {
+                    setActive(active === i ? null : i)
+                    setSearchOpen(false)
+                  }}
+                >
+                  {group.title}
+                  <ChevronDown size={19} aria-hidden="true" />
+                </button>
+                <div
+                  className="kb-mega"
+                  id={'kb-panel-' + i}
+                  hidden={active !== i}
+                >
+                  <button
+                    type="button"
+                    className="kb-close"
+                    onClick={closeMenu}
+                    aria-label={'Close ' + group.title + ' menu'}
+                  >
+                    <X size={24} />
+                  </button>
+                  {group.columns.map((column) => (
+                    <section
+                      className={
+                        'kb-mega-column' +
+                        (column.featured ? ' kb-featured' : '')
+                      }
+                      key={column.heading}
+                    >
+                      <h2>{column.heading}</h2>
+                      <ul>
+                        {column.links.map(([label, path]) => (
+                          <li key={path}>
+                            <Link
+                              to={path}
+                              aria-current={
+                                location.pathname === path ? 'page' : undefined
+                              }
+                              onClick={reset}
+                            >
+                              <ArrowRight size={21} aria-hidden="true" />
+                              <span>{label}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </nav>
+        </div>
+        <div className="kb-search" id="kb-search-panel" hidden={!searchOpen}>
+          <label htmlFor="kb-query">Find a page or service</label>
+          <div className="kb-search-field">
+            <Search aria-hidden="true" size={24} />
+            <input
+              ref={searchInput}
+              id="kb-query"
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search ISBN, membership, manuscripts…"
+            />
+          </div>
+          <p aria-live="polite">
+            {normalized
+              ? `${results.length} matching pages`
+              : 'Search the website or explore the book catalogue.'}
+          </p>
+          {normalized && results.length === 0 && (
+            <p className="kb-search-empty">
+              Try a service name such as membership, ISBN, opening hours or
+              manuscripts.
+            </p>
+          )}
+          <div className="kb-search-results">
+            {results.map(([label, path]) => (
+              <Link key={path} to={path} onClick={reset}>
+                {label}
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+          <Link to="/catalogue" onClick={reset} className="kb-search-catalogue">
+            Search for books in the catalogue{' '}
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
         </div>
       </div>
-      {searchOpen && <div id="site-search-panel" className="nlp-search-panel"><div className="site-container py-6"><label htmlFor="site-query" className="block font-semibold mb-2">Find a page or service</label><input autoFocus id="site-query" className="nlp-input w-full" type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search ISBN, membership, collections..."/><div className="mt-3">{results.map(([name,path]) => <Link key={path} to={path} className="nlp-result" onClick={() => setSearchOpen(false)}>{name}<ArrowRight size={17}/></Link>)}{query.trim() && results.length===0 && <p>No matching pages.</p>}</div><Link to="/catalogue" className="underline mt-3 inline-block">Looking for a book? Search the catalogue</Link></div></div>}
-      <nav id="main-navigation" aria-label="Main navigation" className={`${mobile ? 'block' : 'hidden'} lg:block nlp-navigation`}>
-        <div className="site-container nlp-nav-row">
-          {navigation.map((group,index) => <div key={group.title} className="nlp-nav-group">
-            <button ref={node => {triggers.current[index]=node}} className={`nlp-nav-trigger ${active===index?'is-active':''}`} type="button" aria-expanded={active===index} aria-controls={`nav-panel-${index}`} onClick={() => {setActive(active===index?null:index);setSearchOpen(false)}}>{group.title}<ChevronDown size={17} className={active===index?'rotate-180':''}/></button>
-            {active===index && <div id={`nav-panel-${index}`} className="nlp-dropdown"><p className="nlp-menu-heading">{group.title}</p>{group.links.map(([title,path]) => <Link key={path} to={path} className="nlp-menu-link" onClick={() => {setActive(null);setMobile(false)}}>{title}<ArrowRight size={16}/></Link>)}</div>}
-          </div>)}
-          <Link to="/catalogue" className="nlp-catalogue-link">Catalogue <ArrowRight size={18}/></Link>
-        </div>
-      </nav>
     </header>
   )
 }

@@ -1,0 +1,21 @@
+export const developer = {
+ name: 'Abdul Qadeer',
+ designation: 'Computer Programmer (BS-17)',
+ responsibility: 'IT Section Incharge',
+ organization: 'National Library of Pakistan',
+ experience: '3+ years',
+ email: 'programmer@nlp.gov.pk',
+ linkedin: 'https://linkedin.com/in/abdulqadeer99',
+ github: 'https://github.com/AbdulQadeer-55',
+ skills: ['Generative & Agentic AI','Machine Learning','Full-Stack Engineering','Cloud & DevOps','Cybersecurity','Data Science & Engineering','Enterprise IT Infrastructure','Intelligent Automation','Digital Transformation'],
+ competencies: [
+ ['Artificial intelligence','Generative AI, AI agents, LLMs, RAG, deep learning, NLP and computer vision'],
+ ['Software engineering','Python, TypeScript, React, Next.js, FastAPI and REST APIs'],
+ ['Cloud, DevOps & MLOps','AWS, Azure, GCP, Docker, Kubernetes, MLflow and CI/CD'],
+ ['Cybersecurity','SOC operations, IAM, incident response, security monitoring and system hardening'],
+ ['Data engineering & analytics','SQL, PostgreSQL, BigQuery, Power BI and data pipelines'],
+ ['Enterprise infrastructure','Linux, Windows Server, Active Directory, networking and firewalls'],
+ ['Intelligent automation','UiPath, workflow automation and enterprise API integration'],
+ ['Digital transformation','Government information systems, digital public services and technology modernization'],
+ ] as const,
+} as const

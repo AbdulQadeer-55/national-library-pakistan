@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #01411C;
+  --color-primary-dark: #002D13;
+  --color-secondary: #A9CDB4;
+  --color-surface: #E4EBE4;
+  --color-dark: #111111;
+
+  --font-heading: "Source Serif 4 Variable", Georgia, serif;
+  --font-body: "Source Sans 3 Variable", Arial, sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", serif;
+}
+
+:root {
+  font-family: var(--font-body);
+  background: #ffffff;
+  color: #111111;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+a, button {
+  transition: background-color 180ms ease,
+              color 180ms ease;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid #397B50;
+  outline-offset: 4px;
+}
+
+::selection {
+  background: #01411C;
+  color: white;
+}
+
+.site-container {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 80px);
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #01411C;
+  color: white;
+  padding: 14px 24px;
+  font-weight: 600;
+}
+
+.primary-button:hover {
+  background: #002D13;
+}
+
+[dir="rtl"] {
+  font-family: var(--font-urdu);
+  line-height: 2.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

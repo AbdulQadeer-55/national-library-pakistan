@@ -1,0 +1,682 @@
+/* Shared presentation for the assembled institutional pages. Feature layouts
+   remain in their own stylesheets; these tokens govern their common language. */
+:root {
+  --nlp-green: #01411c;
+  --nlp-forest: #073421;
+  --nlp-sage: #a9cdb4;
+  --nlp-mint: #dcebe0;
+  --nlp-paper: #faf9f5;
+  --nlp-white: #fff;
+  --nlp-ink: #14271d;
+  --nlp-muted: #526259;
+  --nlp-border: #cbdacf;
+  --nlp-control-border: #718477;
+  --nlp-error: #8b341a;
+  --nlp-space-1: 0.5rem;
+  --nlp-space-2: 1rem;
+  --nlp-space-3: 1.5rem;
+  --nlp-space-4: 2rem;
+  --nlp-section: clamp(2.5rem, 5vw, 4.5rem);
+  --nlp-gutter: clamp(1.25rem, 4vw, 4rem);
+  --nlp-body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  --nlp-caption: 0.875rem;
+  --nlp-h1: clamp(2.25rem, 1.65rem + 2.8vw, 4rem);
+  --nlp-h2: clamp(1.875rem, 1.5rem + 1.5vw, 2.75rem);
+  --nlp-h3: clamp(1.375rem, 1.2rem + 0.65vw, 1.75rem);
+  --nlp-radius: 2px;
+  --heritage-green: var(--nlp-green);
+  --heritage-forest: var(--nlp-forest);
+  --heritage-mint: var(--nlp-mint);
+  --heritage-paper: var(--nlp-paper);
+  --heritage-ink: var(--nlp-ink);
+  --heritage-muted: var(--nlp-muted);
+  --heritage-rule: var(--nlp-border);
+}
+
+body {
+  color: var(--nlp-ink);
+  font-size: var(--nlp-body);
+  line-height: 1.65;
+}
+html {
+  scroll-behavior: auto;
+}
+main {
+  min-width: 0;
+}
+:where(h1, h2, h3, p, a, li) {
+  overflow-wrap: break-word;
+}
+:where(button, input, select, textarea) {
+  font: inherit;
+}
+:where(button, a) {
+  -webkit-tap-highlight-color: transparent;
+}
+:where(svg) {
+  flex-shrink: 0;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+input,
+select,
+textarea {
+  accent-color: var(--nlp-green);
+}
+
+.site-container,
+.kb-head-inner {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--nlp-gutter);
+}
+.heritage-section,
+.dp-section,
+.phase9-content {
+  padding-block: var(--nlp-section);
+}
+.nlp-page-body {
+  padding-block: var(--nlp-section);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+.nlp-content,
+.news-prose {
+  font-size: var(--nlp-body);
+  line-height: 1.75;
+}
+.nlp-content > p,
+.news-prose {
+  max-width: 72ch;
+}
+.nlp-content > p {
+  margin-bottom: var(--nlp-space-2);
+}
+.service-intro,
+.dp-copy,
+.heritage-story p:not(.heritage-kicker) {
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
+  line-height: 1.65;
+}
+
+/* One masthead language for service, news, history and profile pages. */
+.nlp-page-hero,
+.heritage-mast,
+.news-hero {
+  background: var(--nlp-mint);
+  color: var(--nlp-ink);
+  padding-block: var(--nlp-section);
+}
+.heritage-mast::after,
+.heritage-hero-copy::after {
+  display: none;
+}
+.nlp-page-hero a,
+.heritage-mast a,
+.news-hero a {
+  color: var(--nlp-green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.nlp-page-hero p,
+.heritage-mast p,
+.heritage-mast p:last-child,
+.news-hero .site-container > p:last-child {
+  color: var(--nlp-muted);
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
+  line-height: 1.6;
+  max-width: 65ch;
+}
+.nlp-page-hero h1,
+.heritage-mast h1,
+.news-hero h1 {
+  font-size: var(--nlp-h1);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  max-width: 24ch;
+  margin: 1.25rem 0 1rem;
+}
+.heritage-home h2,
+.heritage-page h2,
+.nlp-content h2,
+.dp-section h2,
+.phase9-form h2,
+.phase9-aside h2,
+.cal-home h2 {
+  font-size: var(--nlp-h2);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+.nlp-content h2 {
+  margin-block: 2rem 1rem;
+}
+.heritage-home h2,
+.heritage-page h2 {
+  margin-bottom: 1.25rem;
+}
+.heritage-kicker,
+.heritage-mast .heritage-kicker,
+.office-kicker {
+  color: var(--nlp-green);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+}
+.heritage-mast .heritage-kicker {
+  margin-top: 1.5rem;
+}
+.news-hero .site-container > p:first-child {
+  margin-bottom: 1.5rem;
+}
+
+.heritage-collection h3,
+.news-card h3,
+.dp-capabilities h3,
+.phase9-card h3,
+.nlp-doc-card h3,
+.heritage-duo h3,
+.service-editions h3,
+.service-documents h3,
+.nlp-leadership-page .heritage-person-copy h3 {
+  font-size: var(--nlp-h3);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.phase9-card h2 {
+  font-size: var(--nlp-h3);
+  margin: 0;
+}
+.service-intro,
+.service-note,
+.service-count,
+.news-count {
+  text-align: start;
+}
+.nlp-card-credit,
+.news-meta,
+.news-photo figcaption,
+.nlp-editorial-photo figcaption,
+.heritage-source {
+  font-size: var(--nlp-caption);
+  line-height: 1.5;
+}
+
+/* Shared control shape, touch targets and interaction feedback. */
+.primary-button,
+.dp-button,
+.heritage-hero-link,
+.nlp-doc-download {
+  border-radius: var(--nlp-radius);
+  min-height: 48px;
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease;
+}
+.primary-button,
+.dp-button {
+  background: var(--nlp-green);
+  color: white;
+}
+.primary-button:hover,
+.dp-button:hover {
+  background: var(--nlp-forest);
+  transform: none;
+}
+.nlp-doc-download {
+  border-color: var(--nlp-control-border);
+}
+.primary-button svg,
+.dp-button svg,
+.heritage-inline svg {
+  width: 20px;
+  height: 20px;
+}
+.heritage-inline,
+.dp-text-link,
+.office-page-link {
+  min-height: 44px;
+}
+:is(.service-search, .kb-search-field, .heritage-search-input, .news-search) {
+  border-radius: var(--nlp-radius);
+}
+:is(.phase9-form, .service-filter, .news-filters, .cal-toolbar)
+  :is(input:not([type='checkbox']), select, textarea),
+.nlp-rate-select {
+  border-radius: var(--nlp-radius);
+  border-color: var(--nlp-control-border);
+  min-height: 48px;
+}
+textarea {
+  resize: vertical;
+}
+.phase9-form [role='status']:empty {
+  display: none;
+}
+.phase9-form [role='status']:not(:empty) {
+  padding: 1rem;
+  background: var(--nlp-paper);
+  border-inline-start: 3px solid currentColor;
+}
+.phase9-form {
+  border-radius: var(--nlp-radius);
+}
+.phase9-form label {
+  min-width: 0;
+}
+.phase9-consent input,
+.office-toggle input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Focus remains visible on both paper and forest surfaces. */
+body
+  :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--nlp-green);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+.heritage-footer :is(a, button):focus-visible,
+.heritage-service:focus-visible,
+.kb-literary a:focus-visible,
+.heritage-visit a:focus-visible {
+  outline-color: white;
+  box-shadow: 0 0 0 3px var(--nlp-green);
+}
+#main-content:focus {
+  outline: none;
+}
+
+.kb-utility-links {
+  background: var(--nlp-paper);
+}
+.kb-utility-links :is(a, button) {
+  min-height: 28px;
+}
+.kb-main-row {
+  gap: 1.5rem;
+}
+.kb-nav-trigger {
+  font-size: 1rem;
+}
+.kb-nav-trigger.is-current {
+  color: var(--nlp-green);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.kb-mega,
+.kb-search {
+  border: 1px solid var(--nlp-border);
+  border-bottom: 3px solid var(--nlp-green);
+  box-shadow: 0 8px 20px #07342118;
+}
+.kb-mega-column h2 {
+  font-size: 1.75rem;
+}
+.kb-mega-column a {
+  font-size: 1.125rem;
+  min-height: 44px;
+}
+.kb-mega-column a:hover,
+.kb-search-results a:hover {
+  background: var(--nlp-mint);
+}
+.kb-close {
+  border-radius: var(--nlp-radius);
+}
+.kb-search-empty {
+  padding: 0.75rem 0;
+}
+.kb-search-results a svg {
+  flex-shrink: 0;
+}
+
+/* Cards share a quiet border treatment. Static information does not lift on hover. */
+.heritage-collection,
+.news-card,
+.office-card,
+.phase9-card,
+.heritage-person,
+.dp-capabilities article,
+.dp-overview-link {
+  border-radius: var(--nlp-radius);
+  box-shadow: none;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease;
+}
+.heritage-collection:hover,
+.news-card:hover,
+.office-card:hover,
+.phase9-card:hover,
+.heritage-person:hover,
+.nlp-leadership-page .heritage-person:hover {
+  transform: none;
+  box-shadow: none;
+}
+.heritage-collection:hover,
+.news-card:hover,
+.phase9-card:hover {
+  border-color: var(--nlp-green);
+}
+.heritage-collection:hover img,
+.news-card:hover img,
+.nlp-photo-frame:hover img {
+  transform: none;
+}
+.heritage-collection-grid,
+.news-grid,
+.nlp-photo-grid,
+.dp-capabilities {
+  gap: var(--nlp-space-3);
+}
+.heritage-image,
+.heritage-portrait,
+.news-graphic {
+  background: var(--nlp-mint);
+}
+.news-photo figcaption {
+  max-width: 100%;
+}
+.news-card-copy {
+  padding: var(--nlp-space-3);
+}
+.news-archive-heading {
+  font-size: var(--nlp-h2);
+  margin-bottom: 1.5rem;
+}
+.nlp-photo-unavailable {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--nlp-muted);
+  font-size: 1rem;
+}
+.news-read {
+  font-size: 1rem;
+}
+.service-documents article {
+  flex-wrap: wrap;
+}
+.service-documents article > div {
+  flex-basis: 55%;
+}
+.service-table-wrap {
+  max-width: 100%;
+}
+.service-table-wrap table {
+  font-size: 1rem;
+}
+.service-table-wrap:focus-visible {
+  outline-offset: -3px;
+}
+.service-floor-list summary {
+  min-height: 44px;
+  padding-block: 0.5rem;
+}
+.office-card h3 {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.office-toggle {
+  min-height: 44px;
+}
+.cal-toolbar select {
+  max-width: 100%;
+}
+.cal-months button {
+  min-height: 44px;
+}
+
+/* Keep the homepage editorial, with services carrying the visual emphasis. */
+.heritage-home .heritage-hero-copy {
+  padding: clamp(2.5rem, 5vw, 4.5rem) var(--nlp-gutter);
+  clip-path: none;
+}
+.heritage-home .heritage-hero h1 {
+  font-size: clamp(2.5rem, 2rem + 3vw, 4.75rem);
+  line-height: 1.06;
+  max-width: 20ch;
+}
+.heritage-home .heritage-hero-photo {
+  margin-top: 0;
+}
+.heritage-home .heritage-hero-lead {
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
+}
+.heritage-home .heritage-service {
+  min-height: 220px;
+  padding: var(--nlp-space-3);
+  border-top-color: var(--nlp-sage);
+}
+.heritage-home .heritage-service h3 {
+  font-size: var(--nlp-h3);
+}
+.heritage-home .heritage-service p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.heritage-search {
+  gap: var(--nlp-space-3);
+}
+.heritage-end {
+  grid-template-columns: 1fr;
+}
+.heritage-end h3 {
+  font-size: var(--nlp-h3);
+}
+.heritage-story,
+.heritage-visit-grid,
+.cal-home {
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+.kb-literary-grid {
+  padding-block: var(--nlp-section);
+}
+.kb-verse {
+  border: 0;
+  background: transparent;
+  padding: var(--nlp-space-3);
+}
+.kb-arabic {
+  font-size: clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+.kb-translation {
+  font-size: clamp(1.375rem, 1.2rem + 0.5vw, 1.75rem);
+}
+
+/* Attribution is subordinate to institutional services, with all existing copy retained. */
+.dp-home {
+  --nlp-section: clamp(2rem, 4vw, 3.5rem);
+}
+.dp-home .dp-feature {
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 2rem;
+}
+.dp-home .dp-section > h2 {
+  font-size: var(--nlp-h2);
+}
+.dp-portrait {
+  padding: 0;
+}
+.dp-portrait::after {
+  display: none;
+}
+.dp-gold-rule {
+  background: var(--nlp-border);
+  height: 1px;
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+.dp-home .dp-name {
+  font-size: 1.875rem;
+}
+.dp-page .dp-details .dp-name {
+  font-size: var(--nlp-h2);
+  margin: 0 0 0.5rem;
+}
+.dp-page .dp-feature {
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 2.5rem;
+}
+.dp-role {
+  font-size: 1rem;
+}
+.dp-organization,
+.dp-copy {
+  font-size: var(--nlp-body);
+}
+.dp-home .dp-experience {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  padding: 0.75rem 0;
+  margin: 1rem 0;
+}
+.dp-home .dp-experience dd {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+}
+.dp-skills {
+  gap: 0.5rem;
+}
+.dp-skills li {
+  font-size: 0.875rem;
+  font-weight: 400;
+  padding: 0.25rem 0.5rem;
+  background: transparent;
+  border: 1px solid var(--nlp-border);
+}
+.dp-home .dp-portrait {
+  max-width: 150px;
+}
+.dp-home .dp-copy {
+  max-width: 78ch;
+}
+.dp-footer-credit {
+  font-size: 0.875rem;
+  align-items: baseline;
+  padding-block: 1rem;
+}
+.heritage-footer .dp-footer-credit p a {
+  margin: 0;
+  display: inline;
+}
+.heritage-footer {
+  background: var(--nlp-forest);
+}
+.heritage-footer a {
+  min-height: 28px;
+}
+.heritage-footer .dp-footer-credit span {
+  display: inline;
+}
+.heritage-footer-bottom {
+  margin-top: 1rem;
+}
+
+@media (min-width: 1101px) {
+  .kb-nav {
+    gap: clamp(1rem, 1.5vw, 1.75rem);
+  }
+}
+@media (max-width: 1100px) {
+  .kb-mega {
+    box-shadow: none;
+    border: 0;
+  }
+  .kb-nav-trigger {
+    font-size: 1.125rem;
+  }
+  .kb-main-row {
+    gap: 0.5rem;
+  }
+}
+@media (max-width: 760px) {
+  .dp-page .dp-feature,
+  .dp-home .dp-feature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .dp-page .dp-portrait {
+    max-width: 180px;
+  }
+  .dp-home .dp-portrait {
+    max-width: 120px;
+  }
+  .dp-profile-end {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .heritage-home .heritage-service-grid {
+    grid-template-columns: 1fr;
+  }
+  .heritage-home .heritage-service {
+    min-height: 0;
+    padding: 1.25rem;
+  }
+  .heritage-home .heritage-service h3 {
+    margin-block: 1rem 0.5rem;
+  }
+  .heritage-home .heritage-service p {
+    margin-bottom: 1rem;
+  }
+  .heritage-hours dl > div {
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+  }
+  .heritage-hours dd {
+    white-space: normal;
+  }
+  .heritage-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .heritage-footer-grid > div {
+    min-width: 0;
+  }
+  .news-filters label {
+    min-width: 0;
+  }
+  .kb-brand strong {
+    font-size: 1.25rem;
+  }
+  .cal-entry {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+}
+@media (max-width: 374px) {
+  .heritage-footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .heritage-search-input {
+    flex-wrap: wrap;
+    padding: 0.75rem;
+  }
+  .heritage-search-input input {
+    width: 70%;
+  }
+  .heritage-search-input button {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

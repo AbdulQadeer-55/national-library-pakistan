@@ -1,0 +1,36 @@
+export type OfficeContact = { id:string; title:string; email?:string; phone?:string; path?:string; note?:string }
+const domain = '@nlp.gov.pk'
+export const officeContacts: readonly OfficeContact[] = [
+ {id:'dg',title:'Director General',email:'directorgeneral'+domain,phone:'9202549',path:'/dg-office'},
+ {id:'aps',title:'APS to Director General (Feedback & Complaints)',email:'apstodg'+domain,path:'/feedback'},
+ {id:'tech',title:'Director (Technical)',email:'director.tech'+domain,phone:'9217414',path:'/administration/director-technical'},
+ {id:'hrdc',title:'Director (HRDC)',email:'director.hrdc'+domain},
+ {id:'ddlib',title:'Deputy Director (Library)',email:'dd.lib'+domain,phone:'9217414'},
+ {id:'finance',title:'Deputy Director (Accounts & Finance)',email:'dd.f&a'+domain,phone:'9207447',path:'/administration/cash-accounts'},
+ {id:'security',title:'Security Officer',email:'securityofficer'+domain,phone:'9213928'},
+ {id:'admin',title:'Assistant Director (Administration)',email:'ad.admin'+domain,phone:'9206436',path:'/administration/administration-section'},
+ {id:'isbn',title:'Assistant Director (ISBN)',email:'ad.isbn'+domain,phone:'9207456',path:'/isbn',note:'Published ISBN/HRDC telephone line'},
+ {id:'hrs',title:'Assistant Director (HRS)',email:'ad.hrs'+domain,note:'Office abbreviation retained pending confirmation.'},
+ {id:'acq',title:'Assistant Director (Acquisition)',email:'ad.acq'+domain,phone:'9225422',path:'/administration/collection-development'},
+ {id:'serial',title:'Assistant Director (Serial)',email:'ad.serial'+domain,phone:'9225423',path:'/administration/serial-division'},
+ {id:'nbu',title:'Assistant Director (National Bibliographical Unit)',email:'ad.nbu'+domain,phone:'9217657',path:'/administration/national-bibliographical-unit'},
+ {id:'dbnb',title:'Assistant Director (Delivery of Books and Newspapers Branch)',email:'ad.dbnb'+domain,phone:'9225423',path:'/administration/delivery-books-newspapers'},
+ {id:'conservation',title:'AMO (Conservation)',email:'amo.conservation'+domain,path:'/administration/conservation'},
+ {id:'computer',title:'Computer Programmer / Computer Section',email:'programmer'+domain,phone:'9219155',path:'/administration/computer-section'},
+ {id:'readers',title:'Readers Services',phone:'9217414',path:'/administration/reader-services'},
+ {id:'children',title:'Children Library Section',phone:'9202544',path:'/children-library'},
+ {id:'adfinance',title:'Assistant Director (Accounts & Finance), BS-17',path:'/administration/cash-accounts'},
+ {id:'research',title:'Research Officer, BS-17'},
+ {id:'analyst',title:'System Analyst, BS-18'},
+ {id:'store',title:'Store Officer, BS-16'},
+]
+export const pageOfficeIds: Readonly<Record<string,readonly string[]>> = {
+ '/dg-office':['dg','aps'], '/leadership':['dg'], '/administration/director-technical':['tech'],
+ '/administration/administration-section':['admin'], '/administration/cash-accounts':['finance','adfinance'],
+ '/administration/national-bibliographical-unit':['nbu'], '/bibliography':['nbu'],
+ '/administration/serial-division':['serial'], '/administration/delivery-books-newspapers':['dbnb'], '/legal-deposit':['dbnb'],
+ '/administration/collection-development':['acq'], '/administration/conservation':['conservation'],
+ '/administration/reader-services':['readers'], '/membership':['readers'], '/rules':['readers'],
+ '/administration/computer-section':['computer'], '/isbn':['isbn'], '/children-library':['children'],
+ '/careers':['admin'],
+}

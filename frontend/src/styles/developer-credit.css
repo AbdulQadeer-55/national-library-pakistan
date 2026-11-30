@@ -1,0 +1,12 @@
+/* Institutional attribution, intentionally separate from official leadership. */
+.heritage-footer .nlp-developer-credit{display:grid;grid-template-columns:100px minmax(0,1fr);gap:24px;align-items:center;margin:36px 0 20px;padding:24px 0;border-top:1px solid #456653;border-bottom:1px solid #456653}
+.heritage-footer .nlp-developer-photo{width:100px;height:125px;object-fit:cover;display:block;border:1px solid #9fb9a6;border-radius:2px;background:#dcebe0}
+.heritage-footer .nlp-developer-kicker{margin:0 0 7px;color:#c5e3cc;font-size:12px;letter-spacing:.15em;font-weight:600}
+.heritage-footer .nlp-developer-info h3{font-size:clamp(23px,2.3vw,30px);line-height:1.2;color:#fff;margin:0 0 7px;font-weight:500}
+.heritage-footer .nlp-developer-info p:not(.nlp-developer-kicker){margin:3px 0;color:#e0ebe2;font-size:15px;line-height:1.5}
+.heritage-footer .nlp-developer-links{display:flex;flex-wrap:wrap;column-gap:24px;row-gap:4px;margin-top:8px}
+.heritage-footer .nlp-developer-links a{color:#e0ebe2;font-size:14px;margin:0;min-height:32px;overflow-wrap:anywhere;transition:color .2s ease}
+.heritage-footer .nlp-developer-links a:hover{color:#fff}
+.heritage-footer .nlp-developer-links a:focus-visible{outline:2px solid #c5e3cc;outline-offset:4px}
+@media(max-width:540px){.heritage-footer .nlp-developer-credit{grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:start}.heritage-footer .nlp-developer-photo{width:76px;height:95px}.heritage-footer .nlp-developer-links{display:grid;gap:3px}.heritage-footer .nlp-developer-links a{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.heritage-footer .nlp-developer-links a{transition:none}}

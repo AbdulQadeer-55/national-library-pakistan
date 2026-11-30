@@ -1,0 +1,4 @@
+# Phase 10: editorial image integration
+Apply after Phase 9. This patch references files already installed by the image importers; no image binaries are included. It preserves routes, feedback, news, header and footer. It replaces the repeated building image on the homepage story with a clearly labelled illustration. Source credits are derived from the previous importer inventory; approve rights and verify actual downloaded images before publication. The current image list contains no event/history photographs, so these are not fabricated.
+
+Build: cd frontend && npm run typecheck && npm run build. Run npm run dev. Inspect homepage, about, collections, manuscripts, membership, bibliography, children library, leadership, and reader-services, digital-information, computer-section, conservation, collection-development and record-creation department routes.

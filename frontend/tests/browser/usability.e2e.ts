@@ -1,0 +1,143 @@
+import { expect, test } from '@playwright/test'
+
+test('service search understands visitor vocabulary and explains empty results', async ({
+  page,
+}) => {
+  await page.goto('/#/')
+  await page
+    .locator('header')
+    .getByRole('button', { name: 'Search', exact: true })
+    .click()
+  const search = page.getByRole('searchbox', { name: 'Find a page or service' })
+  await expect(search).toBeFocused()
+  await search.fill('opening hours')
+  await expect(
+    page
+      .locator('.kb-search-results')
+      .getByRole('link', { name: 'Contact us' }),
+  ).toBeVisible()
+  await search.fill('no-such-service')
+  await expect(page.getByText('Try a service name such as')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(
+    page.locator('header').getByRole('button', { name: 'Search', exact: true }),
+  ).toBeFocused()
+})
+
+test('navigation supports keyboard disclosure and focuses the destination', async ({
+  page,
+}, testInfo) => {
+  await page.goto('/#/')
+  if (testInfo.project.name !== 'desktop')
+    await page.getByRole('button', { name: 'Menu', exact: true }).click()
+  const trigger = page.getByRole('button', {
+    name: 'Research & find',
+    exact: true,
+  })
+  await trigger.focus()
+  await page.keyboard.press('ArrowDown')
+  const catalogue = page
+    .locator('#kb-panel-0')
+    .getByRole('link', { name: 'Online catalogue', exact: true })
+  await expect(catalogue).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(trigger).toBeFocused()
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+  await trigger.click()
+  await catalogue.click()
+  await expect(page.locator('main')).toHaveAttribute('data-path', '/catalogue')
+  await expect(page.locator('main')).toBeFocused()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Search the catalogue',
+  )
+})
+
+test('skip link bypasses the header without changing the hash route', async ({
+  page,
+}) => {
+  await page.goto('/#/membership')
+  await page.keyboard.press('Tab')
+  await expect(
+    page.getByRole('link', { name: 'Skip to content' }),
+  ).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('main')).toBeFocused()
+  await expect(page).toHaveURL(/#\/membership$/)
+})
+
+test('directory and calendar filters give meaningful empty states', async ({
+  page,
+}) => {
+  await page.goto('/#/contact')
+  await page.getByRole('searchbox', { name: 'Search offices' }).fill('ISBN')
+  await expect(page.locator('.office-directory .office-card')).toHaveCount(1)
+  await page
+    .getByRole('searchbox', { name: 'Search offices' })
+    .fill('no-office')
+  await expect(page.getByText('No offices match your search.')).toBeVisible()
+  await page.goto('/#/calendar')
+  await page.getByRole('button', { name: 'Next month' }).click()
+  await expect(
+    page.getByRole('heading', { name: 'February 2027' }),
+  ).toBeVisible()
+  await page
+    .getByRole('combobox', { name: 'Status', exact: true })
+    .selectOption('Confirmed NLP event')
+  await expect(page.getByText('No matching calendar entries.')).toBeVisible()
+})
+
+test('feedback announces failure, retries and confirms a successful mock response', async ({
+  page,
+}) => {
+  let succeed = false
+  await page.route('**/api/feedback.php', (route) =>
+    route.fulfill({
+      status: succeed ? 200 : 503,
+      contentType: 'application/json',
+      body: JSON.stringify(
+        route.request().method() === 'GET'
+          ? { csrf: 'local-test' }
+          : { ok: true, reference: 'LOCAL-TEST' },
+      ),
+    }),
+  )
+  await page.goto('/#/feedback')
+  await page.getByRole('textbox', { name: 'Full name' }).fill('Test Reader')
+  await page
+    .getByRole('textbox', { name: 'Email address' })
+    .fill('reader@example.com')
+  await page
+    .getByRole('combobox', { name: 'Category' })
+    .selectOption('General enquiry')
+  await page.getByRole('textbox', { name: 'Subject' }).fill('Local test')
+  await page
+    .locator('textarea[name=message]')
+    .fill('A local browser test. No email should be sent.')
+  await page.getByRole('checkbox').check()
+  await page.getByRole('button', { name: 'Submit feedback' }).click()
+  await expect(page.getByRole('status')).toContainText(
+    'Online submission is currently unavailable',
+  )
+  succeed = true
+  await page.getByRole('button', { name: 'Submit feedback' }).click()
+  await expect(page.getByRole('status')).toContainText('LOCAL-TEST')
+  await expect(page.locator('input[name=name]')).toHaveValue('')
+  await expect(page.locator('form')).toHaveAttribute('aria-busy', 'false')
+})
+
+test('missing editorial images keep their layout and accessible description', async ({
+  page,
+}) => {
+  await page.route('**/images/**/collection-shelves*.webp', (route) =>
+    route.abort(),
+  )
+  await page.goto('/#/collections')
+  const fallback = page.getByRole('img', {
+    name: 'Rows of books on library shelves. Image unavailable.',
+    exact: true,
+  })
+  await fallback.scrollIntoViewIfNeeded()
+  await expect(fallback).toBeVisible()
+  const frame = await page.locator('.nlp-photo-frame').first().boundingBox()
+  expect(frame?.height).toBeGreaterThan(100)
+})

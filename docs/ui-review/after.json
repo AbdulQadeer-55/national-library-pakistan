@@ -1,0 +1,820 @@
+{
+  "phase": "after",
+  "routes": 56,
+  "widths": [
+    320,
+    375,
+    425,
+    768,
+    1024,
+    1280,
+    1440,
+    1920,
+    2560
+  ],
+  "checks": 504,
+  "layoutFailures": [],
+  "brokenImages": [],
+  "errors": [],
+  "failedRequests": [],
+  "violations": [
+    {
+      "path": "/site-directory",
+      "width": 375,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/islamabad-public-library",
+      "width": 375,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/community-libraries",
+      "width": 375,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/feedback",
+      "width": 375,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration",
+      "width": 375,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/messages",
+      "width": 375,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/privacy",
+      "width": 375,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/accessibility",
+      "width": 375,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration/director-technical",
+      "width": 375,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration/administration-section",
+      "width": 375,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration/cash-accounts",
+      "width": 375,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration/national-bibliographical-unit",
+      "width": 375,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration/serial-division",
+      "width": 375,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration/delivery-books-newspapers",
+      "width": 375,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration/collection-development",
+      "width": 375,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration/conservation",
+      "width": 375,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration/reader-services",
+      "width": 375,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration/record-creation",
+      "width": 375,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration/digital-information",
+      "width": 375,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration/computer-section",
+      "width": 375,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration/rare-books",
+      "width": 375,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/site-directory",
+      "width": 1440,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/islamabad-public-library",
+      "width": 1440,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/community-libraries",
+      "width": 1440,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/feedback",
+      "width": 1440,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration",
+      "width": 1440,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/messages",
+      "width": 1440,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/privacy",
+      "width": 1440,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/accessibility",
+      "width": 1440,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration/director-technical",
+      "width": 1440,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration/administration-section",
+      "width": 1440,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration/cash-accounts",
+      "width": 1440,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration/national-bibliographical-unit",
+      "width": 1440,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration/serial-division",
+      "width": 1440,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration/delivery-books-newspapers",
+      "width": 1440,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration/collection-development",
+      "width": 1440,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration/conservation",
+      "width": 1440,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration/reader-services",
+      "width": 1440,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration/record-creation",
+      "width": 1440,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration/digital-information",
+      "width": 1440,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration/computer-section",
+      "width": 1440,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/administration/rare-books",
+      "width": 1440,
+      "rules": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "nodes": [
+            {
+              "target": [
+                ".site-container > a[href=\"#/\"][data-discover=\"true\"]"
+              ],
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.32:1 with the surrounding text. (Minimum contrast is 3:1, link text: #01411c, surrounding text: #14271d)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,36 +1,76 @@
+import { DeveloperHighlight } from '@/pages/shared/DeveloperPages'
+import { CalendarHighlights } from '@/pages/calendar/CalendarPage'
+import LibraryPhoto from '@/components/media/LibraryPhoto'
+import { responsivePhoto } from '@/components/media/responsivePhoto'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Search, BookOpen, Barcode, IdCard, FileText, Clock, MapPin } from 'lucide-react'
+import {
+  ArrowRight,
+  Search,
+  BookOpen,
+  Barcode,
+  IdCard,
+  MapPin,
+  Clock,
+} from 'lucide-react'
 import { siteConfig } from '@/config/site'
 import { resources } from '@/data/library'
-import '@/styles/home.css'
-
-const audiences = [
-  ['Researchers', 'Find publications, manuscripts and research resources.', '/collections'],
-  ['Publishers', 'Register publications and explore ISBN services.', '/isbn'],
-  ['Members', 'Discover membership and reading facilities.', '/membership'],
-  ['Visitors', 'Plan your visit to the National Library.', '/infrastructure'],
-] as const
-const collections = [
-  ['The national collection', 'Books, newspapers and publications', 'shelves.jpg', '/collections'],
-  ['Manuscripts', 'Discover our handwritten literary heritage', 'manuscript.jpg', '/manuscripts'],
-  ['Model Children Library', 'A space for reading and discovery', 'children.jpg', '/children-library'],
-] as const
+import { NewsHighlights } from '@/pages/news/NewsPages'
 const services = [
-  { title: 'National bibliography', path: '/bibliography', icon: BookOpen },
-  { title: 'ISBN agency', path: '/isbn', icon: Barcode },
-  { title: 'Membership', path: '/membership', icon: IdCard },
-  { title: 'Forms & downloads', path: '/downloads', icon: FileText },
+  {
+    title: 'Research & discover',
+    description:
+      'Find books and scholarly resources in the national collection.',
+    path: '/collections',
+    icon: BookOpen,
+  },
+  {
+    title: 'For publishers',
+    description: 'ISBN registration and legal deposit information.',
+    path: '/isbn',
+    icon: Barcode,
+  },
+  {
+    title: 'Become a member',
+    description: 'Explore reader registration and library rules.',
+    path: '/membership',
+    icon: IdCard,
+  },
+  {
+    title: 'Visit the library',
+    description: 'Discover our facilities and plan your next visit.',
+    path: '/infrastructure',
+    icon: MapPin,
+  },
 ]
+const collections = [
+  [
+    'National collection',
+    'Books, newspapers and scholarly publications',
+    'collections/collection-shelves.webp',
+    '/collections',
+  ],
+  [
+    'Manuscripts',
+    'Discover centuries of written heritage',
+    'manuscripts/safavid-frontispiece.webp',
+    '/manuscripts',
+  ],
+  [
+    'Children’s library',
+    'A place for young minds to explore',
+    'facilities/young-readers.webp',
+    '/children-library',
+  ],
+] as const
 const stats = ['Total collections', 'Rare books', 'Manuscripts', 'Ph.D. theses']
-  .map(label => resources.find(([name]) => name === label))
-  .filter((entry): entry is NonNullable<typeof entry> => entry !== undefined)
-
+  .map((label) => resources.find(([name]) => name === label))
+  .filter((entry) => entry !== undefined)
 export default function HomePage() {
   const [query, setQuery] = useState('')
-  const [originalPhoto, setOriginalPhoto] = useState(false)
-
+  const [original, setOriginal] = useState(false)
+  const [missingHero, setMissingHero] = useState(false)
   function search(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!query.trim()) return
@@ -39,74 +79,267 @@ export default function HomePage() {
     url.searchParams.set('search', 'search')
     window.location.assign(url.toString())
   }
-
   return (
-    <div className="nlp-home">
-      <section className="home-welcome" aria-labelledby="welcome-title">
-        <div className="home-angle" aria-hidden="true" />
-        <div className="site-container home-welcome-copy">
-          <p className="home-kicker">The National Library of Pakistan</p>
-          <h1 id="welcome-title">Welcome to the NLP</h1>
-          <p>Preserving our literary heritage. Opening the world of knowledge to everyone.</p>
-          <Link to="/about" className="primary-button">About us <ArrowRight size={20} /></Link>
+    <div className="heritage-home">
+      <section className="heritage-hero" aria-labelledby="hero-title">
+        <div className="site-container heritage-hero-copy">
+          <p className="heritage-kicker">
+            PAKISTAN’S NATIONAL MEMORY <span>·</span> SINCE 1951
+          </p>
+          <h1 id="hero-title">Welcome to the National Library.</h1>
+          <p className="heritage-hero-lead">
+            Preserving Pakistan’s literary heritage. Opening a world of
+            knowledge.
+          </p>
+          <Link className="heritage-hero-link" to="/about">
+            About us <ArrowRight size={20} />
+          </Link>
+        </div>
+        <figure className="heritage-hero-photo">
+          {!missingHero && (
+            <img
+              src={
+                import.meta.env.BASE_URL +
+                'images/' +
+                (original
+                  ? 'architecture/nlp-original-facade.jpg'
+                  : 'optimized/nlp-building-1440.webp')
+              }
+              srcSet={
+                original
+                  ? undefined
+                  : [768, 1440, 2172]
+                      .map(
+                        (width) =>
+                          `${import.meta.env.BASE_URL}images/optimized/nlp-building-${width}.webp ${width}w`,
+                      )
+                      .join(', ')
+              }
+              sizes="100vw"
+              alt={
+                original
+                  ? 'National Library of Pakistan building'
+                  : 'Architectural illustration of the National Library of Pakistan'
+              }
+              width={2172}
+              height={724}
+              fetchPriority="high"
+              onError={() => {
+                if (!original) setOriginal(true)
+                else setMissingHero(true)
+              }}
+            />
+          )}
+          {!original && !missingHero && (
+            <figcaption>
+              Architectural illustration of the National Library.
+            </figcaption>
+          )}
+        </figure>
+      </section>
+      <section
+        className="site-container heritage-section heritage-services"
+        aria-labelledby="service-heading"
+      >
+        <p className="heritage-kicker">YOUR LIBRARY</p>
+        <h2 id="service-heading">A world of knowledge, open to you.</h2>
+        <div className="heritage-service-grid">
+          {services.map(({ title, description, path, icon: Icon }) => (
+            <Link key={path} to={path} className="heritage-service">
+              <Icon size={30} aria-hidden="true" />
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <ArrowRight className="heritage-arrow" size={23} />
+            </Link>
+          ))}
         </div>
       </section>
-      <figure className="home-building">
-        <img src={originalPhoto ? '/images/building.jpg' : '/images/nlp-building.webp'}
-          alt={originalPhoto ? 'National Library of Pakistan building, Islamabad' : 'AI-assisted architectural illustration of the National Library of Pakistan building'}
-          width={2172} height={724} fetchPriority="high"
-          onError={() => setOriginalPhoto(true)} />
-        {!originalPhoto && <figcaption>Architectural illustration based on the NLP building.</figcaption>}
-      </figure>
-      <section className="site-container home-search" aria-labelledby="home-search-title">
-        <h2 id="home-search-title">What are you looking for?</h2>
-        <form onSubmit={search} className="nlp-search-form">
-          <label htmlFor="home-query" className="sr-only">Search library catalogue</label>
-          <input id="home-query" type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Search books, authors and keywords" required />
-          <button type="submit" className="primary-button"><Search size={21} /> Search</button>
-        </form>
-        <Link to="/catalogue" className="nlp-text-link">About the online catalogue <ArrowRight size={17} /></Link>
-      </section>
-      <section className="site-container home-section" aria-labelledby="audience-title">
-        <h2 id="audience-title" className="nlp-section-title">The library is here for you</h2>
-        <div className="nlp-audience-grid">
-          {audiences.map(([title, description, path]) => <Link key={path} to={path} className="nlp-audience"><h3>{title}</h3><p>{description}</p><ArrowRight size={24} /></Link>)}
+      <section
+        className="site-container heritage-search"
+        aria-labelledby="search-title"
+      >
+        <div>
+          <p className="heritage-kicker">EXPLORE THE CATALOGUE</p>
+          <h2 id="search-title">What will you discover?</h2>
         </div>
-      </section>
-      <section className="home-section nlp-tinted" aria-labelledby="collection-title">
-        <div className="site-container">
-          <h2 id="collection-title" className="nlp-section-title">Discover our collections</h2>
-          <div className="nlp-collection-grid">
-            {collections.map(([title, description, image, path]) => <Link key={path} to={path} className="nlp-collection"><img src={`/images/${image}`} alt="" loading="lazy" /><div><h3>{title}</h3><p>{description}</p><ArrowRight size={22} /></div></Link>)}
+        <form onSubmit={search}>
+          <label className="sr-only" htmlFor="heritage-query">
+            Search library catalogue
+          </label>
+          <div className="heritage-search-input">
+            <Search size={23} aria-hidden="true" />
+            <input
+              id="heritage-query"
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Title, author, ISBN or keyword"
+              required
+            />
+            <button type="submit" className="primary-button">
+              Search <ArrowRight size={19} />
+            </button>
           </div>
-          <Link to="/collections" className="nlp-text-link mt-7">Explore all resources <ArrowRight size={18} /></Link>
-        </div>
+          <p>Search the Online Public Access Catalogue (OPAC).</p>
+        </form>
       </section>
-      <section className="home-section home-stats" aria-labelledby="stats-title">
-        <div className="site-container">
-          <h2 id="stats-title" className="nlp-section-title">A national collection</h2>
-          <dl className="home-stat-grid">
-            {stats.map(([name, amount]) => <div key={name}><dt>{name}</dt><dd>{amount}</dd></div>)}
+      <section className="heritage-collection-band">
+        <div className="site-container heritage-section">
+          <div className="heritage-section-top">
+            <div>
+              <p className="heritage-kicker">THE NATIONAL COLLECTION</p>
+              <h2>Discover our treasures.</h2>
+            </div>
+            <Link to="/collections" className="heritage-inline">
+              View collections <ArrowRight size={19} />
+            </Link>
+          </div>
+          <div className="heritage-collection-grid">
+            {collections.map(([name, description, img, path]) => (
+              <Link to={path} key={path} className="heritage-collection">
+                <div className="heritage-image">
+                  <img
+                    {...responsivePhoto(img)}
+                    sizes="(max-width: 640px) calc(100vw - 40px), 420px"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    width={1200}
+                    height={750}
+                    onError={(e) => {
+                      e.currentTarget.hidden = true
+                    }}
+                  />
+                </div>
+                <div>
+                  <span className="nlp-card-credit">
+                    {path === '/manuscripts'
+                      ? 'Historical artwork · illustrative'
+                      : 'Illustrative photograph'}
+                  </span>
+                  <h3>{name}</h3>
+                  <p>{description}</p>
+                  <ArrowRight className="heritage-arrow" size={22} />
+                </div>
+              </Link>
+            ))}
+          </div>
+          <dl className="heritage-stat-grid">
+            {stats.map(([label, value]) => (
+              <div key={label}>
+                <dd>{value}</dd>
+                <dt>{label}</dt>
+              </div>
+            ))}
           </dl>
-          <Link to="/collections" className="home-white-link">View collection statistics <ArrowRight size={18} /></Link>
+          <p className="heritage-source">
+            Collection figures from the Library’s published resource statistics.
+          </p>
         </div>
       </section>
-      <section className="site-container home-section" aria-labelledby="service-title">
-        <h2 id="service-title" className="nlp-section-title">Popular services</h2>
-        <div className="home-service-grid">
-          {services.map(({ title, path, icon: Icon }) => <Link key={path} to={path}><Icon size={25} aria-hidden="true" /><span>{title}</span><ArrowRight size={19} aria-hidden="true" /></Link>)}
+      <section className="site-container heritage-section heritage-story">
+        <LibraryPhoto
+          path="heritage/heritage-reading.webp"
+          alt="Open books on a table in a green-toned library"
+          caption="Reading and literary heritage · Illustrative photograph"
+        />
+        <div>
+          <p className="heritage-kicker">OUR STORY · 1951–PRESENT</p>
+          <h2>Preserving a nation's intellectual memory.</h2>
+          <p>
+            Founded in 1951 and formally inaugurated in Islamabad in 1993, the
+            National Library is entrusted with preserving Pakistan’s published
+            heritage for generations to come.
+          </p>
+          <Link className="heritage-inline" to="/about">
+            Journey through our history <ArrowRight size={20} />
+          </Link>
         </div>
       </section>
-      <section className="nlp-tinted home-section" aria-labelledby="visit-title">
-        <div className="site-container nlp-split">
-          <div><p className="home-kicker">Plan your visit</p><h2 id="visit-title" className="nlp-section-title">A place for knowledge</h2><p>Visit our reading halls, research rooms and library facilities on Constitution Avenue in Islamabad.</p><p className="home-address"><MapPin size={20} /> Constitution Avenue, G-5/3, Islamabad</p><Link to="/contact" className="primary-button mt-6">Visiting information <ArrowRight size={20} /></Link></div>
-          <div className="home-hours"><h3><Clock size={25} /> Library opening hours</h3><dl><div><dt>Monday to Saturday</dt><dd>8:00 AM – 9:00 PM</dd></div><div><dt>Prayer and lunch break (except Friday)</dt><dd>1:00 PM – 1:30 PM</dd></div><div><dt>Friday prayer and lunch break</dt><dd>12:30 PM – 2:00 PM</dd></div><div><dt>Sunday</dt><dd>Closed</dd></div></dl><Link to="/contact" className="nlp-text-link">Contact the library <ArrowRight size={17} /></Link></div>
+      <section className="kb-literary" aria-labelledby="literary-heading">
+        <div className="site-container kb-literary-grid">
+          <div>
+            <p className="heritage-kicker">THE PURSUIT OF KNOWLEDGE</p>
+            <h2 id="literary-heading">A tradition of learning.</h2>
+            <p lang="ur" dir="rtl" className="kb-urdu-line">
+              علم، ادب اور قومی ورثہ
+            </p>
+            <p>Knowledge, literature and national heritage.</p>
+          </div>
+          <figure className="kb-verse">
+            <span className="kb-verse-mark" aria-hidden="true">
+              ✦
+            </span>
+            <blockquote>
+              <p lang="ar" dir="rtl" className="kb-arabic">
+                رَبِّ زِدْنِي عِلْمًا
+              </p>
+              <p lang="ur" dir="rtl" className="kb-urdu">
+                اے میرے رب! میرے علم میں اضافہ فرما۔
+              </p>
+              <p className="kb-translation">
+                My Lord, increase me in knowledge.
+              </p>
+            </blockquote>
+            <figcaption>
+              <a
+                href="https://quran.com/20/114"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Surah Taha · 20:114 (excerpt)
+              </a>
+            </figcaption>
+          </figure>
         </div>
       </section>
-      <section className="site-container home-section home-editorial" aria-label="Library information">
-        <article><h2>News & events</h2><p>Explore library announcements, exhibitions and literary activities.</p><Link to="/events" className="nlp-text-link">View news and events <ArrowRight size={18} /></Link></article>
-        <article><h2>Our leadership</h2><p>Meet the institutional leadership and learn about the organisation.</p><Link to="/leadership" className="nlp-text-link">Leadership profiles <ArrowRight size={18} /></Link></article>
+      <NewsHighlights />
+      <CalendarHighlights />
+      <section className="heritage-visit">
+        <div className="site-container heritage-section heritage-visit-grid">
+          <div>
+            <p className="heritage-kicker">PLAN YOUR VISIT</p>
+            <h2>Make time for discovery.</h2>
+            <p>Constitution Avenue, G-5/3, Islamabad.</p>
+            <Link to="/contact" className="heritage-hero-link">
+              Contact & directions <ArrowRight size={20} />
+            </Link>
+          </div>
+          <div className="heritage-hours">
+            <h3>
+              <Clock size={24} /> Opening hours
+            </h3>
+            <dl>
+              <div>
+                <dt>Monday–Saturday</dt>
+                <dd>8 AM – 9 PM</dd>
+              </div>
+              <div>
+                <dt>Regular prayer / lunch break</dt>
+                <dd>1 – 1:30 PM</dd>
+              </div>
+              <div>
+                <dt>Friday break</dt>
+                <dd>12:30 – 2 PM</dd>
+              </div>
+              <div>
+                <dt>Sunday</dt>
+                <dd>Closed</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
       </section>
+      <section className="site-container heritage-section heritage-end">
+        <Link to="/leadership">
+          <div>
+            <p className="heritage-kicker">GOVERNANCE</p>
+            <h3>Our leadership</h3>
+          </div>
+          <ArrowRight size={26} />
+        </Link>
+      </section>
+      <DeveloperHighlight />
     </div>
   )
 }

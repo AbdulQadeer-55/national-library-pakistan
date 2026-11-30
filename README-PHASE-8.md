@@ -1,0 +1,6 @@
+# Phase 8 — News and events
+Apply over Phase 7 from the project root. Back up or commit your changes before extraction. This update replaces App.tsx and HomePage.tsx with versions based on Phase 7 and adds news data, pages and CSS. If you made custom edits, merge instead of overwriting.
+
+Eight editorial summaries are grounded in government sources; the official Facebook page could not be retrieved due to access restrictions. No Facebook posts or photos were imported. The archive is a curated snapshot, not a live feed. The two photo URLs in the optional import script were identified from official article pages, but could not be downloaded here. Check permissions before running it. Other photographs require approved originals. Missing images show typographic date panels. Future events are intentionally empty until verified. Existing routes and catalogue integration are retained. The website does not use external Facebook scripts, tracking or hotlinked photographs.
+
+Run from project root: bash scripts/import-news-photos.sh (optional, after permissions approval). Then cd frontend && npm run typecheck && npm run build && npm run dev. Test /#/events and /#/events/beyond-the-syllabus. The route /#/events replaces the older generic events page. All data is centralized in frontend/src/data/news.ts for later CMS migration.
