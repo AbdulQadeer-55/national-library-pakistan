@@ -1,148 +1,49 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import {
-  BookOpen,
-  Search,
-  Menu,
-  X,
-  ChevronDown,
-} from 'lucide-react'
-
-const navigation = [
-  {
-    title: 'Research & find',
-    links: [
-      { title: 'Online Catalogue', path: '/catalogue' },
-      { title: 'Collections', path: '/collections' },
-      { title: 'National Bibliography', path: '/bibliography' },
-      { title: 'Manuscripts', path: '/manuscripts' },
-    ],
-  },
-  {
-    title: 'Visit & membership',
-    links: [
-      { title: 'Membership', path: '/membership' },
-      { title: 'Infrastructure', path: '/infrastructure' },
-      { title: 'Children Library', path: '/children-library' },
-    ],
-  },
-  {
-    title: 'Services',
-    links: [
-      { title: 'ISBN Agency', path: '/isbn' },
-      { title: 'Legal Deposit', path: '/legal-deposit' },
-      { title: 'Downloads', path: '/downloads' },
-    ],
-  },
-  {
-    title: 'About us',
-    links: [
-      { title: 'About NLP', path: '/about' },
-      { title: 'Administration', path: '/administration' },
-      { title: 'News & Events', path: '/events' },
-      { title: 'Careers', path: '/careers' },
-      { title: 'Contact', path: '/contact' },
-    ],
-  },
-]
+import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { Search, Menu, X, ChevronDown, ArrowRight } from 'lucide-react'
+import { navigation, pageLinks } from '@/data/navigation'
 
 export default function Header() {
-  const [mobileOpen, setMobileOpen] = useState(false)
-
+  const [active, setActive] = useState<number | null>(null)
+  const [mobile, setMobile] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [query, setQuery] = useState('')
+  const header = useRef<HTMLElement>(null)
+  const triggers = useRef<(HTMLButtonElement | null)[]>([])
+  const location = useLocation()
+  useEffect(() => { setActive(null); setMobile(false); setSearchOpen(false) }, [location.pathname])
+  useEffect(() => {
+    function outside(event: PointerEvent) {
+      if (!header.current?.contains(event.target as Node)) { setActive(null); setSearchOpen(false); setMobile(false) }
+    }
+    document.addEventListener('pointerdown', outside)
+    return () => document.removeEventListener('pointerdown', outside)
+  }, [])
+  const results = query.trim() ? pageLinks.filter(([name]) => name.toLowerCase().includes(query.trim().toLowerCase())) : []
   return (
-    <header className="bg-white">
-      <a
-        href="#main-content"
-        onClick={(event) => {
-          event.preventDefault()
-          document.getElementById('main-content')?.focus()
-        }}
-        className="sr-only focus:not-sr-only"
-      >
-        Skip to main content
-      </a>
-
-      <div className="bg-primary text-white text-sm">
-        <div className="site-container py-2 flex justify-between">
-          <span>Government of Pakistan</span>
-
-          <div className="flex gap-6">
-            <Link to="/contact">Contact</Link>
-            <Link to="/catalogue">Catalogue</Link>
-          </div>
+    <header ref={header} className="nlp-header" onKeyDown={event => {
+      if (event.key === 'Escape') { if (active !== null) triggers.current[active]?.focus(); setActive(null); setSearchOpen(false); setMobile(false) }
+    }}>
+      <a className="sr-only focus:not-sr-only" href="#main-content" onClick={event => { event.preventDefault(); document.getElementById('main-content')?.focus() }}>Skip to content</a>
+      <div className="nlp-utility"><div className="site-container flex flex-wrap justify-between items-center gap-3 py-2"><span>Government of Pakistan</span><div className="flex gap-6"><Link to="/contact">Contact</Link><Link to="/catalogue">Catalogue</Link></div></div></div>
+      <div className="site-container nlp-brand-row">
+        <Link to="/" className="nlp-brand" onClick={() => {setActive(null);setMobile(false);setSearchOpen(false)}}>
+          <img src="/images/emblem.jpg" alt="Government of Pakistan emblem" width="68" height="72" />
+          <span><strong>National Library<br className="sm:hidden"/> of Pakistan</strong><small>National Heritage & Culture Division</small></span>
+        </Link>
+        <div className="flex items-center gap-4">
+          <button type="button" className="nlp-search-trigger" aria-expanded={searchOpen} aria-controls="site-search-panel" onClick={() => {setSearchOpen(!searchOpen);setActive(null)}}><Search size={22}/><span className="hidden sm:inline">Search website</span></button>
+          <button type="button" className="lg:hidden p-2" aria-label="Toggle navigation" aria-expanded={mobile} aria-controls="main-navigation" onClick={() => {setMobile(!mobile);setActive(null)}}>{mobile ? <X/> : <Menu/>}</button>
         </div>
       </div>
-
-      <div className="site-container py-7 flex items-center justify-between">
-
-        <Link to="/" className="flex items-center gap-4">
-          <BookOpen size={48} className="text-primary" />
-
-          <div>
-            <span className="block font-heading text-3xl text-primary">
-              NLP
-            </span>
-
-            <span className="block text-lg leading-tight">
-              National Library of Pakistan
-            </span>
-          </div>
-        </Link>
-
-        <Link
-          to="/catalogue"
-          className="hidden md:flex items-center gap-2"
-        >
-          <Search size={22} />
-          Search catalogue
-        </Link>
-
-        <button
-          className="lg:hidden"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle navigation"
-          aria-expanded={mobileOpen}
-          aria-controls="main-navigation"
-        >
-          {mobileOpen ? <X /> : <Menu />}
-        </button>
-      </div>
-
-      <nav
-        id="main-navigation"
-        aria-label="Main navigation"
-        className={`${mobileOpen ? 'block' : 'hidden'} lg:block border-y border-gray-200`}
-      >
-        <div className="site-container flex flex-col lg:flex-row lg:gap-12">
-
-          {navigation.map((group) => (
-            <details key={group.title} className="relative">
-
-              <summary className="flex cursor-pointer items-center gap-3 py-5 font-semibold list-none">
-                {group.title}
-                <ChevronDown size={16} />
-              </summary>
-
-              <div className="lg:absolute lg:top-full lg:left-0 lg:w-72 bg-white border border-gray-200 z-50">
-
-                {group.links.map((item) => (
-                  <Link
-                    key={item.path}
-                    to={item.path}
-                    className="block px-5 py-3 hover:bg-surface"
-                    onClick={(event) => {
-                      event.currentTarget.closest('details')?.removeAttribute('open')
-                      setMobileOpen(false)
-                    }}
-                  >
-                    {item.title}
-                  </Link>
-                ))}
-
-              </div>
-            </details>
-          ))}
-
+      {searchOpen && <div id="site-search-panel" className="nlp-search-panel"><div className="site-container py-6"><label htmlFor="site-query" className="block font-semibold mb-2">Find a page or service</label><input autoFocus id="site-query" className="nlp-input w-full" type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search ISBN, membership, collections..."/><div className="mt-3">{results.map(([name,path]) => <Link key={path} to={path} className="nlp-result" onClick={() => setSearchOpen(false)}>{name}<ArrowRight size={17}/></Link>)}{query.trim() && results.length===0 && <p>No matching pages.</p>}</div><Link to="/catalogue" className="underline mt-3 inline-block">Looking for a book? Search the catalogue</Link></div></div>}
+      <nav id="main-navigation" aria-label="Main navigation" className={`${mobile ? 'block' : 'hidden'} lg:block nlp-navigation`}>
+        <div className="site-container nlp-nav-row">
+          {navigation.map((group,index) => <div key={group.title} className="nlp-nav-group">
+            <button ref={node => {triggers.current[index]=node}} className={`nlp-nav-trigger ${active===index?'is-active':''}`} type="button" aria-expanded={active===index} aria-controls={`nav-panel-${index}`} onClick={() => {setActive(active===index?null:index);setSearchOpen(false)}}>{group.title}<ChevronDown size={17} className={active===index?'rotate-180':''}/></button>
+            {active===index && <div id={`nav-panel-${index}`} className="nlp-dropdown"><p className="nlp-menu-heading">{group.title}</p>{group.links.map(([title,path]) => <Link key={path} to={path} className="nlp-menu-link" onClick={() => {setActive(null);setMobile(false)}}>{title}<ArrowRight size={16}/></Link>)}</div>}
+          </div>)}
+          <Link to="/catalogue" className="nlp-catalogue-link">Catalogue <ArrowRight size={18}/></Link>
         </div>
       </nav>
     </header>

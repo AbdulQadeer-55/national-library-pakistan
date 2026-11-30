@@ -1,0 +1,32 @@
+/* Homepage refinement: panoramic architectural image, editorial typography. */
+.nlp-home .home-welcome{position:relative;overflow:hidden;background:#a9cdb4;color:#111;isolation:isolate}
+.nlp-home .home-angle{position:absolute;inset:0 0 0 auto;width:31%;background:#e4ebe4;clip-path:polygon(75% 0,100% 0,100% 100%,0 100%);z-index:-1}
+.nlp-home .home-welcome-copy{padding-block:clamp(40px,5vw,82px);text-align:center}
+.nlp-home .home-kicker{font-weight:600;font-size:clamp(16px,1.5vw,19px);margin-bottom:13px;color:#01411c}
+.nlp-home .home-welcome h1{font-size:clamp(42px,6vw,88px);line-height:1.04;letter-spacing:-.035em;margin-bottom:18px}
+.nlp-home .home-welcome-copy>p:not(.home-kicker){font-size:clamp(17px,1.6vw,22px);max-width:650px;margin:0 auto 24px;line-height:1.5}
+.nlp-home .home-building{margin:0;background:#e4ebe4}
+.nlp-home .home-building img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:contain;background:#e4ebe4}
+.nlp-home .home-building figcaption{font-size:13px;line-height:1.4;text-align:right;color:#425348;padding:5px clamp(20px,5vw,80px) 7px}
+.nlp-home .home-search{padding-block:36px;border-bottom:1px solid #d9e3da}
+.nlp-home .home-search h2{font-size:clamp(29px,3vw,42px);margin-bottom:18px}
+.nlp-home .home-search .nlp-text-link{margin-top:14px}
+.nlp-home .home-section{padding-block:clamp(38px,5vw,72px)}
+.nlp-home .home-stats{background:#01411c;color:#fff}
+.nlp-home .home-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0 28px;gap:24px}
+.nlp-home .home-stat-grid>div{display:flex;flex-direction:column-reverse;gap:8px;border-top:1px solid #80a68a;padding-top:18px}
+.nlp-home .home-stat-grid dt{font-size:18px;color:#e4ebe4}
+.nlp-home .home-stat-grid dd{font-family:var(--font-heading);font-size:clamp(31px,4vw,58px);line-height:1.1;letter-spacing:-.035em}
+.nlp-home .home-white-link{display:inline-flex;gap:10px;align-items:center;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.nlp-home .home-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.nlp-home .home-service-grid a{display:flex;align-items:center;gap:14px;padding:19px 0;border-bottom:1px solid #b9cbbd;color:#01411c;font-weight:600;font-size:20px}
+.nlp-home .home-service-grid a span{flex:1}.nlp-home .home-service-grid a:hover span{text-decoration:underline}
+.nlp-home .home-address{display:flex;align-items:center;gap:10px;margin-top:18px;color:#01411c;font-weight:600}
+.nlp-home .home-hours{background:white;border-top:4px solid #01411c;padding:24px}
+.nlp-home .home-hours h3{display:flex;gap:12px;align-items:center;font-size:27px;margin-bottom:16px}
+.nlp-home .home-hours dl{margin-bottom:18px}.nlp-home .home-hours dl>div{padding:11px 0;border-bottom:1px solid #d9e3da}
+.nlp-home .home-hours dt{font-size:15px;color:#415146}.nlp-home .home-hours dd{font-size:19px;font-weight:600}
+.nlp-home .home-editorial{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.nlp-home .home-editorial article{border-top:3px solid #01411c;padding:20px 0}.nlp-home .home-editorial h2{font-size:32px;margin-bottom:12px}.nlp-home .home-editorial p{font-size:19px;margin-bottom:15px}
+@media(max-width:767px){.nlp-home .home-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nlp-home .home-welcome-copy{padding-block:44px}.nlp-home .home-building figcaption{text-align:left}}
+@media(max-width:640px){.nlp-home .home-service-grid,.nlp-home .home-editorial{grid-template-columns:1fr;gap:10px}.nlp-home .home-search .nlp-search-form button{padding-inline:14px}.nlp-home .home-search .nlp-search-form input{min-width:0}.nlp-home .home-address{align-items:flex-start}.nlp-home .home-hours h3{font-size:24px}.nlp-home .home-angle{width:25%}.nlp-home .home-building img{min-height:0}}

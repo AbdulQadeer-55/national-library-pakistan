@@ -1,58 +1,10 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { Search } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Search, ArrowRight } from 'lucide-react'
 import { siteConfig } from '@/config/site'
-
-export default function CataloguePage() {
-  const [query, setQuery] = useState('')
-
-  function handleSearch(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-
-    if (!query.trim()) return
-
-    const url = new URL('/index.php', siteConfig.catalogueUrl)
-
-    url.searchParams.set('keywords', query.trim())
-    url.searchParams.set('search', 'search')
-
-    window.location.assign(url.toString())
-  }
-
-  return (
-    <section className="site-container py-20 min-h-[60vh]">
-
-      <h1 className="text-5xl mb-6">
-        Search the catalogue
-      </h1>
-
-      <p className="text-xl mb-10">
-        Explore books, authors and publications available
-        through the National Library catalogue.
-      </p>
-
-      <form onSubmit={handleSearch} className="flex flex-wrap gap-3">
-
-        <label htmlFor="catalogue-query" className="sr-only">
-          Search keywords
-        </label>
-
-        <input
-          id="catalogue-query"
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Enter title, author or keyword"
-          required
-          className="border border-gray-400 px-5 py-4 flex-1 min-w-0"
-        />
-
-        <button type="submit" className="primary-button">
-          <Search size={20} />
-          Search
-        </button>
-
-      </form>
-    </section>
-  )
-}
+import '@/styles/service-pages.css'
+export default function CataloguePage(){
+ const [query,setQuery]=useState('');const [error,setError]=useState('');
+ function search(event:FormEvent<HTMLFormElement>){event.preventDefault();const keyword=query.trim();if(!keyword){setError('Enter a search term.');return;}const url=new URL('/index.php',siteConfig.catalogueUrl);url.searchParams.set('keywords',keyword);url.searchParams.set('search','search');window.location.assign(url.toString());}
+ return <><section className="nlp-page-hero"><div className="site-container"><Link to="/" className="underline">Home</Link><span> / Catalogue</span><h1>Search the catalogue</h1><p>Discover books and publications in the National Library's Online Public Access Catalogue (OPAC).</p></div></section><section className="site-container py-14 min-h-[40vh]"><div className="service-catalogue nlp-content"><h2>Find a publication</h2><form onSubmit={search}><label className="service-catalogue-label" htmlFor="catalogue-query">Search keywords</label><div className="service-catalogue-form"><div className="service-search"><Search size={21} aria-hidden="true"/><input id="catalogue-query" type="search" value={query} onChange={e=>{setQuery(e.target.value);setError('')}} placeholder="Enter title, author or keyword" required aria-describedby="catalogue-help"/></div><button type="submit" className="primary-button">Search catalogue <ArrowRight size={19}/></button></div>{error&&<p role="alert">{error}</p>}</form><p id="catalogue-help" className="mt-4">Search opens the existing SLiMS catalogue. Detailed filters and availability depend on that service.</p><p><a href={siteConfig.catalogueUrl}>Open the SLiMS catalogue directly</a></p><h2>Other ways to explore</h2><div className="service-link-grid">{[['Collections','/collections'],['National bibliography','/bibliography'],['Manuscripts','/manuscripts'],['New arrivals','/new-arrivals']].map(([name,path])=><Link key={path} to={path} className="service-link">{name}<ArrowRight size={18}/></Link>)}</div></div></section></>}
