@@ -7,6 +7,7 @@ import { resolve } from 'node:path'
 const require = createRequire(new URL('../frontend/package.json', import.meta.url))
 const { chromium } = require('@playwright/test')
 const phase = process.argv[2] || 'after'
+const menusOnly = process.argv.includes('--menus-only')
 if (!['before', 'after'].includes(phase)) throw new Error('Use before or after')
 const base = process.env.NLP_AUDIT_URL || 'http://127.0.0.1:5173/'
 const output = resolve('docs/ui-review')
@@ -34,7 +35,7 @@ const routes = await page.locator('main a[href^="#/"]').evaluateAll(links =>
 await page.goto(`${base}#/events`)
 await page.locator('.news-card').first().waitFor()
 routes.push(...await page.locator('.news-card a').evaluateAll(links => links.map(a => a.getAttribute('href').slice(1))))
-const widths = phase === 'before' ? [375, 768, 1440] : [320, 375, 425, 768, 1024, 1280, 1440, 1920, 2560]
+const widths = menusOnly ? [] : phase === 'before' ? [375, 768, 1440] : [320, 375, 425, 768, 1024, 1280, 1440, 1920, 2560]
 const representatives = new Set(['/', '/collections', '/website-design-development', '/feedback'])
 const results = []
 const violations = []
@@ -92,7 +93,9 @@ if (phase === 'after') {
     await page.setViewportSize({ width, height: 900 })
     await page.goto(`${base}#/`)
     if (width < 1101) await page.getByRole('button', { name: 'Menu', exact: true }).click()
-    await page.getByRole('button', { name: 'Research & find', exact: true }).click()
+    const trigger = page.getByRole('button', { name: 'Research & find', exact: true })
+    if (await trigger.getAttribute('aria-expanded') !== 'true') await trigger.click()
+    await page.locator('#kb-panel-0').waitFor({ state: 'visible' })
     await page.screenshot({ path: `${output}/screenshots/after-navigation-${width}.png` })
     if (process.env.NLP_AXE_PATH) {
       await page.addScriptTag({ path: process.env.NLP_AXE_PATH })
@@ -101,6 +104,7 @@ if (phase === 'after') {
       })))
       if (rules.length) violations.push({ path: '/ (open navigation)', width, rules })
     }
+    await page.keyboard.press('Escape')
   }
 }
 const report = {
@@ -109,6 +113,6 @@ const report = {
   brokenImages: results.filter(r => r.brokenImages.length),
   errors: [...new Set(errors)], failedRequests, violations,
 }
-await writeFile(`${output}/${phase}.json`, JSON.stringify(report, null, 2) + '\n')
+if (!menusOnly) await writeFile(`${output}/${phase}.json`, JSON.stringify(report, null, 2) + '\n')
 console.log(JSON.stringify({ ...report, violations: report.violations.length, failedRequests: failedRequests.length }))
 await browser.close()

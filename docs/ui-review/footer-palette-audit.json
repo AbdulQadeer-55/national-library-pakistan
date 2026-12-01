@@ -1,0 +1,36 @@
+{
+  "routes": 56,
+  "widths": [
+    320,
+    375,
+    425,
+    768,
+    1024,
+    1280,
+    1440,
+    1920,
+    2560
+  ],
+  "layoutChecks": 504,
+  "axePages": [
+    "/",
+    "/about",
+    "/leadership",
+    "/collections",
+    "/membership",
+    "/library-rates",
+    "/feedback",
+    "/events",
+    "/calendar",
+    "/site-directory",
+    "/website-design-development",
+    "/digital-transformation"
+  ],
+  "axeWidths": [
+    375,
+    1440
+  ],
+  "failures": [],
+  "violations": [],
+  "errors": []
+}

@@ -2,14 +2,25 @@
    remain in their own stylesheets; these tokens govern their common language. */
 :root {
   --nlp-green: #01411c;
-  --nlp-forest: #073421;
-  --nlp-sage: #a9cdb4;
-  --nlp-mint: #dcebe0;
-  --nlp-paper: #faf9f5;
+  --nlp-forest: #092f2b;
+  --nlp-sage: #c4d8c8;
+  --nlp-mint: #eaf2ec;
+  --nlp-paper: #fbf7ee;
   --nlp-white: #fff;
-  --nlp-ink: #14271d;
-  --nlp-muted: #526259;
-  --nlp-border: #cbdacf;
+  --nlp-ink: #17332d;
+  --nlp-muted: #51645b;
+  --nlp-border: #cbd8cc;
+  --nlp-gold: #d9bc7f;
+  --nlp-gold-ink: #806025;
+  --nlp-footer-text: #dce8df;
+  --kb-ink: var(--nlp-ink);
+  --kb-green: var(--nlp-green);
+  --kb-forest: var(--nlp-forest);
+  --kb-sage: var(--nlp-sage);
+  --kb-mint: var(--nlp-mint);
+  --kb-paper: var(--nlp-paper);
+  --kb-sand: #f3ead9;
+  --kb-gold: var(--nlp-gold);
   --nlp-control-border: #718477;
   --nlp-error: #8b341a;
   --nlp-space-1: 0.5rem;
@@ -421,6 +432,14 @@ body
 .service-table-wrap:focus-visible {
   outline-offset: -3px;
 }
+.service-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 1101px) {
+  .service-stats {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+}
 .service-floor-list summary {
   min-height: 44px;
   padding-block: 0.5rem;
@@ -565,26 +584,221 @@ body
 .dp-home .dp-copy {
   max-width: 78ch;
 }
-.dp-footer-credit {
-  font-size: 0.875rem;
-  align-items: baseline;
-  padding-block: 1rem;
+/* Emerald, ivory and antique gold connect the site to its literary heritage. */
+.heritage-home .heritage-collection-band {
+  background: var(--nlp-paper);
 }
-.heritage-footer .dp-footer-credit p a {
-  margin: 0;
-  display: inline;
+.heritage-home .heritage-service {
+  border-top-color: var(--nlp-gold);
 }
+.heritage-home .heritage-service:hover {
+  background: #16463b;
+}
+.kb-utility-links {
+  border-bottom: 2px solid var(--nlp-gold);
+}
+.heritage-mast,
+.nlp-page-hero,
+.news-hero {
+  border-bottom: 1px solid var(--nlp-border);
+}
+.dp-home,
+.dp-page {
+  --dp-ink: var(--nlp-ink);
+  --dp-paper: var(--nlp-paper);
+  --dp-mint: var(--nlp-mint);
+  --dp-line: var(--nlp-border);
+}
+
 .heritage-footer {
   background: var(--nlp-forest);
+  color: var(--nlp-footer-text);
+  border-top: 3px solid var(--nlp-gold);
+  padding-block: clamp(2.5rem, 4vw, 4rem) 0;
+}
+.heritage-footer-grid {
+  grid-template-columns: 1.3fr 0.8fr 1fr 1.7fr;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding-bottom: 2.5rem;
+}
+.heritage-footer-grid > * {
+  min-width: 0;
+}
+.heritage-footer .heritage-footer-brand img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+.heritage-footer .heritage-footer-brand h2 {
+  font-size: 1.875rem;
+  line-height: 1.12;
+  color: #fff9ed;
+}
+.heritage-footer .heritage-footer-brand p {
+  color: var(--nlp-footer-text);
+  line-height: 1.65;
+  margin-bottom: 0.75rem;
+}
+.heritage-footer .heritage-footer-brand > a {
+  font-size: 0.875rem;
+}
+.heritage-footer .footer-link-group h3 {
+  color: var(--nlp-gold);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0.5rem 0 1rem;
+}
+.footer-link-group ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-institution ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.5rem;
 }
 .heritage-footer a {
-  min-height: 28px;
+  color: var(--nlp-footer-text);
+  min-height: 32px;
+  margin: 0;
 }
-.heritage-footer .dp-footer-credit span {
+.heritage-footer .footer-link-group a {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  padding-block: 0.35rem;
+}
+.heritage-footer a:hover {
+  color: var(--nlp-gold);
+  text-underline-offset: 5px;
+}
+.heritage-footer .dp-footer-credit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem 2rem;
+  margin: 0;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid #59746a;
+  border-inline-start: 3px solid var(--nlp-gold);
+  border-radius: 4px;
+  background: #123b33;
+}
+.footer-credit-identity {
+  min-width: 0;
+}
+.heritage-footer .footer-credit-label {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--nlp-footer-text);
+  margin: 0 0 0.375rem;
+}
+.heritage-footer .footer-credit-person {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+.heritage-footer .footer-credit-person a {
   display: inline;
+  font-family: var(--font-heading);
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #f1d79e;
+  text-decoration: none;
+  margin: 0;
+}
+.heritage-footer .footer-credit-person a:hover {
+  text-decoration: underline;
+}
+.heritage-footer .footer-credit-person span {
+  display: inline;
+  color: var(--nlp-footer-text);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin: 0;
+}
+.heritage-footer .footer-credit-action {
+  display: inline-flex;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.625rem 1rem;
+  border: 1px solid #b89c65;
+  border-radius: 3px;
+  color: #f1d79e;
+  text-decoration: none;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.heritage-footer .footer-credit-action:hover {
+  background: #204c40;
+  color: #fff9ed;
 }
 .heritage-footer-bottom {
-  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1.25rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid #456157;
+}
+.heritage-footer-bottom p {
+  margin: 0;
+  color: var(--nlp-footer-text);
+  font-size: 0.8125rem;
+}
+.heritage-footer .dp-footer-legal {
+  gap: 1.5rem;
+}
+.heritage-footer .dp-footer-legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.875rem;
+  padding: 0;
+}
+@media (max-width: 1100px) {
+  .heritage-footer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .heritage-footer-brand {
+    grid-column: 1/-1;
+  }
+  .footer-institution ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .heritage-footer .heritage-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .footer-institution {
+    grid-column: 1/-1;
+  }
+  .footer-institution ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.25rem;
+  }
+  .heritage-footer .dp-footer-credit {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.25rem;
+  }
+  .footer-credit-action {
+    justify-self: start;
+  }
+  .heritage-footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
 }
 
 @media (min-width: 1101px) {

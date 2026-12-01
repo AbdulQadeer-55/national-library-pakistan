@@ -21,3 +21,15 @@ for folder in ['architecture', 'collections', 'digital-services', 'facilities', 
             output = destination / f'{source.stem}-{width}.webp'
             subprocess.run(['cwebp', '-quiet', '-q', '82', '-resize', str(width), '0', str(source), '-o', str(output)], check=True)
         print(source.relative_to(root))
+
+optimized = root / 'optimized'
+optimized.mkdir(exist_ok=True)
+subprocess.run([
+    'cwebp', '-quiet', '-lossless', '-z', '9', '-resize', '192', '0',
+    str(root / 'nlp-logo.png'), '-o', str(optimized / 'nlp-logo.webp'),
+], check=True)
+for width in [768, 1440, 2172]:
+    subprocess.run([
+        'cwebp', '-quiet', '-q', '82', '-resize', str(width), '0',
+        str(root / 'nlp-building.webp'), '-o', str(optimized / f'nlp-building-{width}.webp'),
+    ], check=True)

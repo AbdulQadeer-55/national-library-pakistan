@@ -5,6 +5,41 @@ fonts, primary brand colors, content, route paths, navigation hierarchy and
 feedback integration are retained. No production deployment or credential
 changes were made. Existing work in the checkout was preserved.
 
+## Footer and palette refinement
+
+The supplied footer screenshot showed a long, undifferentiated credit line,
+widely separated policy links and excess empty space caused by the longest
+link column. The footer now uses a compact credit panel with a clear name/role
+hierarchy, a bordered credits action, aligned legal information and a responsive
+two-column institutional directory. All existing links and attribution remain.
+
+The palette now pairs the official Pakistan green (`#01411C`) with deep emerald
+(`#092F2B`), warm ivory (`#FBF7EE`), soft sage (`#C4D8C8`) and antique gold
+(`#D9BC7F`). Shared mastheads, homepage surfaces, navigation accents and profile
+surfaces use these tokens; gold text is reserved for dark backgrounds.
+
+| View | Before | After |
+| --- | --- | --- |
+| Desktop footer | [Before](screenshots/footer-before-1440.png) | [After](screenshots/footer-after-1440.png) |
+| Tablet footer | [Before](screenshots/footer-before-768.png) | [After](screenshots/footer-after-768.png) |
+| Mobile footer | [Before](screenshots/footer-before-375.png) | [After](screenshots/footer-after-375.png) |
+
+See the refreshed [desktop homepage palette](screenshots/palette-home-1440.png)
+and [mobile homepage palette](screenshots/palette-home-375.png).
+The refinement's validation is recorded in
+[footer-palette-audit.json](footer-palette-audit.json): 504 layout checks across
+56 routes and nine widths, 24 axe audits across 12 representative pages at two
+widths, and zero overflow failures, axe violations or uncaught page errors.
+The production build, 67 unit tests and 18 browser interaction tests also pass.
+The new footer's gold text has 7.88:1 contrast on the emerald surface, and its
+body text has 11.46:1 contrast. The Lighthouse scores and
+earlier screenshot gallery below document the preceding comprehensive review;
+they were not remeasured for this CSS/footer refinement.
+
+Source changes: [Footer.tsx](../../frontend/src/components/layout/Footer.tsx),
+[design-system.css](../../frontend/src/styles/design-system.css) and the updated
+[design system](../design/DESIGN_SYSTEM.md). No dependencies or backend changes.
+
 ## Issues identified and changes implemented
 
 | Issue | Implemented change |
@@ -44,8 +79,8 @@ deterministic reduced-motion captures with local images and fonts loaded.
 See also the [tablet homepage](screenshots/after-home-768.png),
 [desktop navigation](screenshots/after-navigation-1440.png), and
 [mobile navigation](screenshots/after-navigation-375.png). The automation captures
-all 56 pages at 375/768/1440px under the ignored
-[test-results directory](../../frontend/test-results/ui-review); those captures
+all 56 pages at 375/768/1440px under the ignored output directory
+`frontend/test-results/ui-review`; those captures
 are regenerated on each visual audit rather than committed as a second gallery.
 
 ## Accessibility and responsive checks
@@ -60,7 +95,9 @@ Coverage includes all 48 public page routes and eight news articles at 320,
 375, 425, 768, 1024, 1280, 1440, 1920 and 2560px: 504 page/viewport checks.
 Axe runs at 375 and 1440px, including open navigation panels. The audit checks
 heading structure, overflow, local image failures, local HTTP errors and browser
-console exceptions. The screenshot gallery was visually reviewed for typography,
+console exceptions. The final result is **zero axe violations, zero overflow
+failures, zero broken local images and zero browser console errors**, including
+the open-menu checks. The screenshot gallery was visually reviewed for typography,
 alignment, masthead contrast, profile proportions, card density and form layout.
 
 Measured token contrast ratios include:

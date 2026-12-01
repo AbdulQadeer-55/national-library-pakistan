@@ -65,24 +65,40 @@ export default function Footer() {
             </Link>
           </div>
           {groups.map((group) => (
-            <div key={group.title}>
+            <nav
+              className={
+                'footer-link-group' +
+                (group.title === 'Institution' ? ' footer-institution' : '')
+              }
+              key={group.title}
+              aria-label={group.title + ' footer links'}
+            >
               <h3>{group.title}</h3>
-              {group.links.map(([label, path]) => (
-                <Link to={path} key={path}>
-                  {label}
-                </Link>
-              ))}
-            </div>
+              <ul>
+                {group.links.map(([label, path]) => (
+                  <li key={path}>
+                    <Link to={path}>{label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           ))}
         </div>
         <div className="dp-footer-credit">
-          <p>
-            Designed &amp; developed in-house by{' '}
-            <Link to="/website-design-development">Abdul Qadeer</Link>{' '}
-            <span>· Computer Programmer (BS-17), Computer Section</span>
-          </p>
-          <Link to="/website-design-development">
-            Website credits <ArrowRight size={16} />
+          <div className="footer-credit-identity">
+            <p className="footer-credit-label">
+              Designed &amp; developed in-house by
+            </p>
+            <p className="footer-credit-person">
+              <Link to="/website-design-development">Abdul Qadeer</Link>
+              <span>Computer Programmer (BS-17) · Computer Section</span>
+            </p>
+          </div>
+          <Link
+            className="footer-credit-action"
+            to="/website-design-development"
+          >
+            Website credits <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
         <div className="heritage-footer-bottom">
