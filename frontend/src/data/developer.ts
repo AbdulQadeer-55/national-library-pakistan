@@ -3,7 +3,6 @@ export const developer = {
  designation: 'Computer Programmer (BS-17)',
  responsibility: 'IT Section Incharge',
  organization: 'National Library of Pakistan',
- experience: '3+ years',
  email: 'programmer@nlp.gov.pk',
  linkedin: 'https://linkedin.com/in/abdulqadeer99',
  github: 'https://github.com/AbdulQadeer-55',

@@ -1,4 +1,5 @@
 import LibraryPhoto from '@/components/media/LibraryPhoto'
+import AnimatedNumber from '@/motion/AnimatedNumber'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -93,7 +94,9 @@ function Stats({ items }: { items: readonly (readonly [string, string])[] }) {
       {items.map(([label, value]) => (
         <div key={label}>
           <dt>{label}</dt>
-          <dd>{value}</dd>
+          <dd>
+            <AnimatedNumber value={value} />
+          </dd>
         </div>
       ))}
     </dl>

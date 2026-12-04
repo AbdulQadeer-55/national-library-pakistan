@@ -1,84 +1,92 @@
-# Institutional design system
+# Contemporary Pakistani Editorial design system
 
-The website retains the National Library of Pakistan's official mark, bilingual
-identity, font families, primary Pakistan green and existing navigation groups.
-The shared rules live in
-[design-system.css](../../frontend/src/styles/design-system.css), imported after
-the existing feature styles by [App.tsx](../../frontend/src/App.tsx).
+The current approved theme preserves the National Library's official mark,
+bilingual identity, navigation hierarchy and institutional content. The approved
+palette and five type families replace the preceding green/ivory/gold theme.
 
-## Tokens and hierarchy
+## Shared architecture
 
-| Role | Token / value |
+[design-system.css](../../frontend/src/styles/design-system.css) owns semantic
+colors, type families, spacing and component geometry. Existing feature sheets
+retain their layouts. [contemporary.css](../../frontend/src/styles/contemporary.css)
+maps legacy feature surfaces to the approved light theme;
+[motion.css](../../frontend/src/styles/motion.css) owns timing and interaction
+states. [App.tsx](../../frontend/src/App.tsx) imports them in that order after
+feature styles. Keep new tokens in the shared sheet, not individual features.
+
+| Role | Value |
 | --- | --- |
-| Primary brand and interactive text | `--nlp-green: #01411C` |
-| Dark institutional surfaces | `--nlp-forest: #073421` |
-| Brand accent | `--nlp-sage: #A9CDB4` |
-| Mastheads and tinted sections | `--nlp-mint: #DCEBE0` |
-| Quiet card backgrounds | `--nlp-paper: #FAF9F5` |
-| Text / secondary text | `#14271D` / `#526259` |
-| Decorative rules / control boundaries | `#CBDACF` / `#718477` |
-| Error text | `#8B341A` |
-| Container | 1440px maximum, fluid 20–64px gutters |
-| Spacing scale | 8, 16, 24, 32px; fluid section spacing 40–72px |
-| Corners | 2px |
-| H1 | Fluid 36–64px, 600 weight, 1.12 line height |
-| H2 | Fluid 30–44px, 600 weight, 1.18 line height |
-| H3 / card titles | Fluid 22–28px, 600 weight, 1.3 line height |
-| Body | Fluid 16–18px, 1.65–1.75 line height |
-| Captions | 14px, 1.5 line height |
+| Signature Jade / interactive text | `#146B52` |
+| Fresh Emerald / decorative accent | `#249D78` |
+| Porcelain Mint / mastheads | `#E5F4EE` |
+| Cloud Mint / quiet sections and footer | `#F5FAF8` |
+| Pure White / cards and controls | `#FFFFFF` |
+| Deep Ink / primary text | `#172D27` |
+| Soft Graphite / secondary text | `#526760` |
+| Mist Border / decorative rules | `#DCE9E3` |
 
-Headings continue to use locally hosted EB Garamond Variable, with Source Serif
-4 and Georgia as fallbacks. Body text uses Source Sans 3 Variable. Urdu uses Noto
-Nastaliq Urdu Variable and Arabic uses Noto Naskh Arabic Variable. The redundant
-static Urdu font import was removed; the active variable family is unchanged.
-Arabic and Urdu language/direction attributes remain in the markup.
+Jade supplies control boundaries and meaningful text. Emerald and Mist are
+reserved for decoration where contrast is not sufficient for small text or
+essential control boundaries. Legacy forest/gold variable names remain aliases
+to Jade for compatibility; they do not introduce dark sections or gold.
 
-## Component conventions
+## Typography and layout
 
-Service, news, history and profile mastheads use the same mint surface, dark
-headings and readable secondary text. Breadcrumb links are underlined. New
-content should use semantic heading levels rather than selecting a heading tag
-for its visual size.
+Headings use locally hosted Cormorant Garamond Variable. Editorial prose and
+translation use Newsreader Variable. Controls and body text use Manrope
+Variable. Urdu uses Gulzar; Arabic uses Amiri. Language and direction attributes
+remain in the markup. The religious content has no motion.
 
-Primary actions have a 48px minimum height; supporting action links and calendar
-month controls use 44px targets. Controls share their font, 2px corners, border
-color and visible focus treatment. Focus uses a green outline with a white
-separation ring; dark sections reverse the treatment. Links in prose are
-underlined, and active navigation uses more than color alone.
+The container remains 1440px maximum with fluid 20–64px gutters. The spacing
+scale is 8/16/24/32px with 40–72px section spacing. Most H1s are 36–64px; the
+homepage editorial title is 44–88px, adjusted to 40–56px on phones. H2 is 30–44px,
+H3 is 22–28px, body 16–18px, captions 14px. Use semantic heading levels.
 
-Cards use restrained borders and color changes rather than elevation, image
-zoom or decorative gradients. Static contact and leadership cards do not move
-on hover. Reduced-motion preferences disable transitions and animation.
+Actions are at least 44px tall, with visible focus outlines and underlined prose
+links. Navigation retains disclosure buttons, ArrowDown entry, Escape return,
+active indicators and focus restoration after routes. The mobile menu overlays
+below the header with a scroll area bounded by the measured header height
+and top-aligned flex children. Search overlays use the same viewport allowance.
 
-Forms retain native labels, field constraints and validation. Feedback exposes
-its busy state, announces results and has a bounded network timeout. Existing
-SMTP/CSRF behavior is unchanged. Search recognizes visitor terms such as opening
-hours, reader cards and quarterly notices, and explains empty results.
+The footer uses a light institutional directory, responsive two-column
+institution links, a white credit panel, policy links and motion/back-to-top
+controls. Professional information stays subordinate to library services. The
+requested experience-duration and public/private claims were removed.
 
-The homepage developer section keeps all existing information with a smaller
-portrait, quieter skill labels and subordinate headings. The dedicated profile
-and footer use the same type and color system. Institutional services retain
-the dominant visual emphasis.
+## Motion rules
 
-## Responsive media and maintenance
+| Purpose | CSS token | Duration |
+| --- | --- | --- |
+| Micro feedback | `--motion-micro` | 160ms |
+| Hover | `--motion-hover` | 240ms |
+| Component | `--motion-component` | 360ms |
+| Section | `--motion-section` | 620ms |
+| Hero | `--motion-hero` | 960ms |
+| Stagger | `--motion-stagger` | 65ms |
 
-The homepage panorama has 768/1440/2172px derivatives; editorial photos have
-640/1280px derivatives. Browser `srcset` selection and explicit dimensions reduce
-transfer and reserve layout space. Originals, captions and credits are retained.
-Missing editorial images use a descriptive placeholder within the same frame.
+Easing is `cubic-bezier(0.16, 1, 0.3, 1)` with
+`cubic-bezier(0.22, 1, 0.36, 1)` for editorial imagery. Native Web Animations and
+Intersection Observer coordinate one-time entrances; CSS handles interactions.
+Calendar regions use native View Transitions when available. No animation
+library, scroll interception, persistent loop or pinned section is required.
 
-[optimize-library-images.py](../../scripts/optimize-library-images.py) generates
-editorial derivatives using cwebp. [responsivePhoto.ts](../../frontend/src/components/media/responsivePhoto.ts)
-falls back to original paths when derivatives are absent. News photographs are
-only requested when the corresponding local asset is present at build time.
+Content is visible in the baseline CSS. Animations use backwards fill only
+while active, then are cancelled. Keyboard focus finishes an entrance that
+contains its target. Routes and preferences clean up animations, observers and
+frames. Low-core/low-memory/data-saving devices omit counters and parallax and
+use shorter card entrances. Only the illustrated hero can have 16px parallax;
+official photography, manuscripts, logos and religious content are protected.
 
-The existing feature styles remain for compatibility. Make new shared
-presentation changes in the token sheet; keep component-specific layout in the
-feature stylesheet and avoid introducing another competing global theme.
+Device reduced motion always wins. The footer preference can further reduce
+motion and is stored locally, with an in-session fallback if storage fails.
+Both CSS and JavaScript honor live preference changes. Counter screen-reader
+values always expose the final institutional figure, and a reserved final width
+prevents shifting. There are no continuous animations requiring playback UI.
 
-## Verification
+## Verification and maintenance
 
-The review covers 320, 375, 425, 768, 1024, 1280, 1440, 1920 and 2560px widths.
-See the [UI review](../ui-review/README.md) for measurements, screenshots, exact
-test commands, limitations and the source-file inventory. Automated checks
-support the WCAG 2.2 AA target; they do not certify full conformance.
+[UI review](../ui-review/README.md) preserves previous reports; the
+[current motion report](../ui-review/MOTION_IMPLEMENTATION.md) records the latest
+implementation, screenshots, tests and measurement limits. Automated audits
+support WCAG 2.2 AA targets but cannot certify conformance or replace manual
+assistive-technology and physical-device review.

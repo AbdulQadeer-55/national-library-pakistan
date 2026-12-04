@@ -1,0 +1,21 @@
+{
+  "phase": "after",
+  "routes": 56,
+  "widths": [
+    320,
+    375,
+    425,
+    768,
+    1024,
+    1280,
+    1440,
+    1920,
+    2560
+  ],
+  "checks": 504,
+  "layoutFailures": [],
+  "brokenImages": [],
+  "errors": [],
+  "failedRequests": [],
+  "violations": []
+}

@@ -27,6 +27,8 @@ test('service search understands visitor vocabulary and explains empty results',
 test('navigation supports keyboard disclosure and focuses the destination', async ({
   page,
 }, testInfo) => {
+  if (testInfo.project.name === 'mobile')
+    await page.setViewportSize({ width: 320, height: 812 })
   await page.goto('/#/')
   if (testInfo.project.name !== 'desktop')
     await page.getByRole('button', { name: 'Menu', exact: true }).click()
@@ -44,6 +46,12 @@ test('navigation supports keyboard disclosure and focuses the destination', asyn
   await expect(trigger).toBeFocused()
   await expect(trigger).toHaveAttribute('aria-expanded', 'false')
   await trigger.click()
+  if (testInfo.project.name !== 'desktop') {
+    const menu = await page.locator('#kb-nav').boundingBox()
+    expect(menu!.y + menu!.height).toBeLessThanOrEqual(
+      page.viewportSize()!.height,
+    )
+  }
   await catalogue.click()
   await expect(page.locator('main')).toHaveAttribute('data-path', '/catalogue')
   await expect(page.locator('main')).toBeFocused()

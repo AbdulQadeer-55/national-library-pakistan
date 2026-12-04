@@ -1,5 +1,7 @@
 # Website UI, accessibility and performance review
 
+**Current implementation:** see the [Contemporary Pakistani Editorial motion report](MOTION_IMPLEMENTATION.md) for the approved jade/mint palette, five font families, footer, motion system and new validation. Reports and images below document earlier iterations; their former gold/ivory palette and typography are superseded.
+
 Reviewed and implemented locally on 1 December 2026. The official identity,
 fonts, primary brand colors, content, route paths, navigation hierarchy and
 feedback integration are retained. No production deployment or credential

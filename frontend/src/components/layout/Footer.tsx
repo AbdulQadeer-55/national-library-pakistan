@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
+import { MotionToggle, useMotionPreferences } from '@/motion/preferences'
+import { ArrowRight, ArrowUp } from 'lucide-react'
 import '@/styles/developer-profile.css'
 const groups = [
   {
@@ -38,6 +39,7 @@ const groups = [
   },
 ]
 export default function Footer() {
+  const { reduced } = useMotionPreferences()
   return (
     <footer className="heritage-footer">
       <div className="site-container">
@@ -100,6 +102,24 @@ export default function Footer() {
           >
             Website credits <ArrowRight size={18} aria-hidden="true" />
           </Link>
+        </div>
+        <div className="footer-tools">
+          <MotionToggle />
+          <button
+            className="footer-back-top"
+            type="button"
+            onClick={() => {
+              window.scrollTo({
+                top: 0,
+                behavior: reduced ? 'auto' : 'smooth',
+              })
+              document
+                .querySelector<HTMLAnchorElement>('header .kb-brand')
+                ?.focus({ preventScroll: true })
+            }}
+          >
+            Back to top <ArrowUp size={17} aria-hidden="true" />
+          </button>
         </div>
         <div className="heritage-footer-bottom">
           <p>© {new Date().getFullYear()} National Library of Pakistan.</p>

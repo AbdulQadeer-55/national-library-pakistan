@@ -1,28 +1,40 @@
 /* Shared presentation for the assembled institutional pages. Feature layouts
    remain in their own stylesheets; these tokens govern their common language. */
 :root {
-  --nlp-green: #01411c;
-  --nlp-forest: #092f2b;
-  --nlp-sage: #c4d8c8;
-  --nlp-mint: #eaf2ec;
-  --nlp-paper: #fbf7ee;
-  --nlp-white: #fff;
-  --nlp-ink: #17332d;
-  --nlp-muted: #51645b;
-  --nlp-border: #cbd8cc;
-  --nlp-gold: #d9bc7f;
-  --nlp-gold-ink: #806025;
-  --nlp-footer-text: #dce8df;
+  --nlp-green: #146b52;
+  --nlp-jade: #146b52;
+  --nlp-emerald: #249d78;
+  --nlp-mint: #e5f4ee;
+  --nlp-paper: #f5faf8;
+  --nlp-white: #ffffff;
+  --nlp-ink: #172d27;
+  --nlp-muted: #526760;
+  --nlp-border: #dce9e3;
+  --nlp-control-border: #146b52;
+  --nlp-error: #172d27;
+  --nlp-sage: #e5f4ee;
+  --nlp-forest: #146b52;
+  --nlp-footer-text: #526760;
+  --nlp-gold: #146b52; /* Compatibility aliases, never gold in this theme. */
+  --nlp-gold-ink: #146b52;
+  --kb-sand: #f5faf8;
+  --kb-gold: #249d78;
+  --font-heading: 'Cormorant Garamond Variable', Georgia, serif;
+  --font-editorial: 'Newsreader Variable', Georgia, serif;
+  --font-body: 'Manrope Variable', Arial, sans-serif;
+  --font-urdu: 'Gulzar', serif;
+  --font-arabic: 'Amiri', serif;
+  --color-primary: #146b52;
+  --color-primary-dark: #172d27;
+  --color-secondary: #249d78;
+  --color-surface: #e5f4ee;
+  --color-dark: #172d27;
   --kb-ink: var(--nlp-ink);
   --kb-green: var(--nlp-green);
   --kb-forest: var(--nlp-forest);
   --kb-sage: var(--nlp-sage);
   --kb-mint: var(--nlp-mint);
   --kb-paper: var(--nlp-paper);
-  --kb-sand: #f3ead9;
-  --kb-gold: var(--nlp-gold);
-  --nlp-control-border: #718477;
-  --nlp-error: #8b341a;
   --nlp-space-1: 0.5rem;
   --nlp-space-2: 1rem;
   --nlp-space-3: 1.5rem;
@@ -556,17 +568,6 @@ body
 .dp-organization,
 .dp-copy {
   font-size: var(--nlp-body);
-}
-.dp-home .dp-experience {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 2rem;
-  padding: 0.75rem 0;
-  margin: 1rem 0;
-}
-.dp-home .dp-experience dd {
-  font-family: var(--font-body);
-  font-size: 1.125rem;
 }
 .dp-skills {
   gap: 0.5rem;

@@ -55,20 +55,6 @@ function Identity({ level = 3 }: { level?: 2 | 3 }) {
     </>
   )
 }
-function Experience() {
-  return (
-    <dl className="dp-experience">
-      <div>
-        <dd>{developer.experience}</dd>
-        <dt>Professional experience</dt>
-      </div>
-      <div>
-        <dd>Public &amp; private</dd>
-        <dt>Sector experience</dt>
-      </div>
-    </dl>
-  )
-}
 export function DeveloperHighlight() {
   return (
     <section className="dp-home" aria-labelledby="dp-home-heading">
@@ -82,7 +68,6 @@ export function DeveloperHighlight() {
           <Portrait />
           <div className="dp-details">
             <Identity />
-            <Experience />
             <p className="dp-copy">
               Technology professional specializing in artificial intelligence,
               enterprise software engineering, cybersecurity and digital
@@ -147,10 +132,8 @@ export function DeveloperPage() {
           <Portrait />
           <div className="dp-details">
             <Identity level={2} />
-            <Experience />
             <p className="dp-copy">
-              Technology professional with experience across government and
-              private-sector environments. His work spans intelligent software
+              Technology professional whose work spans intelligent software
               systems, enterprise infrastructure and technology-enabled public
               services. He designed and developed the redesigned National
               Library of Pakistan website in-house.

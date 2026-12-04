@@ -15,11 +15,11 @@ export const siteConfig = {
   },
 
   colors: {
-    primary: '#01411C',
-    secondary: '#A9CDB4',
-    surface: '#E4EBE4',
+    primary: '#146B52',
+    secondary: '#249D78',
+    surface: '#E5F4EE',
     white: '#FFFFFF',
-    dark: '#111111',
+    dark: '#172D27',
   },
 
   languages: [

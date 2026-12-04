@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import {
   Search,
-  Menu,
   X,
   ChevronDown,
   ArrowRight,
@@ -23,6 +22,35 @@ export default function Header() {
   const mobileTrigger = useRef<HTMLButtonElement>(null)
   const searchInput = useRef<HTMLInputElement>(null)
   const location = useLocation()
+  // Font loading and narrow layouts can change the header height. Keep overlays
+  // within the remaining viewport without measuring on every scroll frame.
+  useEffect(() => {
+    const node = header.current
+    if (!node) return
+    const setHeight = (height: number) => {
+      const value = `${Math.ceil(height)}px`
+      if (node.style.getPropertyValue('--header-height') !== value)
+        node.style.setProperty('--header-height', value)
+    }
+    const update = () => setHeight(node.getBoundingClientRect().height)
+    update()
+    const observer =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(([entry]) =>
+            setHeight(
+              entry.borderBoxSize?.[0]?.blockSize ??
+                node.getBoundingClientRect().height,
+            ),
+          )
+        : null
+    observer?.observe(node)
+    if (!observer) window.addEventListener('resize', update)
+    return () => {
+      observer?.disconnect()
+      window.removeEventListener('resize', update)
+      node.style.removeProperty('--header-height')
+    }
+  }, [])
   function reset() {
     setActive(null)
     setMobile(false)
@@ -154,7 +182,11 @@ export default function Header() {
               setSearchOpen(false)
             }}
           >
-            {mobile ? <X /> : <Menu />}
+            <span className="menu-glyph" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
             <span>{mobile ? 'Close' : 'Menu'}</span>
           </button>
           <nav

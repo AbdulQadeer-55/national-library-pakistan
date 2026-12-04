@@ -15,9 +15,6 @@ import './styles/phase4.css'
 import './styles/heritage.css'
 import './styles/photo-editorial.css'
 import './styles/heritage-premium.css'
-import '@fontsource-variable/eb-garamond'
-import '@fontsource-variable/noto-naskh-arabic'
-import '@fontsource-variable/noto-nastaliq-urdu'
 import './styles/kb-editorial.css'
 import { HeritagePage, LeadershipPage } from '@/pages/shared/HeritagePages'
 import { NewsPage, NewsArticle } from '@/pages/news/NewsPages'
@@ -25,6 +22,10 @@ import './styles/service-pages.css'
 import './styles/feedback.css'
 import './styles/office-contacts.css'
 import './styles/design-system.css'
+import './styles/contemporary.css'
+import './styles/motion.css'
+import { MotionProvider } from '@/motion/preferences'
+import { useMotionSystem } from '@/motion/useMotionSystem'
 
 // Keep service-only code out of the homepage's initial JavaScript. Shared
 // presentation stays eager so route chunks cannot change the cascade order.
@@ -41,9 +42,10 @@ const AdministrationPage = lazy(() =>
     default: module.AdministrationPage,
   })),
 )
-export default function App() {
+function SiteApp() {
   const { pathname } = useLocation()
   const previousPath = useRef(pathname)
+  useMotionSystem(pathname)
   useEffect(() => {
     const article = pathname.startsWith('/events/')
       ? news.find((item) => pathname === '/events/' + item.slug)
@@ -142,5 +144,13 @@ export default function App() {
       </main>
       <Footer />
     </div>
+  )
+}
+
+export default function App() {
+  return (
+    <MotionProvider>
+      <SiteApp />
+    </MotionProvider>
   )
 }

@@ -1,3 +1,5 @@
+import AnimatedNumber from '@/motion/AnimatedNumber'
+import HeritageMotif from '@/motion/HeritageMotif'
 import { DeveloperHighlight } from '@/pages/shared/DeveloperPages'
 import { CalendarHighlights } from '@/pages/calendar/CalendarPage'
 import LibraryPhoto from '@/components/media/LibraryPhoto'
@@ -83,10 +85,18 @@ export default function HomePage() {
     <div className="heritage-home">
       <section className="heritage-hero" aria-labelledby="hero-title">
         <div className="site-container heritage-hero-copy">
+          <HeritageMotif />
           <p className="heritage-kicker">
             PAKISTAN’S NATIONAL MEMORY <span>·</span> SINCE 1951
           </p>
-          <h1 id="hero-title">Welcome to the National Library.</h1>
+          <h1 id="hero-title" aria-label="Welcome to the National Library.">
+            <span className="motion-line" aria-hidden="true">
+              <span>Welcome to the </span>
+            </span>
+            <span className="motion-line" aria-hidden="true">
+              <span>National Library.</span>
+            </span>
+          </h1>
           <p className="heritage-hero-lead">
             Preserving Pakistan’s literary heritage. Opening a world of
             knowledge.
@@ -94,8 +104,29 @@ export default function HomePage() {
           <Link className="heritage-hero-link" to="/about">
             About us <ArrowRight size={20} />
           </Link>
+          <a
+            className="hero-scroll-cue"
+            href="#library-services"
+            onClick={(event) => {
+              event.preventDefault()
+              document
+                .getElementById('library-services')
+                ?.focus({ preventScroll: true })
+              document.getElementById('library-services')?.scrollIntoView({
+                behavior:
+                  document.documentElement.dataset.motion === 'full'
+                    ? 'smooth'
+                    : 'auto',
+              })
+            }}
+          >
+            <span aria-hidden="true">↓</span> Explore your library
+          </a>
         </div>
-        <figure className="heritage-hero-photo">
+        <figure
+          className="heritage-hero-photo"
+          data-motion-hero-image={original ? undefined : 'illustration'}
+        >
           {!missingHero && (
             <img
               src={
@@ -138,6 +169,8 @@ export default function HomePage() {
         </figure>
       </section>
       <section
+        id="library-services"
+        tabIndex={-1}
         className="site-container heritage-section heritage-services"
         aria-labelledby="service-heading"
       >
@@ -227,7 +260,9 @@ export default function HomePage() {
           <dl className="heritage-stat-grid">
             {stats.map(([label, value]) => (
               <div key={label}>
-                <dd>{value}</dd>
+                <dd>
+                  <AnimatedNumber value={value} />
+                </dd>
                 <dt>{label}</dt>
               </div>
             ))}

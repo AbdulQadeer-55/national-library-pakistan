@@ -10,8 +10,8 @@ const phase = process.argv[2] || 'after'
 const menusOnly = process.argv.includes('--menus-only')
 if (!['before', 'after'].includes(phase)) throw new Error('Use before or after')
 const base = process.env.NLP_AUDIT_URL || 'http://127.0.0.1:5173/'
-const output = resolve('docs/ui-review')
-const captures = resolve('frontend/test-results/ui-review')
+const output = resolve(process.env.NLP_AUDIT_OUTPUT || 'docs/ui-review')
+const captures = resolve(process.env.NLP_AUDIT_CAPTURES || 'frontend/test-results/ui-review')
 await mkdir(`${output}/screenshots`, { recursive: true })
 await mkdir(captures, { recursive: true })
 const browser = await chromium.launch({ headless: true })
@@ -83,7 +83,7 @@ for (const width of widths) {
         })
         await page.screenshot({ path: `${output}/screenshots/${phase}-${slug}-${width}.png`, fullPage: true })
       }
-      if (phase === 'after') await page.screenshot({ path: `${captures}/${slug}-${width}.png`, fullPage: true })
+      if (phase === 'after' && process.env.NLP_AUDIT_CAPTURE_ALL !== 'false') await page.screenshot({ path: `${captures}/${slug}-${width}.png`, fullPage: true })
     }
   }
   console.log(`${phase}: ${routes.length} routes checked at ${width}px`)

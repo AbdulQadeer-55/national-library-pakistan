@@ -1,0 +1,55 @@
+{
+  "menuChecks": [
+    {
+      "width": 320,
+      "height": 812,
+      "menuBottom": 798.59375,
+      "searchBottom": 501.109375,
+      "lastLinkDestination": "/downloads"
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "menuBottom": 798.59375,
+      "searchBottom": 423.328125,
+      "lastLinkDestination": "/downloads"
+    },
+    {
+      "width": 425,
+      "height": 812,
+      "menuBottom": 798.59375,
+      "searchBottom": 398.578125,
+      "lastLinkDestination": "/downloads"
+    },
+    {
+      "width": 768,
+      "height": 812,
+      "menuBottom": 798.234375,
+      "searchBottom": 437.828125,
+      "lastLinkDestination": "/downloads"
+    },
+    {
+      "width": 1024,
+      "height": 812,
+      "menuBottom": 798.234375,
+      "searchBottom": 438.671875,
+      "lastLinkDestination": "/downloads"
+    },
+    {
+      "width": 320,
+      "height": 480,
+      "menuBottom": 466.59375,
+      "searchBottom": 466.59375,
+      "lastLinkDestination": "/downloads"
+    }
+  ],
+  "violations": [],
+  "errors": [],
+  "frames": {
+    "samples": 145,
+    "medianMs": 16.699999999999818,
+    "p95Ms": 16.700000000000273,
+    "over33ms": 0,
+    "hardwareConcurrency": 8
+  }
+}

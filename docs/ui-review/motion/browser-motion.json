@@ -1,0 +1,27 @@
+{
+  "routes": 56,
+  "widths": [
+    375,
+    768,
+    1440
+  ],
+  "checks": 168,
+  "failures": [],
+  "errors": [],
+  "failedRequests": [],
+  "frames": {
+    "samples": 145,
+    "medianMs": 16.699999999999818,
+    "p95Ms": 16.700000000000273,
+    "over33ms": 0,
+    "hardwareConcurrency": 8
+  },
+  "concurrentAuditFrames": {
+    "samples": 111,
+    "medianMs": 16.70000000001164,
+    "p95Ms": 49.899999999965075,
+    "over33ms": 14,
+    "hardwareConcurrency": 8
+  },
+  "frameProbeContext": "Isolated final production run after concurrent browser tests stopped; earlier concurrent sweep retained separately."
+}

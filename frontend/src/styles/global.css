@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #01411C;
-  --color-primary-dark: #002D13;
-  --color-secondary: #A9CDB4;
-  --color-surface: #E4EBE4;
-  --color-dark: #111111;
+  --color-primary: #146B52;
+  --color-primary-dark: #172D27;
+  --color-secondary: #249D78;
+  --color-surface: #E5F4EE;
+  --color-dark: #172D27;
 
-  --font-heading: "Source Serif 4 Variable", Georgia, serif;
-  --font-body: "Source Sans 3 Variable", Arial, sans-serif;
-  --font-urdu: "Noto Nastaliq Urdu", serif;
+  --font-heading: "Cormorant Garamond Variable", Georgia, serif;
+  --font-body: "Manrope Variable", Arial, sans-serif;
+  --font-urdu: "Gulzar", serif;
 }
 
 :root {
   font-family: var(--font-body);
   background: #ffffff;
-  color: #111111;
+  color: #172D27;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -50,12 +50,12 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid #397B50;
+  outline: 3px solid #146B52;
   outline-offset: 4px;
 }
 
 ::selection {
-  background: #01411C;
+  background: #146B52;
   color: white;
 }
 
@@ -70,14 +70,14 @@ button {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  background: #01411C;
+  background: #146B52;
   color: white;
   padding: 14px 24px;
   font-weight: 600;
 }
 
 .primary-button:hover {
-  background: #002D13;
+  background: #172D27;
 }
 
 [dir="rtl"] {
