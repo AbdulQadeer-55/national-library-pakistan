@@ -1,27 +1,87 @@
-# National Library of Pakistan
+<div align="center">
 
-Official Website Redevelopment Project
+  <img src="./nlp-logo.png" alt="National Library of Pakistan logo" width="110" />
 
-## Organization
-National Library of Pakistan
-National Heritage & Culture Division
-Government of Pakistan
+  <h1>National Library of Pakistan</h1>
 
-## Developer
-Abdul Qadeer
-Computer Programmer (BPS-17)
-IT Section Incharge
+  <p><strong>Website Redevelopment Project</strong></p>
+  <p>A modern digital gateway to Pakistan’s knowledge, culture, and literary heritage.</p>
 
-## Design
-Pakistan Green and White
-Editorial typography
-Responsive and accessible interface
+  <p>
+    <a href="#overview">Overview</a> ·
+    <a href="#technology">Technology</a> ·
+    <a href="#getting-started">Getting Started</a> ·
+    <a href="#project-structure">Project Structure</a>
+  </p>
 
-## Proposed Technology Stack
-Frontend: React, TypeScript, Vite, Tailwind CSS
-Backend: Subject to NTC hosting confirmation
-Database: Subject to NTC hosting confirmation
-Hosting: NTC Windows Server with Plesk
+</div>
 
-## Project Status
-Development
+---
+
+## Overview
+
+Website redevelopment for the **National Library of Pakistan**, under the **National Heritage & Culture Division, Government of Pakistan**.
+
+The project brings together an editorial visual identity, responsive layouts, and accessible interface design to support the library’s public-facing digital experience.
+
+> **Status:** In development. Backend, database, and hosting arrangements remain subject to NTC confirmation.
+
+## Design Direction
+
+- **National identity** — Pakistan green and white as the core visual palette.
+- **Editorial typography** — clear hierarchy and reading-focused layouts.
+- **Responsive experience** — interfaces designed for desktop, tablet, and mobile.
+- **Accessibility** — inclusive navigation and readable content presentation.
+
+## Technology
+
+| Layer | Technology / Plan |
+| --- | --- |
+| Frontend | React, TypeScript |
+| Build tooling | Vite |
+| Styling | Tailwind CSS |
+| Unit testing | Vitest |
+| Browser testing | Playwright |
+| Backend & database | Pending NTC hosting confirmation |
+| Proposed hosting | NTC Windows Server with Plesk |
+
+## Getting Started
+
+Install Node.js and npm, then run these commands from the project root:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Open [the local development site](http://127.0.0.1:5173).
+
+### Development Commands
+
+Run the following commands from the [frontend](./frontend/) directory:
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run typecheck` | Check TypeScript types |
+| `npm test` | Run unit tests |
+| `npm run test:browser` | Run browser tests |
+| `npm run build` | Type-check and build for production |
+| `npm run preview` | Preview the production build locally |
+
+## Project Structure
+
+| Directory | Purpose |
+| --- | --- |
+| [frontend](./frontend/) | Public website application and frontend tests |
+| [backend](./backend/) | Backend source and supporting resources |
+| [database](./database/) | Database resources |
+| [deployment](./deployment/) | Deployment resources |
+| [docs](./docs/) | Architecture, design, security, and user documentation |
+| [scripts](./scripts/) | Project utilities and maintenance scripts |
+| [tests](./tests/) | Project-level testing resources |
+
+---
+
+**Abdul Qadeer**
