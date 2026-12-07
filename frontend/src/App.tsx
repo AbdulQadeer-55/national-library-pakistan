@@ -1,5 +1,4 @@
 import {
-  DeveloperPage,
   DigitalTransformationPage,
   WhoWeArePage,
 } from '@/pages/shared/DeveloperPages'
@@ -24,6 +23,9 @@ import './styles/office-contacts.css'
 import './styles/design-system.css'
 import './styles/contemporary.css'
 import './styles/motion.css'
+import './styles/interactions.css'
+import './styles/footer.css'
+import './styles/editorial-refinement.css'
 import { MotionProvider } from '@/motion/preferences'
 import { useMotionSystem } from '@/motion/useMotionSystem'
 
@@ -97,9 +99,7 @@ function SiteApp() {
                   key={path}
                   path={path}
                   element={
-                    path === '/website-design-development' ? (
-                      <DeveloperPage />
-                    ) : path === '/digital-transformation' ? (
+                    path === '/digital-transformation' ? (
                       <DigitalTransformationPage />
                     ) : path === '/who-we-are' ? (
                       <WhoWeArePage />

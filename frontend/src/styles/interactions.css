@@ -1,0 +1,96 @@
+/* One interaction boundary for legacy feature styles. No link, link child,
+   or navigation button should regain an underline on hover or route changes. */
+body :is(a, a *, button, button *) {
+  text-decoration: none !important;
+}
+
+/* Inline links remain distinguishable in reading content without an underline. */
+:is(.nlp-content, .news-prose, .heritage-source, figcaption) a:not(.primary-button) {
+  font-weight: 600;
+}
+
+.kb-inspired-header .kb-nav-trigger {
+  background: transparent;
+  transition: color 180ms ease;
+}
+.kb-inspired-header .kb-nav-trigger:is(:hover, :focus-visible, .is-current, [aria-expanded='true']) {
+  color: var(--nlp-jade);
+  background: transparent;
+}
+.kb-inspired-header .kb-utility-links :is(a, button):is(:hover, :focus-visible),
+.kb-inspired-header .kb-search :is(a, button):is(:hover, :focus-visible),
+.kb-inspired-header .kb-close:is(:hover, :focus-visible) {
+  color: var(--nlp-jade);
+  background: transparent;
+}
+.kb-inspired-header .kb-mega-column a:is(:hover, :focus-visible, [aria-current='page']) {
+  color: var(--nlp-jade);
+  background: transparent;
+}
+.kb-inspired-header .kb-mega-column a:is(:hover, :focus-visible) :is(span, svg) {
+  color: inherit;
+}
+.kb-inspired-header .kb-brand:hover { color: var(--nlp-ink); }
+
+/* Text links: jade at rest, deep forest on interaction. Card and filled-button
+   surfaces keep their own background / foreground pairs. */
+main :is(
+  .heritage-inline, .heritage-source a, .heritage-mast a,
+  .nlp-page-hero a, .news-hero a, .news-source a, .news-empty a,
+  .office-links a, .office-page-link, .dp-text-link, .dp-email,
+  .dp-links a, .phase9-aside a, .cal-notice a, .cal-entry a,
+  .cal-bottom a, .nlp-text-link, figcaption a
+):is(:hover, :focus-visible),
+.nlp-content a:not(.primary-button):not(.service-link):is(:hover, :focus-visible),
+.nlp-page-side a:is(:hover, :focus-visible) {
+  color: var(--nlp-ink);
+}
+main :is(.heritage-service, .heritage-collection, .phase9-card, .dp-overview-link):is(:hover, :focus-visible) h3,
+.news-card > a:is(:hover, :focus-visible) h3,
+.heritage-end a:is(:hover, :focus-visible) h3 {
+  color: var(--nlp-jade);
+}
+.nlp-content .service-link:is(:hover, :focus-visible) {
+  color: var(--nlp-ink);
+  background: var(--nlp-mint);
+}
+.primary-button:is(:hover, :focus-visible),
+.dp-button:is(:hover, :focus-visible),
+.heritage-hero .heritage-hero-link:is(:hover, :focus-visible) {
+  color: var(--nlp-white);
+  background: var(--nlp-ink);
+}
+.heritage-visit a:not(.heritage-hero-link):is(:hover, :focus-visible),
+.kb-literary a:is(:hover, :focus-visible) {
+  color: var(--nlp-ink);
+}
+.heritage-visit .heritage-hero-link:is(:hover, :focus-visible) {
+  color: var(--nlp-ink);
+}
+body a.library-map-link {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  gap: .5rem;
+  color: var(--nlp-jade);
+  font-size: .875rem;
+  font-weight: 700;
+}
+body a.library-map-link:is(:hover, :focus-visible) {
+  color: var(--nlp-ink);
+}
+.heritage-visit .library-map-link {
+  margin-inline-start: 1rem;
+}
+@media (max-width: 640px) {
+  .heritage-visit .library-map-link { display: flex; margin-inline-start: 0; }
+}
+/* Preserve visible keyboard feedback independently of hover color. */
+body :is(a, button, summary):focus-visible {
+  outline: 3px solid var(--nlp-jade);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kb-inspired-header .kb-nav-trigger { transition: none; }
+}

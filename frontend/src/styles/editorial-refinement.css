@@ -1,0 +1,515 @@
+/* Open editorial layouts: white, eucalyptus and deep jade. */
+:root {
+  --nlp-panel-radius: .2rem;
+  --nlp-panel-shadow: 0 12px 32px #172d270d;
+}
+
+.heritage-home .heritage-hero {
+  display: block;
+  background: var(--nlp-paper);
+  border-bottom: 1px solid var(--nlp-border);
+}
+
+.heritage-home .heritage-hero-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: center;
+  max-width: 1440px;
+  padding-block: clamp(2.25rem, 5vw, 4.75rem);
+  text-align: start;
+  background: transparent;
+}
+
+.heritage-hero-copy > .heritage-motif {
+  inset: auto auto 0 36%;
+  width: clamp(80px, 15vw, 200px);
+  opacity: .09;
+}
+
+.hero-intro,
+.hero-catalogue {
+  min-width: 0;
+}
+
+.heritage-home .heritage-hero h1 {
+  max-width: none;
+  margin-block: .5rem 1rem;
+  font-size: clamp(2.75rem, 2rem + 3.7vw, 5.8rem);
+  font-weight: 500;
+  letter-spacing: -.045em;
+}
+
+.heritage-home .heritage-hero-lead {
+  max-width: 35ch;
+  margin: 0;
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .15rem 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.hero-links a,
+.hero-catalogue-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--nlp-jade);
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.hero-links a:hover,
+.hero-catalogue-links a:hover,
+.kb-inspired-header .kb-search-results a:hover {
+  color: var(--nlp-ink);
+}
+
+.site-search-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .75rem;
+}
+
+.site-search-label kbd {
+  color: var(--nlp-muted);
+  font: 600 .8rem/1.5 var(--font-body);
+}
+
+@media (pointer: coarse) {
+  .site-search-label kbd { display: none; }
+}
+
+.hero-links .hero-scroll-cue {
+  margin: 0;
+  letter-spacing: normal;
+}
+
+.hero-catalogue {
+  padding: .5rem 0 .5rem clamp(1rem, 3vw, 2.5rem);
+  background: transparent;
+  color: var(--nlp-ink);
+  border: 0;
+  border-inline-start: 1px solid var(--nlp-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.hero-catalogue > svg {
+  color: var(--nlp-jade);
+}
+
+.heritage-home .hero-catalogue h2 {
+  margin: .75rem 0 1rem;
+  font-size: clamp(1.875rem, 2.7vw, 2.75rem);
+}
+
+.hero-catalogue label {
+  display: block;
+  margin-bottom: .5rem;
+  color: var(--nlp-muted);
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.hero-catalogue .heritage-search-input {
+  align-items: stretch;
+  gap: .35rem;
+  min-width: 0;
+  padding: .25rem;
+  border-radius: .3rem;
+  border-color: var(--nlp-control-border);
+  background: var(--nlp-paper);
+}
+
+.hero-catalogue .heritage-search-input input {
+  padding-inline: .55rem;
+  font-size: 1rem;
+}
+
+.hero-catalogue input:focus-visible {
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+.hero-catalogue .primary-button {
+  min-height: 44px;
+  gap: .5rem;
+  padding: .55rem .8rem;
+}
+
+.hero-catalogue-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.15rem;
+  margin-top: .6rem;
+}
+
+.heritage-home .heritage-hero .heritage-hero-photo {
+  width: min(calc(100% - 2 * var(--nlp-gutter)), 1312px);
+  max-width: none;
+  margin: 0 auto clamp(1.15rem, 3vw, 2.25rem);
+  border: 0;
+  border-radius: 0;
+}
+
+.heritage-home .heritage-hero .heritage-hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+}
+
+.heritage-home .heritage-hero .heritage-hero-photo figcaption {
+  padding: .5rem .8rem;
+  background: var(--nlp-white);
+  text-align: start;
+}
+
+main :is(.heritage-service, .heritage-collection, .news-card, .office-card, .phase9-card, .nlp-doc-card, .dp-overview-link) {
+  border-radius: var(--nlp-panel-radius);
+}
+
+main :is(.heritage-image, .news-card .news-photo) {
+  border-start-start-radius: calc(var(--nlp-panel-radius) - 1px);
+  border-start-end-radius: calc(var(--nlp-panel-radius) - 1px);
+}
+
+.news-page .news-hero,
+.nlp-page-hero,
+.heritage-page .heritage-mast {
+  border-bottom: 1px solid var(--nlp-border);
+  background: var(--nlp-paper);
+}
+
+.heritage-page .heritage-mast::after {
+  background: var(--nlp-mint);
+}
+
+.nlp-page-side a[aria-current='page'] {
+  color: var(--nlp-ink);
+  font-weight: 750;
+}
+
+@media (max-width: 840px) {
+  .heritage-home .heritage-hero-copy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-catalogue {
+    width: min(100%, 38rem);
+    padding: 1.5rem 0 0;
+    border-inline-start: 0;
+    border-top: 1px solid var(--nlp-border);
+  }
+  .heritage-hero-copy > .heritage-motif {
+    inset: 1rem 0 auto auto;
+  }
+}
+
+@media (max-width: 374px) {
+  .hero-catalogue .heritage-search-input {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .hero-catalogue .heritage-search-input input {
+    width: 100%;
+  }
+}
+
+/* Service wayfinding is a set of open rows, not a wall of boxed tiles. */
+.heritage-home .heritage-services {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr);
+  grid-template-rows: min-content 1fr;
+  column-gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.heritage-services > .heritage-kicker {
+  grid-column: 1;
+  margin-bottom: .75rem;
+}
+
+.heritage-home .heritage-services > h2 {
+  grid-column: 1;
+  max-width: 12ch;
+  font-size: clamp(2.25rem, 4.3vw, 4rem);
+}
+
+.heritage-services .heritage-service-grid {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: block;
+  margin: 0;
+  border-top: 1px solid var(--nlp-border);
+}
+
+.heritage-home .heritage-service {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 24px;
+  column-gap: 1.25rem;
+  row-gap: .25rem;
+  min-height: 0;
+  padding: 1.35rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--nlp-border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.heritage-home .heritage-service h3 {
+  grid-column: 2;
+  margin: 0;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+}
+
+.heritage-home .heritage-service > svg:first-child {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  margin-top: .15rem;
+}
+
+.heritage-home .heritage-service p {
+  grid-column: 2;
+  margin: 0;
+  font-size: .9375rem;
+}
+
+.heritage-home .heritage-service .heritage-arrow {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: center;
+  margin: 0;
+}
+
+.heritage-home .heritage-service:hover {
+  background: transparent;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Image-led collection features retain a magazine layout without card shells. */
+.heritage-home .heritage-collection {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.heritage-home .heritage-collection > div:last-child {
+  padding: 1.25rem 0 0;
+}
+
+.heritage-home .heritage-collection h3 {
+  font-size: clamp(1.75rem, 2.7vw, 2.5rem);
+}
+
+.heritage-home .heritage-collection:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.heritage-stat-grid {
+  padding-block: 2rem;
+  margin-block: 3rem 0;
+}
+
+.heritage-stat-grid dd {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 500;
+}
+
+/* News reads as an editorial index. Large placeholder images are unnecessary. */
+.news-home-band {
+  border-block: 1px solid var(--nlp-border);
+}
+
+.news-home-band .news-grid,
+.news-page .news-grid {
+  display: block;
+  border-top: 1px solid var(--nlp-border);
+}
+
+.news-grid .news-card {
+  border: 0;
+  border-bottom: 1px solid var(--nlp-border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.news-grid .news-card > a {
+  display: flex;
+  flex-direction: row;
+  gap: 1.5rem;
+  padding-block: 1.75rem;
+}
+
+.news-grid .news-card .news-graphic {
+  display: none;
+}
+
+.news-grid .news-card .news-photo:not(.news-graphic) {
+  width: 200px;
+  flex: 0 0 200px;
+  align-self: start;
+  border-radius: 0;
+}
+
+.news-grid .news-card .news-card-copy {
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(130px, .5fr) minmax(0, 2fr) auto;
+  gap: .6rem 2rem;
+  align-items: start;
+}
+
+.news-card-copy > .news-meta {
+  grid-row: 1 / span 2;
+  display: grid;
+  gap: .35rem;
+}
+
+.news-card-copy > h3 {
+  grid-column: 2;
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  max-width: 38ch;
+}
+
+.news-grid .news-card-copy > p:not(.news-meta) {
+  grid-column: 2;
+  margin: 0;
+  max-width: 65ch;
+}
+
+.news-card-copy > .news-read {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: center;
+  margin: 0;
+  padding: 0;
+  font-size: .875rem;
+}
+
+.news-grid .news-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Administrative links and office directories need rules and spacing, not boxes. */
+.nlp-content .service-link,
+.phase9-content .phase9-card,
+.dp-capabilities > .dp-overview-link {
+  border: 0;
+  border-bottom: 1px solid var(--nlp-border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 1rem 0;
+}
+
+.nlp-content .service-link:hover,
+.phase9-content .phase9-card:hover,
+.dp-capabilities > .dp-overview-link:hover {
+  background: transparent;
+  transform: none;
+  box-shadow: none;
+}
+
+.office-contact-panel .office-card {
+  border: 0;
+  border-top: 1px solid var(--nlp-border);
+  border-radius: 0;
+  padding-inline: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.library-social-panel {
+  background: var(--nlp-paper);
+  border: 0;
+  border-block: 1px solid var(--nlp-border);
+  border-radius: 0;
+}
+
+.library-social-panel .library-social-cards a {
+  border: 0;
+  border-top: 1px solid var(--nlp-border);
+  border-radius: 0;
+  padding-inline: 0;
+  background: transparent;
+}
+
+.library-social-panel .library-social-cards a:hover {
+  background: transparent;
+  box-shadow: none;
+}
+
+.heritage-home .heritage-visit {
+  background: var(--nlp-mint);
+}
+
+.heritage-home .heritage-hours {
+  background: transparent;
+  border: 0;
+  border-inline-start: 1px solid #b4cec2;
+  padding: 0 0 0 clamp(1.5rem, 4vw, 3rem);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html[data-motion='full'] .heritage-service .heritage-arrow,
+  html[data-motion='full'] .news-read svg {
+    transition: transform 280ms var(--motion-ease);
+  }
+  html[data-motion='full'] .heritage-service:hover .heritage-arrow,
+  html[data-motion='full'] .news-card:hover .news-read svg {
+    transform: translateX(5px);
+  }
+}
+
+@media (max-width: 840px) {
+  .heritage-home .heritage-services {
+    display: block;
+  }
+  .heritage-home .heritage-services > h2 {
+    max-width: 21ch;
+    margin-bottom: 2rem;
+  }
+  .news-grid .news-card .news-card-copy {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .65rem;
+  }
+  .news-card-copy > .news-meta,
+  .news-card-copy > h3,
+  .news-grid .news-card-copy > p:not(.news-meta),
+  .news-card-copy > .news-read {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .news-card-copy > .news-meta {
+    display: flex;
+    gap: .5rem 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .news-grid .news-card .news-photo:not(.news-graphic) {
+    width: 110px;
+    flex-basis: 110px;
+  }
+  .heritage-home .heritage-service {
+    column-gap: .875rem;
+  }
+  .heritage-home .heritage-hours {
+    padding: 1.5rem 0 0;
+    border-inline-start: 0;
+    border-top: 1px solid #b4cec2;
+  }
+}

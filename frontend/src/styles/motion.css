@@ -97,24 +97,11 @@
   position: relative;
   text-decoration: none !important;
 }
-.kb-nav-trigger::after {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  bottom: 22px;
-  height: 2px;
-  background: var(--nlp-emerald);
-  transform: scaleX(0);
-  transform-origin: left;
+.kb-nav-trigger > svg {
   transition: transform var(--motion-hover) var(--motion-ease);
 }
-.kb-nav-trigger:is(
-    :hover,
-    :focus-visible,
-    .is-current,
-    [aria-expanded='true']
-  )::after {
-  transform: scaleX(1);
+.kb-nav-trigger[aria-expanded='true'] > svg {
+  transform: rotate(180deg);
 }
 .kb-mega:not([hidden]),
 .kb-search:not([hidden]) {
@@ -215,9 +202,17 @@
 .footer-back-top svg {
   transition:
     transform var(--motion-hover) var(--motion-ease),
+    scale var(--motion-micro) var(--motion-ease),
     background-color var(--motion-micro) ease,
     color var(--motion-micro) ease,
     border-color var(--motion-micro) ease;
+}
+/* Press feedback belongs to filled controls, not ordinary text links. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion='full']
+    :is(.primary-button, .dp-button, .heritage-hero-link, .nlp-doc-download):active:not(:disabled, [aria-disabled='true']) {
+    scale: 0.98;
+  }
 }
 .heritage-collection,
 .news-card,
@@ -343,9 +338,6 @@ summary,
   }
   .kb-nav.is-open {
     animation: panel-unfold var(--motion-component) var(--motion-ease) both;
-  }
-  .kb-nav-trigger::after {
-    bottom: 8px;
   }
 }
 @keyframes panel-unfold {

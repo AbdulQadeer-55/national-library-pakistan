@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
-  ArrowUpRight,
   Mail,
   Landmark,
   Code2,
@@ -12,88 +11,8 @@ import {
   CalendarDays,
   FileText,
 } from 'lucide-react'
-import { developer } from '@/data/developer'
 import '@/styles/developer-profile.css'
 
-function Portrait() {
-  return (
-    <figure className="dp-portrait">
-      <div className="dp-portrait-frame">
-        <img
-          src={`${import.meta.env.BASE_URL}images/developer/abdul-qadeer.webp`}
-          alt="Abdul Qadeer, website developer"
-          width={800}
-          height={1000}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-    </figure>
-  )
-}
-function Skills() {
-  return (
-    <ul className="dp-skills" aria-label="Areas of expertise">
-      {developer.skills.map((skill) => (
-        <li key={skill}>{skill}</li>
-      ))}
-    </ul>
-  )
-}
-function Identity({ level = 3 }: { level?: 2 | 3 }) {
-  const Heading = level === 2 ? 'h2' : 'h3'
-  return (
-    <>
-      <p className="heritage-kicker">IN-HOUSE DESIGN &amp; ENGINEERING</p>
-      <Heading className="dp-name">{developer.name}</Heading>
-      <p className="dp-role">
-        {developer.designation} | {developer.responsibility}
-      </p>
-      <p className="dp-organization">
-        {developer.organization} · Government of Pakistan
-      </p>
-    </>
-  )
-}
-export function DeveloperHighlight() {
-  return (
-    <section className="dp-home" aria-labelledby="dp-home-heading">
-      <div className="site-container dp-section">
-        <p className="heritage-kicker">
-          DIGITAL TRANSFORMATION &amp; TECHNOLOGICAL INNOVATION
-        </p>
-        <h2 id="dp-home-heading">Engineering the digital future.</h2>
-        <div className="dp-gold-rule" />
-        <div className="dp-feature">
-          <Portrait />
-          <div className="dp-details">
-            <Identity />
-            <p className="dp-copy">
-              Technology professional specializing in artificial intelligence,
-              enterprise software engineering, cybersecurity and digital
-              transformation. Responsible for the in-house design and
-              development of the National Library of Pakistan website.
-            </p>
-            <Skills />
-            <a className="dp-email" href={`mailto:${developer.email}`}>
-              <Mail size={19} aria-hidden="true" />
-              {developer.email}
-            </a>
-            <div className="dp-actions">
-              <Link className="dp-button" to="/website-design-development">
-                Professional profile <ArrowRight size={20} aria-hidden="true" />
-              </Link>
-              <Link className="dp-text-link" to="/digital-transformation">
-                Explore digital initiatives{' '}
-                <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
 function Mast({
   title,
   subtitle,
@@ -117,87 +36,6 @@ function Mast({
         <p>{subtitle}</p>
       </div>
     </section>
-  )
-}
-export function DeveloperPage() {
-  return (
-    <div className="heritage-page dp-page">
-      <Mast
-        title="Website design & development"
-        kicker="THE PEOPLE BEHIND THE PLATFORM"
-        subtitle="In-house engineering and the expertise behind the National Library’s digital experience."
-      />
-      <section className="site-container dp-section">
-        <div className="dp-feature">
-          <Portrait />
-          <div className="dp-details">
-            <Identity level={2} />
-            <p className="dp-copy">
-              Technology professional whose work spans intelligent software
-              systems, enterprise infrastructure and technology-enabled public
-              services. He designed and developed the redesigned National
-              Library of Pakistan website in-house.
-            </p>
-            <Skills />
-            <a className="dp-email" href={`mailto:${developer.email}`}>
-              <Mail size={19} aria-hidden="true" />
-              {developer.email}
-            </a>
-          </div>
-        </div>
-      </section>
-      <section className="dp-tinted">
-        <div className="site-container dp-section">
-          <p className="heritage-kicker">PROFESSIONAL EXPERTISE</p>
-          <h2>Technical capabilities.</h2>
-          <div className="dp-capabilities">
-            {developer.competencies.map(([title, description]) => (
-              <article key={title}>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section className="site-container dp-section dp-profile-end">
-        <div>
-          <p className="heritage-kicker">INSTITUTIONAL CONTRIBUTION</p>
-          <h2>Designed for public service.</h2>
-          <p>
-            Website architecture, user experience, responsive interfaces,
-            information organization, digital accessibility and integration of
-            institutional information and services.
-          </p>
-          <Link className="dp-text-link" to="/digital-transformation">
-            View the digital transformation initiative <ArrowRight size={20} />
-          </Link>
-        </div>
-        <aside className="dp-links" aria-label="Professional links">
-          <h3>Professional links</h3>
-          <a href={`mailto:${developer.email}`}>
-            <Mail size={20} />
-            <span>{developer.email}</span>
-          </a>
-          <a
-            href={developer.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span>LinkedIn profile</span>
-            <ArrowUpRight size={20} />
-          </a>
-          <a href={developer.github} target="_blank" rel="noopener noreferrer">
-            <span>GitHub portfolio</span>
-            <ArrowUpRight size={20} />
-          </a>
-          <p>
-            External professional profiles are separate from the Library’s
-            official services.
-          </p>
-        </aside>
-      </section>
-    </div>
   )
 }
 const features = [
@@ -299,9 +137,6 @@ export function DigitalTransformationPage() {
               </p>
             </article>
           </div>
-          <Link className="dp-text-link" to="/website-design-development">
-            Website design &amp; development <ArrowRight size={20} />
-          </Link>
         </div>
       </section>
     </div>
@@ -330,7 +165,6 @@ export function WhoWeArePage() {
             ['Leadership', '/leadership'],
             ['Administration', '/administration'],
             ['Digital transformation', '/digital-transformation'],
-            ['Website design & development', '/website-design-development'],
           ].map(([title, path]) => (
             <Link className="dp-overview-link" key={path} to={path}>
               <h3>{title}</h3>

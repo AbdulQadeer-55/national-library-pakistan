@@ -9,7 +9,7 @@ const types = [
   'Complaint',
   'Accessibility issue',
   'Technical issue',
-  'Membership or reader services',
+  'Reader services',
   'ISBN or legal deposit',
 ]
 export default function FeedbackPage() {

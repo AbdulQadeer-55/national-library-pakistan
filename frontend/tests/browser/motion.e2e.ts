@@ -61,13 +61,11 @@ test('editorial motion finishes with readable content and accurate, stable stati
 test('saved reduced motion stops animations and persists across routes and reload', async ({
   page,
 }) => {
-  await page.goto('/#/')
-  const toggle = page.getByRole('button', {
-    name: 'Reduce motion',
-    exact: true,
+  await page.addInitScript(() => {
+    localStorage.setItem('nlp-motion-preference', 'reduced')
   })
-  await toggle.click()
-  await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+  await page.goto('/#/')
+  await expect(page.getByRole('button', { name: 'Reduce motion', exact: true })).toHaveCount(0)
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced')
   expect(
     await page
@@ -79,17 +77,13 @@ test('saved reduced motion stops animations and persists across routes and reloa
             .filter((a) => a.playState === 'running').length,
       ),
   ).toBe(0)
-  await page.goto('/#/website-design-development')
+  await page.goto('/#/digital-transformation')
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced')
   await expect(page.locator('main')).not.toContainText(
     /3\+ years|public.private|private-sector/i,
   )
   await page.reload()
-  await expect(
-    page.getByRole('button', { name: 'Reduce motion', exact: true }),
-  ).toHaveAttribute('aria-pressed', 'true')
-  await page.getByRole('button', { name: 'Reduce motion', exact: true }).click()
-  await expect(page.locator('html')).toHaveAttribute('data-motion', 'full')
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced')
 })
 
 test('live device preference overrides website motion and preserves keyboard navigation', async ({
@@ -100,7 +94,7 @@ test('live device preference overrides website motion and preserves keyboard nav
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced')
   await expect(
     page.getByRole('button', { name: 'Motion reduced by device' }),
-  ).toBeDisabled()
+  ).toHaveCount(0)
   await page.getByRole('link', { name: 'Explore your library' }).click()
   await expect(page.locator('#library-services')).toBeFocused()
   await expect(page).toHaveURL(/#\/$/)
@@ -163,7 +157,7 @@ test('quiet devices omit image parallax and counters retain their final values',
     ).toBe('none')
 })
 
-test('native animation API failure leaves headings, services and profile content visible', async ({
+test('native animation API failure leaves headings, services and institutional content visible', async ({
   page,
 }) => {
   await page.addInitScript(() => {
@@ -174,9 +168,9 @@ test('native animation API failure leaves headings, services and profile content
   await page.goto('/#/')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(page.locator('.heritage-service').first()).toBeVisible()
-  await page.goto('/#/website-design-development')
+  await page.goto('/#/digital-transformation')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-  await expect(page.locator('main')).toContainText('Abdul Qadeer')
+  await expect(page.locator('main')).toContainText('Making knowledge easier to reach.')
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,

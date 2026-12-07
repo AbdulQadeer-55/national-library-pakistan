@@ -11,6 +11,13 @@ import {
 import { navigation } from '@/data/navigation'
 import { searchPages } from '@/data/search'
 
+const searchShortcuts = [
+  ['Reader services', '/administration/reader-services'],
+  ['Opening hours & directions', '/contact'],
+  ['Forms & downloads', '/downloads'],
+  ['Events calendar', '/calendar'],
+] as const
+
 export default function Header() {
   const [active, setActive] = useState<number | null>(null)
   const [mobile, setMobile] = useState(false)
@@ -79,6 +86,21 @@ export default function Header() {
   useEffect(() => {
     if (searchOpen) searchInput.current?.focus()
   }, [searchOpen])
+  useEffect(() => {
+    function openSearch(event: KeyboardEvent) {
+      if (
+        event.defaultPrevented || event.altKey || event.shiftKey ||
+        !(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'k'
+      ) return
+      event.preventDefault()
+      setActive(null)
+      setMobile(false)
+      setSearchOpen(true)
+      searchInput.current?.focus()
+    }
+    document.addEventListener('keydown', openSearch)
+    return () => document.removeEventListener('keydown', openSearch)
+  }, [])
   const normalized = query.trim().toLowerCase()
   const results = searchPages(query)
   const currentGroup = navigation.findIndex((group) =>
@@ -140,6 +162,7 @@ export default function Header() {
               type="button"
               aria-expanded={searchOpen}
               aria-controls="kb-search-panel"
+              aria-keyshortcuts="Control+K Meta+K"
               onClick={() => {
                 setSearchOpen(!searchOpen)
                 setActive(null)
@@ -273,7 +296,10 @@ export default function Header() {
           </nav>
         </div>
         <div className="kb-search" id="kb-search-panel" hidden={!searchOpen}>
-          <label htmlFor="kb-query">Find a page or service</label>
+          <div className="site-search-label">
+            <label htmlFor="kb-query">Find a page or service</label>
+            <kbd aria-hidden="true">Ctrl / ⌘ + K</kbd>
+          </div>
           <div className="kb-search-field">
             <Search aria-hidden="true" size={24} />
             <input
@@ -282,7 +308,7 @@ export default function Header() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search ISBN, membership, manuscripts…"
+              placeholder="Search ISBN, opening hours, manuscripts…"
             />
           </div>
           <p aria-live="polite">
@@ -292,12 +318,12 @@ export default function Header() {
           </p>
           {normalized && results.length === 0 && (
             <p className="kb-search-empty">
-              Try a service name such as membership, ISBN, opening hours or
+              Try a service name such as ISBN, opening hours or
               manuscripts.
             </p>
           )}
           <div className="kb-search-results">
-            {results.map(([label, path]) => (
+            {(normalized ? results : searchShortcuts).map(([label, path]) => (
               <Link key={path} to={path} onClick={reset}>
                 {label}
                 <ArrowRight size={18} aria-hidden="true" />

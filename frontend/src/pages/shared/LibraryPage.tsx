@@ -11,7 +11,6 @@ import {
   InfrastructurePage,
   CollectionsPage,
   BibliographyPage,
-  MembershipPage,
   ISBNPage,
   ContactPage,
   DownloadsPage,
@@ -20,7 +19,6 @@ import { navigation } from '@/data/navigation'
 const descriptions: Record<string, string> = {
   '/about': 'Preserving the knowledge and literary heritage of Pakistan.',
   '/collections': 'Explore the national collection and its published heritage.',
-  '/membership': 'Find out how to register as a library member.',
   '/isbn': 'Publisher registration and ISBN allocation in Pakistan.',
   '/bibliography': 'Browse the national record of Pakistani publications.',
   '/contact': 'Get in touch with the National Library of Pakistan.',
@@ -126,8 +124,6 @@ function Content({ path }: { path: string }) {
       return <BibliographyPage />
     case '/manuscripts':
       return <ManuscriptsDocumentPage />
-    case '/membership':
-      return <MembershipPage />
     case '/rules':
       return (
         <>

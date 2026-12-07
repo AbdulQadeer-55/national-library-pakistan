@@ -3,12 +3,25 @@ import { useMotionPreferences } from './preferences'
 import { quietDevice, readMotionTokens } from './tokens'
 
 const selector = [
+  'h1:not(.heritage-hero h1)',
   '.heritage-section h2',
   '.nlp-content > h2',
+  '.dp-section > h2',
+  '.office-contact-panel > h2',
+  '.library-social-panel h2',
   '.heritage-service',
   '.heritage-collection',
   '.news-card',
   '.phase9-card',
+  '.phase9-form',
+  '.dp-overview-link',
+  '.service-link-grid > a',
+  '.service-editions > article',
+  '.service-documents > article',
+  '.service-feature',
+  '.nlp-doc-card',
+  '.heritage-hours',
+  '.library-social-cards > li',
   '.office-card',
   '.cal-entry',
   '.dp-capabilities > *',
@@ -19,9 +32,6 @@ const selector = [
   '.nlp-photo-frame',
   '.service-stats > div',
   '.heritage-stat-grid > div',
-  '.heritage-mast h1',
-  '.nlp-page-hero h1',
-  '.news-hero h1',
 ].join(',')
 
 export function useMotionSystem(pathname: string) {
@@ -30,6 +40,7 @@ export function useMotionSystem(pathname: string) {
     const main = document.getElementById('main-content')
     if (!main) return
     const header = document.querySelector<HTMLElement>('header')
+    const footer = document.querySelector<HTMLElement>('.heritage-footer')
     const quiet = quietDevice()
     document.documentElement.dataset.motionQuality = quiet ? 'quiet' : 'full'
     const tokens = readMotionTokens()
@@ -52,8 +63,11 @@ export function useMotionSystem(pathname: string) {
       duration: number,
       delay = 0,
     ) => {
-      if (reduced || !node.animate) return
+      if (reduced || !node.animate || node.contains(document.activeElement)) {
+        return
+      }
       try {
+        animations.get(node)?.cancel()
         const animation = node.animate(frames, {
           duration,
           delay,
@@ -62,7 +76,7 @@ export function useMotionSystem(pathname: string) {
         })
         animations.set(node, animation)
         animation.onfinish = () => {
-          animations.delete(node)
+          if (animations.get(node) === animation) animations.delete(node)
           animation.cancel()
         }
       } catch {
@@ -76,27 +90,21 @@ export function useMotionSystem(pathname: string) {
           Array.from(node.parentElement?.children || []).indexOf(node),
           4,
         ) * tokens.stagger
-      if (node.matches('.nlp-photo-frame, .dp-portrait')) {
+      const heading = node.matches('h1, h2')
+      if (!quiet && node.matches('.nlp-photo-frame, .dp-portrait')) {
         play(
           node,
           [{ clipPath: 'inset(0 0 12% 0)' }, { clipPath: 'inset(0 0 0% 0)' }],
           tokens.section,
         )
-      } else if (node.matches('h1,h2')) {
-        play(
-          node,
-          [
-            { clipPath: 'inset(0 0 100% 0)', transform: 'translateY(12px)' },
-            { clipPath: 'inset(0 0 0% 0)', transform: 'translateY(0)' },
-          ],
-          tokens.section,
-        )
       } else {
+        // A short travel distance keeps text readable throughout the reveal.
+        const offset = quiet ? 5 : heading ? 12 : 8
         play(
           node,
-          [{ transform: 'translateY(22px)' }, { transform: 'translateY(0)' }],
+          [{ transform: `translateY(${offset}px)` }, { transform: 'translateY(0)' }],
           quiet ? tokens.component : tokens.section,
-          delay,
+          quiet || heading ? 0 : delay,
         )
       }
       if (node.matches('.heritage-timeline li')) {
@@ -170,7 +178,7 @@ export function useMotionSystem(pathname: string) {
     const focus = (event: FocusEvent) => {
       for (const [node, animation] of animations) {
         if (node.contains(event.target as Node)) {
-          animation.finish()
+          animation.cancel()
           animations.delete(node)
         }
       }
@@ -205,6 +213,11 @@ export function useMotionSystem(pathname: string) {
       if (illustration?.parentElement)
         observer.observe(illustration.parentElement)
       scan()
+      footer
+        ?.querySelectorAll('.footer-masthead, .heritage-footer-grid > *')
+        .forEach((node) => {
+          if (!node.hasAttribute('data-motion-seen')) observer?.observe(node)
+        })
       mutations = new MutationObserver((records) => {
         if (
           !records.some((record) =>
@@ -231,7 +244,7 @@ export function useMotionSystem(pathname: string) {
         )
       main
         .querySelectorAll(
-          '.heritage-hero-copy > .heritage-kicker, .heritage-hero-lead, .heritage-hero-copy > .heritage-hero-link',
+          '.hero-intro > .heritage-kicker, .heritage-hero-lead, .hero-links, .hero-catalogue',
         )
         .forEach((node, index) =>
           play(
@@ -262,6 +275,7 @@ export function useMotionSystem(pathname: string) {
     window.addEventListener('scroll', scroll, { passive: true })
     window.addEventListener('resize', scroll, { passive: true })
     main.addEventListener('focusin', focus)
+    footer?.addEventListener('focusin', focus)
     return () => {
       observer?.disconnect()
       mutations?.disconnect()
@@ -274,6 +288,7 @@ export function useMotionSystem(pathname: string) {
       window.removeEventListener('scroll', scroll)
       window.removeEventListener('resize', scroll)
       main.removeEventListener('focusin', focus)
+      footer?.removeEventListener('focusin', focus)
     }
   }, [pathname, reduced])
 }

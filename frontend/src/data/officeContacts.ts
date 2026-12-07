@@ -30,7 +30,7 @@ export const pageOfficeIds: Readonly<Record<string,readonly string[]>> = {
  '/administration/national-bibliographical-unit':['nbu'], '/bibliography':['nbu'],
  '/administration/serial-division':['serial'], '/administration/delivery-books-newspapers':['dbnb'], '/legal-deposit':['dbnb'],
  '/administration/collection-development':['acq'], '/administration/conservation':['conservation'],
- '/administration/reader-services':['readers'], '/membership':['readers'], '/rules':['readers'],
+ '/administration/reader-services':['readers'], '/rules':['readers'],
  '/administration/computer-section':['computer'], '/isbn':['isbn'], '/children-library':['children'],
  '/careers':['admin'],
 }

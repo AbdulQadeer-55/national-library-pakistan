@@ -1,4 +1,5 @@
-export const facebookPage = 'https://www.facebook.com/OfficialNationalLibraryofPakistan'
+import { socialLinks } from './socialLinks'
+export const facebookPage = socialLinks[0].url
 export const categories = ['Education','Institutional development','International cooperation','Official visits','Inclusion','Literary heritage'] as const
 export type NewsCategory = typeof categories[number]
 export type NewsItem = {slug:string; date:string; dateLabel:string; category:NewsCategory; title:string; summary:string; body:string[]; source:string; sourceLabel:string; photo?:{file:string; alt:string; credit:string; url?:string}}

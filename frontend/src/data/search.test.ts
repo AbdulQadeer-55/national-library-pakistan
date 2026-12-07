@@ -7,7 +7,6 @@ describe('service discovery', () => {
   })
   it.each([
     ['opening hours', '/contact'],
-    ['register card', '/membership'],
     ['BOOK AUTHOR', '/catalogue'],
     ['isbn', '/isbn'],
     ['rare manuscripts', '/manuscripts'],
@@ -17,5 +16,9 @@ describe('service discovery', () => {
   })
   it('requires every query term to match', () => {
     expect(searchPages('ISBN nonexistent-term')).toEqual([])
+  })
+  it('ranks the page title above pages that only match its vocabulary', () => {
+    expect(searchPages('library rates')[0]?.[1]).toBe('/library-rates')
+    expect(searchPages('google maps')[0]?.[1]).toBe('/contact')
   })
 })

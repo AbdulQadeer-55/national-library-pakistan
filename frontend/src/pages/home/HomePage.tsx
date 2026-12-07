@@ -1,9 +1,13 @@
 import AnimatedNumber from '@/motion/AnimatedNumber'
 import HeritageMotif from '@/motion/HeritageMotif'
-import { DeveloperHighlight } from '@/pages/shared/DeveloperPages'
 import { CalendarHighlights } from '@/pages/calendar/CalendarPage'
 import LibraryPhoto from '@/components/media/LibraryPhoto'
-import { responsivePhoto } from '@/components/media/responsivePhoto'
+import LibraryMapLink from '@/components/contact/LibraryMapLink'
+import {
+  libraryFacade,
+  originalLibraryFacade,
+  responsivePhoto,
+} from '@/components/media/responsivePhoto'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
@@ -12,7 +16,6 @@ import {
   Search,
   BookOpen,
   Barcode,
-  IdCard,
   MapPin,
   Clock,
 } from 'lucide-react'
@@ -34,10 +37,10 @@ const services = [
     icon: Barcode,
   },
   {
-    title: 'Become a member',
-    description: 'Explore reader registration and library rules.',
-    path: '/membership',
-    icon: IdCard,
+    title: 'Reader services',
+    description: 'Find reading facilities and research assistance.',
+    path: '/administration/reader-services',
+    icon: BookOpen,
   },
   {
     title: 'Visit the library',
@@ -73,6 +76,7 @@ export default function HomePage() {
   const [query, setQuery] = useState('')
   const [original, setOriginal] = useState(false)
   const [missingHero, setMissingHero] = useState(false)
+  const heroImage = original ? originalLibraryFacade : libraryFacade
   function search(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!query.trim()) return
@@ -86,42 +90,57 @@ export default function HomePage() {
       <section className="heritage-hero" aria-labelledby="hero-title">
         <div className="site-container heritage-hero-copy">
           <HeritageMotif />
-          <p className="heritage-kicker">
-            PAKISTAN’S NATIONAL MEMORY <span>·</span> SINCE 1951
-          </p>
-          <h1 id="hero-title" aria-label="Welcome to the National Library.">
-            <span className="motion-line" aria-hidden="true">
-              <span>Welcome to the </span>
-            </span>
-            <span className="motion-line" aria-hidden="true">
-              <span>National Library.</span>
-            </span>
-          </h1>
-          <p className="heritage-hero-lead">
-            Preserving Pakistan’s literary heritage. Opening a world of
-            knowledge.
-          </p>
-          <Link className="heritage-hero-link" to="/about">
-            About us <ArrowRight size={20} />
-          </Link>
-          <a
-            className="hero-scroll-cue"
-            href="#library-services"
-            onClick={(event) => {
-              event.preventDefault()
-              document
-                .getElementById('library-services')
-                ?.focus({ preventScroll: true })
-              document.getElementById('library-services')?.scrollIntoView({
-                behavior:
-                  document.documentElement.dataset.motion === 'full'
-                    ? 'smooth'
-                    : 'auto',
-              })
-            }}
-          >
-            <span aria-hidden="true">↓</span> Explore your library
-          </a>
+          <div className="hero-intro">
+            <p className="heritage-kicker">PAKISTAN’S NATIONAL MEMORY · SINCE 1951</p>
+            <h1 id="hero-title" aria-label="Welcome to the National Library.">
+              <span className="motion-line" aria-hidden="true"><span>Welcome to the </span></span>
+              <span className="motion-line" aria-hidden="true"><span>National Library.</span></span>
+            </h1>
+            <p className="heritage-hero-lead">
+              Preserving Pakistan’s literary heritage. Opening a world of knowledge.
+            </p>
+            <div className="hero-links">
+              <a
+                className="hero-scroll-cue"
+                href="#library-services"
+                onClick={(event) => {
+                  event.preventDefault()
+                  const section = document.getElementById('library-services')
+                  section?.focus({ preventScroll: true })
+                  section?.scrollIntoView({
+                    behavior: document.documentElement.dataset.motion === 'full' ? 'smooth' : 'auto',
+                  })
+                }}
+              >
+                <span aria-hidden="true">↓</span> Explore your library
+              </a>
+              <Link to="/about">About the library</Link>
+            </div>
+          </div>
+          <section className="hero-catalogue" aria-labelledby="search-title">
+            <BookOpen size={24} aria-hidden="true" />
+            <h2 id="search-title">Search the catalogue</h2>
+            <form onSubmit={search}>
+              <label htmlFor="heritage-query">Title, author, ISBN or keyword</label>
+              <div className="heritage-search-input">
+                <input
+                  id="heritage-query"
+                  type="search"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  required
+                />
+                <button type="submit" className="primary-button">
+                  <Search size={18} aria-hidden="true" /> Search
+                </button>
+              </div>
+            </form>
+            <nav className="hero-catalogue-links" aria-label="Catalogue shortcuts">
+              <Link to="/collections">Collections</Link>
+              <Link to="/new-arrivals">New arrivals</Link>
+              <Link to="/manuscripts">Manuscripts</Link>
+            </nav>
+          </section>
         </div>
         <figure
           className="heritage-hero-photo"
@@ -129,31 +148,11 @@ export default function HomePage() {
         >
           {!missingHero && (
             <img
-              src={
-                import.meta.env.BASE_URL +
-                'images/' +
-                (original
-                  ? 'architecture/nlp-original-facade.jpg'
-                  : 'optimized/nlp-building-1440.webp')
-              }
-              srcSet={
-                original
-                  ? undefined
-                  : [768, 1440, 2172]
-                      .map(
-                        (width) =>
-                          `${import.meta.env.BASE_URL}images/optimized/nlp-building-${width}.webp ${width}w`,
-                      )
-                      .join(', ')
-              }
+              {...responsivePhoto(heroImage.path)}
               sizes="100vw"
-              alt={
-                original
-                  ? 'National Library of Pakistan building'
-                  : 'Architectural illustration of the National Library of Pakistan'
-              }
-              width={2172}
-              height={724}
+              alt={heroImage.alt}
+              width={heroImage.width}
+              height={heroImage.height}
               fetchPriority="high"
               onError={() => {
                 if (!original) setOriginal(true)
@@ -163,7 +162,7 @@ export default function HomePage() {
           )}
           {!original && !missingHero && (
             <figcaption>
-              Architectural illustration of the National Library.
+              {libraryFacade.caption}
             </figcaption>
           )}
         </figure>
@@ -186,35 +185,6 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
-      </section>
-      <section
-        className="site-container heritage-search"
-        aria-labelledby="search-title"
-      >
-        <div>
-          <p className="heritage-kicker">EXPLORE THE CATALOGUE</p>
-          <h2 id="search-title">What will you discover?</h2>
-        </div>
-        <form onSubmit={search}>
-          <label className="sr-only" htmlFor="heritage-query">
-            Search library catalogue
-          </label>
-          <div className="heritage-search-input">
-            <Search size={23} aria-hidden="true" />
-            <input
-              id="heritage-query"
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Title, author, ISBN or keyword"
-              required
-            />
-            <button type="submit" className="primary-button">
-              Search <ArrowRight size={19} />
-            </button>
-          </div>
-          <p>Search the Online Public Access Catalogue (OPAC).</p>
-        </form>
       </section>
       <section className="heritage-collection-band">
         <div className="site-container heritage-section">
@@ -337,8 +307,9 @@ export default function HomePage() {
             <h2>Make time for discovery.</h2>
             <p>Constitution Avenue, G-5/3, Islamabad.</p>
             <Link to="/contact" className="heritage-hero-link">
-              Contact & directions <ArrowRight size={20} />
+              Contact &amp; opening hours <ArrowRight size={20} />
             </Link>
+            <LibraryMapLink />
           </div>
           <div className="heritage-hours">
             <h3>
@@ -374,7 +345,6 @@ export default function HomePage() {
           <ArrowRight size={26} />
         </Link>
       </section>
-      <DeveloperHighlight />
     </div>
   )
 }

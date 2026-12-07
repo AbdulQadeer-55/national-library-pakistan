@@ -6,12 +6,16 @@ export default function LibraryPhoto({
   alt,
   caption,
   contain = false,
+  width = 1600,
+  height = 900,
   className = '',
 }: {
   path: string
   alt: string
   caption?: string
   contain?: boolean
+  width?: number
+  height?: number
   className?: string
 }) {
   const [failedPath, setFailedPath] = useState<string | null>(null)
@@ -35,8 +39,8 @@ export default function LibraryPhoto({
             {...responsivePhoto(path)}
             sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1024px) 70vw, 900px"
             alt={alt}
-            width={1600}
-            height={contain ? 1200 : 900}
+            width={width}
+            height={height}
             loading="lazy"
             decoding="async"
             onError={() => setFailedPath(path)}

@@ -1,4 +1,7 @@
 import LibraryPhoto from '@/components/media/LibraryPhoto'
+import LibraryMapLink from '@/components/contact/LibraryMapLink'
+import { libraryFacade } from '@/components/media/responsivePhoto'
+import SocialLinks from '@/components/contact/SocialLinks'
 import AnimatedNumber from '@/motion/AnimatedNumber'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -21,7 +24,6 @@ const years = [
   '1969',
   ...Array.from({ length: 52 }, (_, i) => String(1972 + i)),
 ].reverse()
-const membership = 'downloads/Membership_form_of_NLP.pdf'
 
 function OfficialLink({ path, children }: { path: string; children: string }) {
   return (
@@ -250,58 +252,6 @@ export function BibliographyPage() {
     </>
   )
 }
-export function MembershipPage() {
-  return (
-    <>
-      <Intro>
-        Register to use the National Library's reading and research facilities.
-      </Intro>
-      <LibraryPhoto
-        path="students/south-asian-reader.webp"
-        alt="A reader in a library"
-      />
-      <div className="service-feature">
-        <FileText size={40} />
-        <div>
-          <h2>Member registration form</h2>
-          <p>
-            The official form includes library rules and regulations on its
-            second page.
-          </p>
-          <OfficialLink path={membership}>
-            Open registration form (PDF)
-          </OfficialLink>
-        </div>
-      </div>
-      <h2>Membership conditions</h2>
-      <p>
-        The published membership rules specify identity verification, a
-        non-refundable Rs. 500 registration fee, exemption for senior citizens
-        and a three-year card validity. Foreign residents may apply for a
-        reader’s ticket with legal proof of residence. Confirm current
-        eligibility and fees with Reader Services before applying.
-      </p>
-      <h2>Prepare your application</h2>
-      <Steps
-        items={[
-          'Complete the official member registration form with your name, date of birth and qualification.',
-          'Provide CNIC details or passport number for foreign nationals, as applicable.',
-          'Provide contact details, postal and permanent addresses, and area of research.',
-          'Prepare two 1 × 1 inch photographs. Read the rules and sign the undertaking.',
-          'Contact Reader Services for submission instructions and confirmation of eligibility.',
-        ]}
-      />
-      <div className="service-link-grid">
-        <RouteLink to="/rules">Library rules and guidelines</RouteLink>
-        <RouteLink to="/contact">Contact Reader Services</RouteLink>
-      </div>
-      <Note>
-        Online registration and document upload are not yet available in this
-        prototype. Do not enter identity information into an unapproved service.
-      </Note>
-    </>
-  )
-}
 export function ISBNPage() {
   return (
     <>
@@ -361,6 +311,7 @@ export function ContactPage() {
         <div>
           <h2>Visit the library</h2>
           <p>Constitution Avenue, G-5/3, Islamabad, Pakistan.</p>
+          <LibraryMapLink />
           <p>Monday to Saturday: 8 AM to 9 PM. Sunday: closed.</p>
           <p>
             Prayer and lunch break: 1 PM to 1:30 PM; Friday: 12:30 PM to 2 PM.
@@ -369,6 +320,7 @@ export function ContactPage() {
         </div>
       </div>
       <OfficeDirectory />
+      <SocialLinks />
       <h2>Feedback and complaints</h2>
       <p>Send a question, suggestion or complaint to the designated office.</p>
       <RouteLink to="/feedback">Open feedback and complaints form</RouteLink>
@@ -380,7 +332,6 @@ export function ContactPage() {
   )
 }
 const documents = [
-  ['Membership registration form', 'Reader services', membership],
   [
     'Library rules and regulations',
     'Reader services',
@@ -411,7 +362,7 @@ export function DownloadsPage() {
         label="Search forms and documents"
         value={query}
         onChange={setQuery}
-        placeholder="e.g. membership"
+        placeholder="e.g. ISBN"
       />
       <p role="status" className="service-count">
         {list.length} resources
@@ -462,12 +413,7 @@ export function InfrastructurePage() {
         Explore the National Library's facilities for readers, researchers and
         library professionals.
       </Intro>
-      <LibraryPhoto
-        path="architecture/nlp-original-facade.jpg"
-        alt="National Library of Pakistan facade"
-        caption="National Library of Pakistan, Islamabad · Original photograph"
-        contain
-      />
+      <LibraryPhoto {...libraryFacade} className="nlp-library-facade" contain />
       <Stats
         items={[
           ['Covered area (sq. ft.)', '168,844'],
@@ -505,7 +451,6 @@ export function InfrastructurePage() {
         seats for cultural and educational events.
       </p>
       <div className="service-link-grid">
-        <RouteLink to="/membership">Membership</RouteLink>
         <RouteLink to="/children-library">Children Library</RouteLink>
         <RouteLink to="/contact">Plan your visit</RouteLink>
       </div>
@@ -524,12 +469,7 @@ export function AboutPage() {
         heritage and provides access to knowledge for present and future
         generations.
       </Intro>
-      <LibraryPhoto
-        path="architecture/nlp-original-facade.jpg"
-        alt="National Library of Pakistan facade"
-        caption="National Library of Pakistan, Islamabad · Original photograph"
-        contain
-      />
+      <LibraryPhoto {...libraryFacade} className="nlp-library-facade" contain />
       <h2>Our vision</h2>
       <p>
         To become a world class national library of the region for inspiring

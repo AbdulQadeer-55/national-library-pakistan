@@ -71,6 +71,8 @@ export function ManuscriptsDocumentPage() {
       <LibraryPhoto
         path="manuscripts/safavid-frontispiece.webp"
         alt="Illuminated Safavid manuscript, decorative opening pages"
+        width={2560}
+        height={1873}
         contain
       />
       <h2>Complete manuscript catalogue</h2>
@@ -108,6 +110,8 @@ export function ManuscriptsDocumentPage() {
       <LibraryPhoto
         path="manuscripts/shahnameh-folio.webp"
         alt="Illustrated historical Shahnameh folio"
+        width={1360}
+        height={1800}
         contain
       />
       <p>

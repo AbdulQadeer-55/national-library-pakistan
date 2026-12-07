@@ -40,3 +40,21 @@ Thumbs.db
 coverage/
 playwright-report/
 test-results/
+
+# Private synthetic membership pilot data
+/backend/membership/private/
+
+# Historical development backups
+src-backup-*/
+*.bak
+*.backup
+*.old
+
+# Lighthouse temporary directories
+/C:*lighthouse.*/
+
+# Generated frontend files
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+frontend/node_modules/

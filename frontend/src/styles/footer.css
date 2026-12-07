@@ -1,0 +1,195 @@
+/* Institutional masthead, compact wayfinding, and a separate utility band. */
+.heritage-footer {
+  background: var(--nlp-paper);
+  border-top: 3px solid var(--nlp-jade);
+  padding-block: 0;
+}
+
+.footer-masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2.5rem;
+  padding-block: clamp(1.5rem, 3.5vw, 3rem);
+  border-bottom: 1px solid var(--nlp-border);
+}
+
+.footer-identity {
+  display: flex;
+  align-items: center;
+  gap: clamp(.75rem, 2vw, 1.375rem);
+  min-width: 0;
+}
+
+.footer-identity img {
+  flex: 0 0 auto;
+  width: clamp(44px, 6vw, 65px);
+  height: auto;
+}
+
+.heritage-footer .footer-identity h2 {
+  margin: 0;
+  color: var(--nlp-ink);
+  font-size: clamp(1.625rem, 2.75vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.footer-identity p {
+  margin: .4rem 0 0;
+  color: var(--nlp-muted);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.heritage-footer .footer-visit {
+  display: flex;
+  align-items: flex-start;
+  width: fit-content;
+  min-height: 44px;
+  flex-shrink: 0;
+  gap: .75rem;
+  color: var(--nlp-muted);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.footer-visit > svg {
+  flex-shrink: 0;
+  color: var(--nlp-jade);
+  margin-top: .375rem;
+}
+
+.heritage-footer .footer-visit-details {
+  width: fit-content;
+  color: var(--nlp-ink);
+  font-size: inherit;
+  font-weight: 700;
+}
+
+.footer-visit p {
+  margin: 0;
+}
+
+.heritage-footer .heritage-footer-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.1fr);
+  gap: 1.5rem clamp(1.25rem, 3vw, 3rem);
+  padding-block: clamp(1.375rem, 3vw, 2.625rem);
+}
+
+.heritage-footer .footer-link-group h3,
+.heritage-footer .footer-connect .library-social-compact > p {
+  margin: 0 0 .625rem;
+  color: var(--nlp-jade);
+  font: 700 .8125rem/1.5 var(--font-body);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.heritage-footer .footer-link-group a,
+.heritage-footer .footer-policies a {
+  width: fit-content;
+  color: var(--nlp-muted);
+  font-size: .9375rem;
+}
+
+.heritage-footer .footer-link-group a {
+  min-height: 36px;
+}
+
+.heritage-footer .footer-link-group a:is(:hover, :focus-visible),
+.heritage-footer .footer-policies a:is(:hover, :focus-visible),
+.heritage-footer .footer-visit-details:is(:hover, :focus-visible) {
+  color: var(--nlp-jade);
+}
+
+.footer-connect .library-social-compact {
+  margin: 0;
+}
+
+.heritage-footer .library-social-compact a {
+  color: var(--nlp-jade);
+  background: var(--nlp-white);
+  border-color: var(--nlp-border);
+}
+
+.heritage-footer .library-social-compact a:is(:hover, :focus-visible) {
+  color: var(--nlp-ink);
+  background: var(--nlp-white);
+  border-color: var(--nlp-border);
+}
+
+.footer-utility {
+  background: var(--nlp-white);
+  border-top: 1px solid var(--nlp-border);
+}
+
+.heritage-footer .heritage-footer-bottom {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0 1.5rem;
+  margin: 0 auto;
+  border: 0;
+  padding-block: .5rem;
+}
+
+.heritage-footer-bottom > p {
+  margin-inline-end: auto;
+}
+
+.footer-policies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+.heritage-footer .footer-policies a {
+  min-height: 44px;
+  font-size: .875rem;
+}
+
+.heritage-footer .footer-back-top {
+  padding: 0;
+  color: var(--nlp-jade);
+  font-size: .875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.heritage-footer .footer-back-top:is(:hover, :focus-visible) {
+  color: var(--nlp-ink);
+}
+
+.heritage-footer :is(a, .footer-back-top) {
+  transition: color var(--motion-hover) var(--motion-ease);
+}
+
+@media (min-width: 901px) {
+  .footer-connect {
+    padding-inline-start: clamp(.75rem, 2vw, 1.5rem);
+    border-inline-start: 1px solid var(--nlp-border);
+  }
+}
+
+@media (max-width: 900px) {
+  .heritage-footer .heritage-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-masthead {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .heritage-footer-bottom > p {
+    flex-basis: 100%;
+    margin-block: .5rem .125rem;
+  }
+  .heritage-footer .footer-back-top {
+    margin-inline-start: auto;
+  }
+}
+

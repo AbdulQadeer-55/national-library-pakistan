@@ -7,9 +7,8 @@ const keywords: Record<string, string> = {
   '/collections':
     'books resources newspapers journals theses holdings statistics',
   '/bibliography': 'publications published editions years archive',
-  '/membership': 'join register registration application reader card fee',
   '/contact':
-    'opening hours telephone phone email address visit directions location',
+    'opening hours time timings telephone phone email address visit directions location map google maps',
   '/infrastructure': 'building facilities auditorium floor rooms seats visit',
   '/isbn': 'publishers publishing book number registration application forms',
   '/legal-deposit':
@@ -35,8 +34,17 @@ function normalize(value: string) {
 export function searchPages(query: string) {
   const terms = normalize(query).split(/\s+/).filter(Boolean)
   if (!terms.length) return []
-  return pageLinks.filter(([name, path]) => {
-    const content = normalize(`${name} ${path} ${keywords[path] || ''}`)
-    return terms.every((term) => content.includes(term))
-  })
+  const phrase = terms.join(' ')
+  return pageLinks
+    .flatMap((page) => {
+      const [name, path] = page
+      const title = normalize(name)
+      const content = normalize(`${name} ${path} ${keywords[path] || ''}`)
+      if (!terms.every((term) => content.includes(term))) return []
+      const score = title === phrase ? 100 : title.startsWith(phrase) ? 80 : title.includes(phrase) ? 60 :
+        terms.filter((term) => title.includes(term)).length * 10
+      return [{ page, score }]
+    })
+    .sort((a, b) => b.score - a.score)
+    .map(({ page }) => page)
 }

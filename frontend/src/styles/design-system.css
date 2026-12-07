@@ -1,34 +1,34 @@
 /* Shared presentation for the assembled institutional pages. Feature layouts
    remain in their own stylesheets; these tokens govern their common language. */
 :root {
-  --nlp-green: #146b52;
-  --nlp-jade: #146b52;
-  --nlp-emerald: #249d78;
-  --nlp-mint: #e5f4ee;
-  --nlp-paper: #f5faf8;
+  --nlp-green: #126650;
+  --nlp-jade: #126650;
+  --nlp-emerald: #287f68;
+  --nlp-mint: #e4f0eb;
+  --nlp-paper: #f5f8f6;
   --nlp-white: #ffffff;
-  --nlp-ink: #172d27;
-  --nlp-muted: #526760;
-  --nlp-border: #dce9e3;
-  --nlp-control-border: #146b52;
-  --nlp-error: #172d27;
-  --nlp-sage: #e5f4ee;
-  --nlp-forest: #146b52;
-  --nlp-footer-text: #526760;
-  --nlp-gold: #146b52; /* Compatibility aliases, never gold in this theme. */
-  --nlp-gold-ink: #146b52;
-  --kb-sand: #f5faf8;
-  --kb-gold: #249d78;
+  --nlp-ink: #18352f;
+  --nlp-muted: #52655f;
+  --nlp-border: #d4e2dc;
+  --nlp-control-border: #126650;
+  --nlp-error: #18352f;
+  --nlp-sage: #e4f0eb;
+  --nlp-forest: #126650;
+  --nlp-footer-text: #52655f;
+  --nlp-gold: #126650; /* Compatibility aliases, never gold in this theme. */
+  --nlp-gold-ink: #126650;
+  --kb-sand: #f5f8f6;
+  --kb-gold: #287f68;
   --font-heading: 'Cormorant Garamond Variable', Georgia, serif;
   --font-editorial: 'Newsreader Variable', Georgia, serif;
   --font-body: 'Manrope Variable', Arial, sans-serif;
   --font-urdu: 'Gulzar', serif;
   --font-arabic: 'Amiri', serif;
-  --color-primary: #146b52;
-  --color-primary-dark: #172d27;
-  --color-secondary: #249d78;
-  --color-surface: #e5f4ee;
-  --color-dark: #172d27;
+  --color-primary: #126650;
+  --color-primary-dark: #18352f;
+  --color-secondary: #287f68;
+  --color-surface: #e4f0eb;
+  --color-dark: #18352f;
   --kb-ink: var(--nlp-ink);
   --kb-green: var(--nlp-green);
   --kb-forest: var(--nlp-forest);

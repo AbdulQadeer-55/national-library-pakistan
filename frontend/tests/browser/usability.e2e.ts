@@ -1,5 +1,18 @@
 import { expect, test } from '@playwright/test'
 
+test('homepage catalogue and keyboard site search surface common tasks', async ({ page }) => {
+  await page.goto('/#/')
+  const catalogue = page.getByRole('region', { name: 'Search the catalogue' })
+  await expect(catalogue.getByRole('searchbox')).toBeVisible()
+  expect(await page.locator('html').evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
+  await page.keyboard.press('Control+k')
+  const search = page.getByRole('searchbox', { name: 'Find a page or service' })
+  await expect(search).toBeFocused()
+  await page.locator('.kb-search-results').getByRole('link', { name: 'Opening hours & directions' }).click()
+  await expect(page).toHaveURL(/#\/contact$/)
+  await expect(page.locator('main')).toBeFocused()
+})
+
 test('service search understands visitor vocabulary and explains empty results', async ({
   page,
 }) => {
@@ -63,14 +76,14 @@ test('navigation supports keyboard disclosure and focuses the destination', asyn
 test('skip link bypasses the header without changing the hash route', async ({
   page,
 }) => {
-  await page.goto('/#/membership')
+  await page.goto('/#/infrastructure')
   await page.keyboard.press('Tab')
   await expect(
     page.getByRole('link', { name: 'Skip to content' }),
   ).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page.locator('main')).toBeFocused()
-  await expect(page).toHaveURL(/#\/membership$/)
+  await expect(page).toHaveURL(/#\/infrastructure$/)
 })
 
 test('directory and calendar filters give meaningful empty states', async ({

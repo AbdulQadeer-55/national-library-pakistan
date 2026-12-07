@@ -6,6 +6,7 @@ export const siteConfig = {
 
   url: 'https://nlp.gov.pk',
   catalogueUrl: 'https://nlp.slims.pk',
+  mapUrl: 'https://share.google/SUWX5HHf9p5I9tfzu',
 
   developer: {
     name: 'Abdul Qadeer',

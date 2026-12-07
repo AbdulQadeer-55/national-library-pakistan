@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import SocialLinks from '@/components/contact/SocialLinks'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowRight, ExternalLink, Search, CalendarDays } from 'lucide-react'
 import { categories, facebookPage, news } from '@/data/news'
@@ -197,23 +198,7 @@ export function NewsPage() {
             </a>
           </div>
         )}
-        <div className="news-social">
-          <div>
-            <h2>Stay connected.</h2>
-            <p>
-              Follow our official Facebook page for new announcements and event
-              photographs.
-            </p>
-          </div>
-          <a
-            className="primary-button"
-            href={facebookPage}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Follow NLP on Facebook <ExternalLink size={18} />
-          </a>
-        </div>
+        <SocialLinks />
       </section>
     </div>
   )
