@@ -120,6 +120,7 @@ export function AdministrationPage() {
       <p className="service-intro">
         Explore the library’s administrative and service wings.
       </p>
+      <Card to="/administration/organizational-structure" title="Organizational Structure" description="Explore reporting lines and basic pay scales." level={2} />
       {groups.map((group) => (
         <section key={group}>
           <h2>{group}</h2>

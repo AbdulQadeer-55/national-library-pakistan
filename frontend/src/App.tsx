@@ -26,12 +26,14 @@ import './styles/motion.css'
 import './styles/interactions.css'
 import './styles/footer.css'
 import './styles/editorial-refinement.css'
+import './styles/organization.css'
 import { MotionProvider } from '@/motion/preferences'
 import { useMotionSystem } from '@/motion/useMotionSystem'
 
 // Keep service-only code out of the homepage's initial JavaScript. Shared
 // presentation stays eager so route chunks cannot change the cascade order.
 const LibraryPage = lazy(() => import('@/pages/shared/LibraryPage'))
+const OrganizationPage = lazy(() => import('@/pages/organization/OrganizationPage'))
 const CataloguePage = lazy(() => import('@/pages/catalogue/CataloguePage'))
 const FeedbackPage = lazy(() => import('@/pages/shared/FeedbackPage'))
 const AdditionalPage = lazy(() =>
@@ -111,6 +113,8 @@ function SiteApp() {
                       <FeedbackPage />
                     ) : path === '/administration' ? (
                       <AdministrationPage />
+                    ) : path === '/administration/organizational-structure' ? (
+                      <OrganizationPage />
                     ) : path.startsWith('/administration/') ||
                       [
                         '/islamabad-public-library',
