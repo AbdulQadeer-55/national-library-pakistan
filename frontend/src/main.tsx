@@ -2,10 +2,9 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { HashRouter } from 'react-router-dom'
 
-import '@fontsource-variable/cormorant-garamond'
-import '@fontsource-variable/newsreader'
-import '@fontsource-variable/manrope'
-import '@fontsource/gulzar/400.css'
+import '@fontsource-variable/playfair-display'
+import '@fontsource-variable/inter'
+import '@fontsource-variable/noto-nastaliq-urdu'
 import '@fontsource/amiri/400.css'
 
 import './styles/global.css'

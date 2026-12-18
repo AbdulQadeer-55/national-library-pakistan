@@ -1,34 +1,24 @@
 /* Shared presentation for the assembled institutional pages. Feature layouts
    remain in their own stylesheets; these tokens govern their common language. */
 :root {
-  --nlp-green: #126650;
-  --nlp-jade: #126650;
-  --nlp-emerald: #287f68;
-  --nlp-mint: #e4f0eb;
-  --nlp-paper: #f5f8f6;
-  --nlp-white: #ffffff;
-  --nlp-ink: #18352f;
-  --nlp-muted: #52655f;
-  --nlp-border: #d4e2dc;
-  --nlp-control-border: #126650;
-  --nlp-error: #18352f;
-  --nlp-sage: #e4f0eb;
-  --nlp-forest: #126650;
-  --nlp-footer-text: #52655f;
-  --nlp-gold: #126650; /* Compatibility aliases, never gold in this theme. */
-  --nlp-gold-ink: #126650;
-  --kb-sand: #f5f8f6;
-  --kb-gold: #287f68;
-  --font-heading: 'Cormorant Garamond Variable', Georgia, serif;
-  --font-editorial: 'Newsreader Variable', Georgia, serif;
-  --font-body: 'Manrope Variable', Arial, sans-serif;
-  --font-urdu: 'Gulzar', serif;
-  --font-arabic: 'Amiri', serif;
-  --color-primary: #126650;
-  --color-primary-dark: #18352f;
-  --color-secondary: #287f68;
-  --color-surface: #e4f0eb;
-  --color-dark: #18352f;
+  --nlp-green: var(--brand-green);
+  --nlp-jade: var(--brand-green);
+  --nlp-emerald: var(--brand-olive);
+  --nlp-mint: var(--brand-sage);
+  --nlp-paper: var(--brand-paper);
+  --nlp-white: var(--brand-white);
+  --nlp-ink: var(--brand-ink);
+  --nlp-muted: var(--text-muted);
+  --nlp-border: var(--brand-border);
+  --nlp-control-border: var(--brand-olive);
+  --nlp-error: var(--brand-ink);
+  --nlp-sage: var(--brand-sage);
+  --nlp-forest: var(--brand-forest);
+  --nlp-footer-text: var(--brand-sage);
+  --nlp-gold: var(--brand-gold);
+  --nlp-gold-ink: var(--brand-forest);
+  --kb-sand: var(--brand-paper);
+  --kb-gold: var(--brand-gold);
   --kb-ink: var(--nlp-ink);
   --kb-green: var(--nlp-green);
   --kb-forest: var(--nlp-forest);
@@ -46,7 +36,7 @@
   --nlp-h1: clamp(2.25rem, 1.65rem + 2.8vw, 4rem);
   --nlp-h2: clamp(1.875rem, 1.5rem + 1.5vw, 2.75rem);
   --nlp-h3: clamp(1.375rem, 1.2rem + 0.65vw, 1.75rem);
-  --nlp-radius: 2px;
+  --nlp-radius: var(--corner-small);
   --heritage-green: var(--nlp-green);
   --heritage-forest: var(--nlp-forest);
   --heritage-mint: var(--nlp-mint);
@@ -342,7 +332,7 @@ body
 .kb-search {
   border: 1px solid var(--nlp-border);
   border-bottom: 3px solid var(--nlp-green);
-  box-shadow: 0 8px 20px #07342118;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--brand-forest) 9%, transparent);
 }
 .kb-mega-column h2 {
   font-size: 1.75rem;
@@ -593,7 +583,7 @@ body
   border-top-color: var(--nlp-gold);
 }
 .heritage-home .heritage-service:hover {
-  background: #16463b;
+  background: var(--brand-forest);
 }
 .kb-utility-links {
   border-bottom: 2px solid var(--nlp-gold);
@@ -633,7 +623,7 @@ body
 .heritage-footer .heritage-footer-brand h2 {
   font-size: 1.875rem;
   line-height: 1.12;
-  color: #fff9ed;
+  color: var(--brand-paper);
 }
 .heritage-footer .heritage-footer-brand p {
   color: var(--nlp-footer-text);
@@ -683,10 +673,10 @@ body
   gap: 1.25rem 2rem;
   margin: 0;
   padding: 1.5rem 1.75rem;
-  border: 1px solid #59746a;
+  border: 1px solid var(--brand-olive);
   border-inline-start: 3px solid var(--nlp-gold);
   border-radius: 4px;
-  background: #123b33;
+  background: var(--brand-forest);
 }
 .footer-credit-identity {
   min-width: 0;
@@ -709,7 +699,7 @@ body
   font-size: 1.625rem;
   font-weight: 600;
   line-height: 1.25;
-  color: #f1d79e;
+  color: var(--brand-gold);
   text-decoration: none;
   margin: 0;
 }
@@ -729,16 +719,16 @@ body
   gap: 0.75rem;
   min-height: 44px;
   padding: 0.625rem 1rem;
-  border: 1px solid #b89c65;
+  border: 1px solid var(--brand-olive);
   border-radius: 3px;
-  color: #f1d79e;
+  color: var(--brand-gold);
   text-decoration: none;
   font-size: 0.875rem;
   white-space: nowrap;
 }
 .heritage-footer .footer-credit-action:hover {
-  background: #204c40;
-  color: #fff9ed;
+  background: var(--brand-forest);
+  color: var(--brand-paper);
 }
 .heritage-footer-bottom {
   display: flex;
@@ -747,7 +737,7 @@ body
   gap: 0.5rem 2rem;
   padding-block: 1.25rem;
   margin-top: 1.5rem;
-  border-top: 1px solid #456157;
+  border-top: 1px solid var(--text-muted);
 }
 .heritage-footer-bottom p {
   margin: 0;

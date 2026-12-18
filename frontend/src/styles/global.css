@@ -1,21 +1,43 @@
 @import "tailwindcss";
 
-@theme {
-  --color-primary: #146B52;
-  --color-primary-dark: #172D27;
-  --color-secondary: #249D78;
-  --color-surface: #E5F4EE;
-  --color-dark: #172D27;
-
-  --font-heading: "Cormorant Garamond Variable", Georgia, serif;
-  --font-body: "Manrope Variable", Arial, sans-serif;
-  --font-urdu: "Gulzar", serif;
+@theme inline {
+  --color-primary: var(--brand-green);
+  --color-primary-dark: var(--brand-forest);
+  --color-secondary: var(--brand-olive);
+  --color-surface: var(--brand-sage);
+  --color-dark: var(--brand-ink);
+  --color-accent: var(--brand-gold);
 }
 
 :root {
+  --brand-green: #1B5E20;
+  --brand-forest: #0F3D2E;
+  --brand-olive: #4E7F3A;
+  --brand-gold: #E6C200;
+  --brand-sage: #E8EFE4;
+  --brand-paper: #F7F9F4;
+  --brand-white: #FFFFFF;
+  --brand-ink: #25332A;
+  --brand-secondary-text: #6B7280;
+  --brand-border: #DCE5D8;
+  --color-primary: var(--brand-green);
+  --color-primary-dark: var(--brand-forest);
+  --color-secondary: var(--brand-olive);
+  --color-surface: var(--brand-sage);
+  --color-dark: var(--brand-ink);
+  --text-muted: color-mix(in srgb, var(--brand-secondary-text) 76%, var(--brand-ink));
+  --accent-wash: color-mix(in srgb, var(--brand-gold) 13%, var(--brand-white));
+  --shadow-panel: 0 12px 32px color-mix(in srgb, var(--brand-forest) 10%, transparent);
+  --corner-small: .375rem;
+  --corner-card: .65rem;
+  --font-heading: "Playfair Display Variable", Georgia, serif;
+  --font-editorial: var(--font-heading);
+  --font-body: "Inter Variable", Arial, sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu Variable", serif;
+  --font-arabic: "Amiri", serif;
   font-family: var(--font-body);
-  background: #ffffff;
-  color: #172D27;
+  background: var(--brand-paper);
+  color: var(--brand-ink);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -49,14 +71,19 @@ button {
   cursor: pointer;
 }
 
+::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
 :focus-visible {
-  outline: 3px solid #146B52;
+  outline: 3px solid var(--brand-green);
   outline-offset: 4px;
 }
 
 ::selection {
-  background: #146B52;
-  color: white;
+  background: var(--brand-green);
+  color: var(--brand-white);
 }
 
 .site-container {
@@ -70,14 +97,14 @@ button {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  background: #146B52;
-  color: white;
+  background: var(--brand-green);
+  color: var(--brand-white);
   padding: 14px 24px;
   font-weight: 600;
 }
 
 .primary-button:hover {
-  background: #172D27;
+  background: var(--brand-forest);
 }
 
 [dir="rtl"] {

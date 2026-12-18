@@ -1,7 +1,9 @@
 /* Institutional masthead, compact wayfinding, and a separate utility band. */
 .heritage-footer {
-  background: var(--nlp-paper);
-  border-top: 3px solid var(--nlp-jade);
+  --footer-rule: color-mix(in srgb, var(--brand-sage) 35%, var(--brand-forest));
+  color: var(--brand-sage);
+  background: var(--brand-forest);
+  border-top: 3px solid var(--brand-gold);
   padding-block: 0;
 }
 
@@ -11,7 +13,7 @@
   justify-content: space-between;
   gap: 1.25rem 2.5rem;
   padding-block: clamp(1.5rem, 3.5vw, 3rem);
-  border-bottom: 1px solid var(--nlp-border);
+  border-bottom: 1px solid var(--footer-rule);
 }
 
 .footer-identity {
@@ -29,7 +31,7 @@
 
 .heritage-footer .footer-identity h2 {
   margin: 0;
-  color: var(--nlp-ink);
+  color: var(--brand-white);
   font-size: clamp(1.625rem, 2.75vw, 2.5rem);
   font-weight: 600;
   line-height: 1.05;
@@ -37,7 +39,7 @@
 
 .footer-identity p {
   margin: .4rem 0 0;
-  color: var(--nlp-muted);
+  color: var(--brand-sage);
   font-size: .875rem;
   line-height: 1.5;
 }
@@ -49,20 +51,20 @@
   min-height: 44px;
   flex-shrink: 0;
   gap: .75rem;
-  color: var(--nlp-muted);
+  color: var(--brand-sage);
   font-size: .875rem;
   line-height: 1.5;
 }
 
 .footer-visit > svg {
   flex-shrink: 0;
-  color: var(--nlp-jade);
+  color: var(--brand-gold);
   margin-top: .375rem;
 }
 
 .heritage-footer .footer-visit-details {
   width: fit-content;
-  color: var(--nlp-ink);
+  color: var(--brand-white);
   font-size: inherit;
   font-weight: 700;
 }
@@ -80,7 +82,7 @@
 .heritage-footer .footer-link-group h3,
 .heritage-footer .footer-connect .library-social-compact > p {
   margin: 0 0 .625rem;
-  color: var(--nlp-jade);
+  color: var(--brand-gold);
   font: 700 .8125rem/1.5 var(--font-body);
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -89,7 +91,7 @@
 .heritage-footer .footer-link-group a,
 .heritage-footer .footer-policies a {
   width: fit-content;
-  color: var(--nlp-muted);
+  color: var(--brand-sage);
   font-size: .9375rem;
 }
 
@@ -100,7 +102,7 @@
 .heritage-footer .footer-link-group a:is(:hover, :focus-visible),
 .heritage-footer .footer-policies a:is(:hover, :focus-visible),
 .heritage-footer .footer-visit-details:is(:hover, :focus-visible) {
-  color: var(--nlp-jade);
+  color: var(--brand-gold);
 }
 
 .footer-connect .library-social-compact {
@@ -108,20 +110,20 @@
 }
 
 .heritage-footer .library-social-compact a {
-  color: var(--nlp-jade);
-  background: var(--nlp-white);
-  border-color: var(--nlp-border);
+  color: var(--brand-gold);
+  background: transparent;
+  border-color: var(--footer-rule);
 }
 
 .heritage-footer .library-social-compact a:is(:hover, :focus-visible) {
-  color: var(--nlp-ink);
-  background: var(--nlp-white);
-  border-color: var(--nlp-border);
+  color: var(--brand-forest);
+  background: var(--brand-gold);
+  border-color: var(--footer-rule);
 }
 
 .footer-utility {
-  background: var(--nlp-white);
-  border-top: 1px solid var(--nlp-border);
+  background: color-mix(in srgb, var(--brand-forest) 85%, var(--brand-ink));
+  border-top: 1px solid var(--footer-rule);
 }
 
 .heritage-footer .heritage-footer-bottom {
@@ -152,14 +154,14 @@
 
 .heritage-footer .footer-back-top {
   padding: 0;
-  color: var(--nlp-jade);
+  color: var(--brand-gold);
   font-size: .875rem;
   font-weight: 600;
   white-space: nowrap;
 }
 
 .heritage-footer .footer-back-top:is(:hover, :focus-visible) {
-  color: var(--nlp-ink);
+  color: var(--brand-white);
 }
 
 .heritage-footer :is(a, .footer-back-top) {
@@ -169,7 +171,7 @@
 @media (min-width: 901px) {
   .footer-connect {
     padding-inline-start: clamp(.75rem, 2vw, 1.5rem);
-    border-inline-start: 1px solid var(--nlp-border);
+    border-inline-start: 1px solid var(--footer-rule);
   }
 }
 
@@ -193,3 +195,22 @@
   }
 }
 
+
+.footer-identity img {
+  background: var(--brand-white);
+  border-radius: var(--corner-small);
+}
+
+.heritage-footer .heritage-footer-bottom > p {
+  color: var(--brand-sage);
+}
+
+.heritage-footer a.library-map-link,
+.heritage-footer a.library-map-link:is(:hover, :focus-visible) {
+  color: var(--brand-gold);
+}
+
+.heritage-footer :is(a, button):focus-visible {
+  outline-color: var(--brand-gold);
+  box-shadow: none;
+}

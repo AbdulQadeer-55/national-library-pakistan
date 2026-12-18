@@ -1,5 +1,5 @@
 .org-page {
-  --org-line: #8aab9e;
+  --org-line: var(--brand-olive);
   --org-accent: var(--nlp-jade);
   --org-step: 1.65rem;
 }
@@ -574,7 +574,7 @@
 
   .org-page,
   .org-page .nlp-page-hero {
-    color: #111;
+    color: var(--brand-forest);
     background: white;
   }
 

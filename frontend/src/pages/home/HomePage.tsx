@@ -227,19 +227,23 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
-          <dl className="heritage-stat-grid">
-            {stats.map(([label, value]) => (
-              <div key={label}>
-                <dd>
-                  <AnimatedNumber value={value} />
-                </dd>
-                <dt>{label}</dt>
-              </div>
-            ))}
-          </dl>
-          <p className="heritage-source">
-            Collection figures from the Library’s published resource statistics.
-          </p>
+        </div>
+        <div className="heritage-stat-band">
+          <div className="site-container">
+            <dl className="heritage-stat-grid">
+              {stats.map(([label, value]) => (
+                <div key={label}>
+                  <dd>
+                    <AnimatedNumber value={value} />
+                  </dd>
+                  <dt>{label}</dt>
+                </div>
+              ))}
+            </dl>
+            <p className="heritage-source">
+              Collection figures from the Library’s published resource statistics.
+            </p>
+          </div>
         </div>
       </section>
       <section className="site-container heritage-section heritage-story">
