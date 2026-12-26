@@ -14,6 +14,13 @@ const keywords: Record<string, string> = {
   '/legal-deposit':
     'publisher publications copyright copies books newspapers deposit',
   '/manuscripts': 'rare books handwritten catalogue pdf heritage',
+  '/membership': 'join register account card apply application member login sign in reader borrow',
+  '/rare-books': 'antique old books special collections gazette census theses microfiche',
+  '/newspapers': 'serials periodicals magazines journals press archive gazette',
+  '/developer': 'abdul qadeer computer programmer website it section',
+  '/photo-credits': 'images photographs licence attribution',
+  '/cultures/islamabad': 'culture capital faisal mosque margalla lok virsa',
+  '/administration/organizational-structure': 'organogram organization chart hierarchy posts bps',
   '/downloads': 'pdf forms documents application registration',
   '/library-rates': 'procurement conversion quarterly notices currency books',
   '/feedback': 'complaint complaints suggestion enquiry help support report',

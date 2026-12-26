@@ -106,5 +106,17 @@ export const photoCredits: Record<string, {caption:string; credit:string; source
     "credit": "Raysonho @ Open Grid Scheduler / Grid Engine",
     "source": "https://commons.wikimedia.org/wiki/File:LibraryReadingRoom4.jpg",
     "license": "CC0 1.0"
+  },
+  "bindings/tie-1600.webp": {
+    "caption": "Stamped leather binding with a tie; illustrative",
+    "credit": "Khalili Collections",
+    "source": "https://commons.wikimedia.org/wiki/File:Khalili_Collection_Islamic_Art_qur_0109_binding.jpg",
+    "license": "CC BY-SA 3.0 IGO"
+  },
+  "bindings/leather-1600.webp": {
+    "caption": "Leather flap binding; illustrative",
+    "credit": "Bibliothèque de Bordeaux",
+    "source": "https://commons.wikimedia.org/wiki/File:Reliure_arabe_-_MS_1130.jpg",
+    "license": "CC BY-SA 4.0"
   }
 }

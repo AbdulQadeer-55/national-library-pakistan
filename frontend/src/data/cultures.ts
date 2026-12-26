@@ -62,7 +62,7 @@ export const cultures: readonly Culture[] = [
       { title: 'Rohtas Fort', text: 'A sixteenth-century fortress with massive walls and monumental gates.' },
     ],
     search: 'Punjab',
-    theme: { bg: '#F7B21A', ink: '#4A0D28', tint: '#FFEBBD', deep: '#5A1030' },
+    theme: { bg: '#F0614F', ink: '#33091B', tint: '#FFECE5', deep: '#7A1238' },
   },
   {
     slug: 'sindh',
@@ -97,7 +97,7 @@ export const cultures: readonly Culture[] = [
       { title: 'Shah Jahan Mosque, Thatta', text: 'A seventeenth-century mosque known for its brickwork and blue tile.' },
     ],
     search: 'Sindh',
-    theme: { bg: '#22388F', ink: '#FBE9DF', tint: '#E4E8F8', deep: '#14245A' },
+    theme: { bg: '#A81C33', ink: '#FFF3EF', tint: '#FAE7E7', deep: '#1B2360' },
   },
   {
     slug: 'balochistan',
@@ -132,7 +132,7 @@ export const cultures: readonly Culture[] = [
       { title: 'Ziarat', text: 'Ancient juniper forest and the residency where Quaid-e-Azam spent his final weeks.' },
     ],
     search: 'Balochistan',
-    theme: { bg: '#E9552F', ink: '#2B0906', tint: '#FFE0D3', deep: '#6E1B0C' },
+    theme: { bg: '#F2791F', ink: '#1E0B04', tint: '#FFEBD9', deep: '#2B0E08' },
   },
   {
     slug: 'khyber-pakhtunkhwa',
@@ -143,8 +143,8 @@ export const cultures: readonly Culture[] = [
     summary: 'Swat carving, the verse of Khushal and Rahman Baba, and the Kalash valleys.',
     statement:
       'From the Peshawar valley to the high passes of Chitral, hospitality is law and poetry is common property. A tappa is two lines long, and almost everyone knows one.',
-    pattern: 'Swati chip carving',
-    patternNote: 'Compass-drawn rosettes appear on the doors, columns and chests of Swat.',
+    pattern: 'Peshawar truck art',
+    patternNote: 'Peshawar’s painters cover trucks in rosettes, borders and birds in enamel and reflective tape.',
     peoples: ['Pashtun', 'Hindkowan', 'Kho', 'Kalasha', 'Torwali', 'Gawri'],
     crafts: [
       { title: 'Swati woodcarving', text: 'Columns, doors and dowry chests covered in deep-cut rosettes and scrolls.' },
@@ -167,7 +167,7 @@ export const cultures: readonly Culture[] = [
       { title: 'Kalash valleys', text: 'Bumburet, Rumbur and Birir, home to a distinct language and faith.' },
     ],
     search: 'Pashto',
-    theme: { bg: '#17A673', ink: '#02241A', tint: '#D6F3E5', deep: '#0B4A38' },
+    theme: { bg: '#BE1577', ink: '#FFFFFF', tint: '#DDF4F4', deep: '#064C57' },
   },
   {
     slug: 'gilgit-baltistan',
@@ -202,7 +202,7 @@ export const cultures: readonly Culture[] = [
       { title: 'K2 and the Baltoro', text: 'The world’s second-highest mountain, 8,611 metres, and its great glacier.' },
     ],
     search: 'Gilgit',
-    theme: { bg: '#3CCBD8', ink: '#04303A', tint: '#D8F6F8', deep: '#0A4552' },
+    theme: { bg: '#5A3FAE', ink: '#F6F3FF', tint: '#E4F1FC', deep: '#2B1B66' },
   },
   {
     slug: 'azad-jammu-kashmir',
@@ -237,7 +237,42 @@ export const cultures: readonly Culture[] = [
       { title: 'Neelum Valley', text: 'Forest, meadow and timber villages above a fast green river.' },
     ],
     search: 'Kashmir',
-    theme: { bg: '#F28DB2', ink: '#430A28', tint: '#FFE3EC', deep: '#5A1335' },
+    theme: { bg: '#7C2452', ink: '#FFF1EC', tint: '#FCE8EB', deep: '#4A1031' },
+  },
+  {
+    slug: 'islamabad',
+    name: 'Islamabad',
+    shortName: 'Islamabad',
+    urdu: 'اسلام آباد',
+    headline: 'A new capital, drawn on a grid',
+    summary: 'The planned capital beneath the Margalla Hills, and the home of the National Library.',
+    statement:
+      'Planned in the 1960s at the foot of the Margalla Hills, Islamabad brings every region of the country together in one young city. The National Library opened its doors here in 1993.',
+    pattern: 'Capital geometry',
+    patternNote: 'Triangles recall the folded planes of the Faisal Mosque, a tent of concrete against the hills.',
+    peoples: ['Pothwari', 'Punjabi', 'Pashtun', 'Kashmiri', 'Families from every region'],
+    crafts: [
+      { title: 'Saidpur pottery', text: 'Potters have long worked in Saidpur, a village older than the city around it.' },
+      { title: 'Living traditions at Lok Virsa', text: 'The national folk heritage institute collects and presents craft from every province.' },
+      { title: 'Architecture as craft', text: 'Marble, concrete and calligraphic tile define the capital’s public buildings.' },
+    ],
+    literature: [
+      { title: 'National Library of Pakistan', text: 'The country’s legal depository, keeping a copy of what Pakistan publishes.' },
+      { title: 'Pakistan Academy of Letters', text: 'Promotes literature in the languages of Pakistan from its home in the capital.' },
+      { title: 'National Language Promotion Department', text: 'Dictionaries, terminology and research in support of Urdu.' },
+    ],
+    music: [
+      { title: 'Lok Mela', text: 'A folk festival where artisans and musicians from every region share one ground.' },
+      { title: 'Urs of Bari Imam', text: 'Pilgrims gather at Nurpur Shahan to honour the city’s patron saint.' },
+      { title: 'Urs at Golra Sharif', text: 'Qawwali and remembrance at the shrine of Pir Mehr Ali Shah.' },
+    ],
+    places: [
+      { title: 'Faisal Mosque', text: 'Vedat Dalokay’s tent-like landmark at the edge of the Margalla Hills, completed in the 1980s.' },
+      { title: 'Pakistan Monument', text: 'Granite petals at Shakarparian that represent the provinces and territories.' },
+      { title: 'National Library of Pakistan', text: 'A white building on Constitution Avenue, opened on 24 August 1993.' },
+    ],
+    search: 'Islamabad',
+    theme: { bg: '#1648C4', ink: '#FFFFFF', tint: '#E9EFFD', deep: '#0B2370' },
   },
 ]
 
