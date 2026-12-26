@@ -3,8 +3,8 @@ import { useLocation } from 'react-router-dom'
 import { useMotionPreferences } from './preferences'
 
 /**
- * A small dot trails the pointer and swells into a label over anything with
- * data-cursor. It stretches with speed. The real cursor is never hidden.
+ * A label that follows the pointer over anything with data-cursor and stretches
+ * with speed. It is absent everywhere else. The real cursor is never hidden.
  */
 export default function Cursor() {
   const ref = useRef<HTMLDivElement>(null)
@@ -42,8 +42,8 @@ export default function Cursor() {
       }
       label.textContent = host.dataset.cursor || ''
       const style = getComputedStyle(host)
-      node.style.setProperty('--cursor-bg', style.getPropertyValue('--r-bg') || 'var(--marigold)')
-      node.style.setProperty('--cursor-ink', style.getPropertyValue('--r-ink') || 'var(--night)')
+      node.style.setProperty('--cursor-bg', style.getPropertyValue('--r-bg') || 'var(--lapis)')
+      node.style.setProperty('--cursor-ink', style.getPropertyValue('--r-ink') || '#fff')
     }
     const move = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse') return

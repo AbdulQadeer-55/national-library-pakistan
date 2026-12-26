@@ -17,8 +17,11 @@ from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'frontend/public/images/cultures'
 MANIFEST = ROOT / 'frontend/src/data/cultureImages.json'
-WIDTHS = {'hero': (800, 1600, 2400), 'place': (800, 1400, 2000), 'craft': (700, 1300), 'people': (700, 1300)}
-RATIO = {'hero': 16 / 9, 'place': 2.0, 'craft': 1.0, 'people': 1.0}
+WIDTHS = {
+    'landmark': (640, 1400, 2400), 'wide': (640, 1200, 2000), 'detail': (640, 1400),
+    'craft': (640, 1400), 'people': (640, 1400),
+}
+RATIO = {'landmark': 16 / 9, 'wide': 3 / 2, 'detail': 4 / 3, 'craft': 4 / 3, 'people': 4 / 3}
 
 
 def grade(image, light=1.0, colour=1.1, contrast=1.03, range_=0.5):
@@ -51,8 +54,10 @@ def build(entry, originals):
     region, shot = entry['region'], entry['shot']
     name = f'{region}-{shot}'
     image = ImageOps.exif_transpose(Image.open(originals / f'{name}.jpg')).convert('RGB')
-    image = crop(image, RATIO[shot], entry['focus'])
+    image = crop(image, entry.get('ratio', RATIO[shot]), entry['focus'])
     widths = [w for w in WIDTHS[shot] if w <= image.width] or [image.width]
+    if image.width >= widths[-1] + 200 and widths[-1] < WIDTHS[shot][-1]:
+        widths.append(image.width)
     if image.width > widths[-1]:
         image = image.resize((widths[-1], round(widths[-1] * image.height / image.width)), Image.LANCZOS)
     image = grade(image, **entry.get('grade', {}))

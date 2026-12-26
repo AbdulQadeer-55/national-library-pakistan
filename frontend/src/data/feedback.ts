@@ -9,3 +9,6 @@ export const feedbackCategories = [
   'Reader services',
   'ISBN or legal deposit',
 ]
+
+// Used by the membership portal, which sends through the same endpoint.
+export const membershipCategory = 'Membership application'
