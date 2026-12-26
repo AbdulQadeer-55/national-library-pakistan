@@ -61,7 +61,6 @@ export default function Slideshow({
   const current = pictures[index]
   return (
     <section className="slideshow" aria-label={label} aria-roledescription="slideshow" ref={root} onKeyDown={keys}>
-      <div className="slideshow-frame">
       <div
         className="slideshow-stage"
         onPointerDown={(event) => { start.current = event.clientX }}
@@ -84,7 +83,6 @@ export default function Slideshow({
             <button type="button" onClick={() => choose(index + 1)} aria-label="Next photograph"><ArrowRight size={20} aria-hidden="true" /></button>
           </div>
         )}
-      </div>
       </div>
       <p className="slideshow-caption" aria-live={running ? 'off' : 'polite'}>
         <span>{current.caption}</span> <Credit picture={current} />

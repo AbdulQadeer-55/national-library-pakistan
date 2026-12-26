@@ -26,7 +26,7 @@ export default function BibliographyPage() {
         </ol>
         {!matches.length && <p>No edition matches that year. The series runs from 1947 to 2023.</p>}
       </Band>
-      <Band tone="mist" title="Compiled by the Bibliographical Unit">
+      <Band title="Compiled by the Bibliographical Unit" look="split" tone="gold">
         <OfficeContacts path="/bibliography" />
       </Band>
     </>

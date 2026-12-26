@@ -9,7 +9,7 @@ function folio(file: string, width: number, height: number, title: string, note:
   return {
     title,
     note,
-    picture: { id: 'folio-' + file, src: url(1600), thumb: url(640), width, height, alt, caption: title, credit, license, source: commons + page },
+    picture: { id: 'folio-' + file, src: url(1600), srcSet: `${url(640)} 640w, ${url(1000)} 1000w, ${url(1600)} 1600w`, thumb: url(640), width, height, alt, caption: title, credit, license, source: commons + page },
   }
 }
 const met = 'The Metropolitan Museum of Art'

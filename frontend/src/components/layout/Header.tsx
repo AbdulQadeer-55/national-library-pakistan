@@ -5,7 +5,7 @@ import {
   ArrowRight,
 } from 'lucide-react'
 import { navigation } from '@/data/navigation'
-import { Icon, iconFor } from '@/components/ui/Icon'
+import { Icon } from '@/components/ui/Icon'
 import { searchPages } from '@/data/search'
 import { cultures, culturePath } from '@/data/cultures'
 
@@ -229,37 +229,24 @@ export default function Header() {
                 data-open={active === i}
                 inert={active !== i}
               >
-                <div className="nav-card" data-columns={group.columns.length}>
-                  {group.columns.map((column) => (
-                    <section key={column.heading}>
-                      <h2>{column.heading}</h2>
-                      <ol>
-                        {column.links.map(([label, path]) => {
-                          const culture = urduNames.get(path)
-                          return (
-                            <li key={path}>
-                              <Link
-                                to={path}
-                                aria-current={
-                                  location.pathname === path ? 'page' : undefined
-                                }
-                                onClick={reset}
-                              >
-                                <i><Icon name={iconFor(path)} size={26} /></i>
-                                <span className="nav-label">{label}</span>
-                                {culture && (
-                                  <span className="nav-urdu" lang="ur" dir="rtl" aria-hidden="true">
-                                    {culture.urdu}
-                                    <b style={{ background: culture.theme.bg }} />
-                                  </span>
-                                )}
-                              </Link>
-                            </li>
-                          )
-                        })}
-                      </ol>
-                    </section>
-                  ))}
+                <div className="nav-card">
+                  {group.links.map(([label, path], index) => {
+                    const culture = urduNames.get(path)
+                    return (
+                      <Link
+                        key={path}
+                        to={path}
+                        data-lead={index === 0}
+                        aria-current={location.pathname === path ? 'page' : undefined}
+                        onClick={reset}
+                      >
+                        {index > 0 && <i aria-hidden="true">{String(index).padStart(2, '0')}</i>}
+                        <span className="nav-label">{label}</span>
+                        {culture && <span className="nav-urdu" lang="ur" dir="rtl" aria-hidden="true">{culture.urdu}</span>}
+                        {index === 0 && <b aria-hidden="true"><ArrowRight size={17} /></b>}
+                      </Link>
+                    )
+                  })}
                 </div>
               </div>
             </div>

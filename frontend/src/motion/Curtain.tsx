@@ -4,7 +4,7 @@ import LibraryMark from '@/components/ui/LibraryMark'
 import { useMotionPreferences } from './preferences'
 
 const COVER = 420
-const HOLD = 420
+const HOLD = 160
 type Phase = 'idle' | 'cover' | 'reveal'
 
 /**
@@ -45,7 +45,7 @@ export function Curtain({ phase }: { phase: Phase }) {
   if (phase === 'idle') return null
   return (
     <div className="curtain" data-phase={phase} aria-hidden="true">
-      <LibraryMark />
+      <div><LibraryMark /><p>National Library of Pakistan</p></div>
     </div>
   )
 }

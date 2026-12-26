@@ -129,7 +129,7 @@ export default function ManuscriptsPage() {
         </a>
       </PageHead>
       <FolioViewer />
-      <Band title="The complete manuscripts list" id="manuscript-catalogue" intro="The official catalogue records titles, authors or scribes, dates, page counts and remarks in the original Urdu script.">
+      <Band title="The complete manuscripts list" tab="Catalogue" id="manuscript-catalogue" intro="The official catalogue records titles, authors or scribes, dates, page counts and remarks in the original Urdu script.">
         <Facts items={[['Manuscripts in the collection', '580'], ['Pages in the catalogue', '57']]} />
         <div className="actions">
           <a className="button button-solid" href={catalogue} target="_blank" rel="noopener noreferrer"><span>Read the catalogue (PDF)</span><i aria-hidden="true"><ArrowRight size={18} /></i></a>
@@ -140,7 +140,7 @@ export default function ManuscriptsPage() {
         </div>
         {preview && <iframe className="pdf" title="Complete Manuscripts List PDF" src={catalogue} />}
       </Band>
-      <Band tone="mist" title="See one in person" intro="Manuscripts and rare books are on the first floor. Contact the Library before you travel to ask what can be shown.">
+      <Band title="See one in person" look="split" tab="Visit" tone="gold" intro="Manuscripts and rare books are on the first floor. Contact the Library before you travel to ask what can be shown.">
         <div className="actions"><Button to="/administration/rare-books">Rare books and manuscripts section</Button></div>
         <OfficeContacts path="/manuscripts" />
       </Band>

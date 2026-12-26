@@ -4,6 +4,7 @@ import { HashRouter } from 'react-router-dom'
 
 import '@fontsource-variable/instrument-sans/wght.css'
 import '@fontsource-variable/bricolage-grotesque/standard.css'
+import '@fontsource/instrument-serif/400-italic.css'
 import '@fontsource-variable/noto-nastaliq-urdu'
 import '@fontsource/amiri/400.css'
 import './styles/global.css'

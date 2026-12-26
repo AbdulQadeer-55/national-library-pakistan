@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { ArrowLeft, ArrowRight, Check, Printer, Send } from 'lucide-react'
-import { Band, Button, Notice, PageHead, Rows, Steps, officialSite } from '@/components/ui/Kit'
+import { Band, Button, Faq, Notice, PageHead, Rows, Steps, officialSite } from '@/components/ui/Kit'
 import { siteConfig } from '@/config/site'
 import { membershipCategory } from '@/data/feedback'
 import { sendMessage } from '@/lib/sendMessage'
@@ -68,11 +68,11 @@ export default function MembershipPage() {
   }
   return (
     <div className="membership">
-      <PageHead title="Become a member" here="Membership portal" lead="Tell us who you are and what you read. The reader services team confirms your membership at the Library." tone="gold" aside={<Card details={details} />}>
+      <PageHead title="Become a member" here="Membership portal" lead="Tell us who you are and what you read. The reader services team confirms your membership at the Library." aside={<Card details={details} />}>
         <Button to={siteConfig.memberUrl} look="quiet">Already a member? Sign in</Button>
       </PageHead>
 
-      <section className="band membership-apply">
+      <section className="band membership-apply" data-tab="Apply" tabIndex={-1}>
         <div className="wrap">
           <ol className="progress" aria-label="Application steps">
             {stages.map((name, i) => (
@@ -145,7 +145,7 @@ export default function MembershipPage() {
         </div>
       </section>
 
-      <Band title="After you apply" tone="mist">
+      <Band title="After you apply" look="split" tab="After you apply" tone="mist">
         <Steps
           items={[
             ['We receive your details', 'Your application goes to the Library by email with a reference number.'],
@@ -155,7 +155,17 @@ export default function MembershipPage() {
         />
         <Notice title="Before you travel">Eligibility and fees are set by the Library’s membership rules, which can change. Read them first or call reader services.</Notice>
       </Band>
-      <Band title="Good to know">
+      <Band title="Common questions" look="split" tab="Questions">
+        <Faq
+          items={[
+            { question: 'Is this my membership card?', answer: <p>No. This form sends your application. Reader services confirm the membership itself at the Library.</p> },
+            { question: 'Do I pay online?', answer: <p>No payment is taken on this website. Any fee is set by the Library’s current rules and explained by reader services.</p> },
+            { question: 'Can my child join?', answer: <p>Children aged 7 to 13 have their own library. Choose “Parent of a child aged 7 to 13” in the form.</p> },
+            { question: 'What if the form does not send?', answer: <p>Print the application from the message that appears and bring it with you, or write to apstodg@nlp.gov.pk.</p> },
+          ]}
+        />
+      </Band>
+      <Band title="Good to know" look="split" tab="Rules" tone="gold">
         <Rows
           items={[
             ['Membership rules', 'The published rules, as a PDF.', officialSite + 'downloads/membership_rules.pdf'],

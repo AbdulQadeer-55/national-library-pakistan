@@ -147,17 +147,11 @@ test('feedback announces failure, retries and confirms a successful mock respons
   await expect(page.locator('form')).toHaveAttribute('aria-busy', 'false')
 })
 
-test('missing editorial images keep their layout and accessible description', async ({
-  page,
-}) => {
-  await page.route('**/images/**/collection-shelves*.webp', (route) =>
-    route.abort(),
-  )
-  await page.goto('/#/collections')
-  const fallback = page.getByRole('img', {
-    name: 'Rows of books on library shelves. Image unavailable.',
-    exact: true,
-  })
+test('missing editorial images keep their layout and accessible description', async ({ page }) => {
+  await page.route('**/images/**/classic-library*.webp', (route) => route.abort())
+  await page.goto('/#/who-we-are')
+  const fallback = page.getByRole('img', { name: 'Wooden shelves around a reading hall. Image unavailable.', exact: true })
+  await fallback.scrollIntoViewIfNeeded()
   await expect(fallback).toBeVisible()
   expect((await fallback.boundingBox())!.height).toBeGreaterThan(100)
 })
@@ -246,19 +240,35 @@ test('every news story shows its own photograph', async ({ page }) => {
   await expect(page.locator('.slideshow-caption')).toContainText('signed agreement')
 })
 
-test('the library map works from its list of cities, with or without WebGL', async ({ page }) => {
-  await page.addInitScript(() => {
-    const original = HTMLCanvasElement.prototype.getContext
-    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
-      return type.startsWith('webgl') ? null : Reflect.apply(original, this, [type, ...rest])
-    } as typeof original
-  })
+test('question bars open and close from the keyboard', async ({ page }) => {
   await page.goto('/#/library-directory')
-  const map = page.locator('.library-map')
-  await map.scrollIntoViewIfNeeded()
-  await expect(map.locator('.scene')).toHaveAttribute('data-state', 'unavailable')
-  await expect(map.locator('.scene-poster')).toBeVisible()
-  await map.getByRole('list', { name: 'Cities' }).getByRole('button', { name: 'Lahore' }).click()
-  await expect(map.getByRole('heading', { name: 'Punjab Public Library' })).toBeVisible()
-  await expect(map.getByRole('heading', { name: 'Quaid-e-Azam Library' })).toBeVisible()
+  const bar = page.locator('.faq details').filter({ hasText: 'Punjab Public Library' })
+  await bar.locator('summary').focus()
+  await page.keyboard.press('Enter')
+  await expect(bar.getByText('Baradari of Wazir Khan')).toBeVisible()
+  await page.keyboard.press('Enter')
+  await expect(bar.getByText('Baradari of Wazir Khan')).toBeHidden()
+})
+
+test('the floating bar appears on scroll and moves between sections', async ({ page }) => {
+  await page.goto('/#/isbn')
+  const bar = page.locator('.page-bar')
+  await expect(bar).toHaveAttribute('data-hidden', 'true')
+  await page.mouse.move(200, 400)
+  await page.evaluate(() => window.scrollTo(0, innerHeight))
+  await expect(bar).toHaveAttribute('data-hidden', 'false')
+  await bar.getByRole('button', { name: 'Questions' }).click()
+  await expect(page.locator('[data-tab="Questions"]')).toBeFocused()
+  await expect(bar.getByRole('button', { name: 'Questions' })).toHaveAttribute('aria-current', 'true')
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  await expect(bar).toHaveAttribute('data-hidden', 'true')
+})
+
+test('news filters and pages keep every story reachable', async ({ page }) => {
+  await page.goto('/#/events')
+  await expect(page.locator('.story')).toHaveCount(9)
+  await page.getByRole('button', { name: 'Page 2' }).click()
+  await expect(page.locator('.story')).toHaveCount(5)
+  await page.getByRole('button', { name: 'Education', exact: true }).click()
+  await expect(page.locator('.story')).toHaveCount(1)
 })

@@ -48,7 +48,7 @@ export default function RareBooksPage() {
     <div className="rare-books">
       <PageHead title="Rare books and special collections" here="Rare books" lead="Pull a volume from the shelf to see what stands behind it." />
       <section className="shelf-band"><div className="wrap"><Shelf /></div></section>
-      <Band title="Old paper, close up">
+      <Band title="Old paper, close up" tab="Close up">
         <Slideshow
           label="Antique books"
           pictures={[
@@ -61,7 +61,7 @@ export default function RareBooksPage() {
           ]}
         />
       </Band>
-      <Band title="Handle with care" tone="mist">
+      <Band title="Handle with care" look="split" tab="Care" tone="gold">
         <ul className="plain-list">
           <li>Write ahead and ask what can be shown on the day you visit.</li>
           <li>Use a pencil. Ink and food stay outside.</li>

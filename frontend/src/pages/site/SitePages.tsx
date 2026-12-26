@@ -15,7 +15,7 @@ export function SiteDirectoryPage() {
     .sort(([a], [b]) => a.localeCompare(b))
   return (
     <>
-      <PageHead title="Every page, A to Z" here="Site directory" />
+      <PageHead title="Every page, A to Z" here="Site directory" tone="mist" />
       <Band>
         <SearchField id="page-filter" label="Filter pages" value={query} onChange={setQuery} placeholder="e.g. membership" />
         <ul className="index-list">{list.map(([name, path]) => <li key={path}><Link to={path}>{name}<ArrowRight size={17} aria-hidden="true" /></Link></li>)}</ul>
@@ -76,11 +76,7 @@ export function PhotoCreditsPage() {
           ))}
           <section>
             <h2>The Library and its events</h2>
-            <p>Event photographs were published by the National Heritage &amp; Culture Division, Radio Pakistan and the Library, and are credited on each story. The dusk view on the homepage is an illustration, and the 3D building is a model drawn for this website.</p>
-          </section>
-          <section>
-            <h2>Relief map</h2>
-            <p>Elevation from <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">Terrain Tiles</a>, which combine SRTM, GMTED2010 and ETOPO1 data courtesy of the U.S. Geological Survey and NOAA. Rivers from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>. The map shows land and water, not boundaries.</p>
+            <p>Event photographs were published by the National Heritage &amp; Culture Division, Radio Pakistan and the Library, and are credited on each story. The day and dusk views of the building are AI-assisted illustrations. The leadership portraits are AI-assisted versions supplied by the Library.</p>
           </section>
           <section>
             <h2>Manuscript folios</h2>

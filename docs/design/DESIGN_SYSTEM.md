@@ -11,11 +11,14 @@ White like the Library's building, with the green of the flag and marigold.
 | `--gold` | `#f7b21a` | Icons, frames, one warm band per page |
 
 - **Tones:** a section sets `data-tone` (`white`, `mist`, `night`, `gold`). Components read `--bg`, `--fg`, `--quiet`, `--rule` and `--accent`, never the palette.
-- **Type:** Bricolage Grotesque (condensed) for display, Instrument Sans for text, Noto Nastaliq Urdu, Amiri for Arabic.
-- **Signature:** the Library's own front: its arch in the loader (`LibraryMark`), the footer (`LibraryFacade`), the picture frames and the 3D model.
-- **Icons:** `src/components/ui/Icon.tsx`. One 48-unit grid, one line weight, one marigold part. `iconFor(path)` gives each page its icon.
-- **Regions:** colours in `src/data/cultures.ts`, patterns drawn by `scripts/generate-craft-patterns.py`. They appear only where that region is shown.
-- **3D:** `src/three`. `building.ts` is the Library, `relief.ts` the land and libraries, `stage.ts` the shared renderer. Scenes load when nearly on screen, rest when hidden, stand still for reduced motion, and fall back to a picture without WebGL.
-- **Map:** the relief draws no boundaries. If borders are ever added, use the official map of the Survey of Pakistan.
+- **Type:** Bricolage Grotesque in capitals for display, Instrument Sans for text, Instrument Serif italic for small accents, Noto Nastaliq Urdu, Amiri for Arabic.
+- **Page order:** a dark title page (`PageHead`), a full-width photograph (`PhotoBand`), then `Band`s. A band is plain with a ruled heading, `split` with a heading that stays in view, or a rounded `panel`. Pages end with `Cta` where one action matters.
+- **Lists:** `Rows`, `Steps`, `Faq`, `Checks`, `Facts` and `Card`, all in `src/components/ui/Kit.tsx`.
+- **Floating bar:** any band with a `tab` appears in `PageBar`.
+- **Signature:** the Library's own front, in the loader (`LibraryMark`) and as a line of light in the footer (`LibraryNeon`).
+- **Building pictures:** use `libraryByDay` and `libraryAtDusk` from `src/data/pictures.ts`. They are edited illustrations.
+- **Icons:** `src/components/ui/Icon.tsx`. `iconFor(path)` gives each page its icon.
+- **Regions:** colours in `src/data/cultures.ts`, patterns from `scripts/generate-craft-patterns.py`.
+- **Motion:** `data-reveal`, `data-speed` and `data-fill` are handled in `src/motion`. Everything stops for visitors who prefer reduced motion.
 
 Photographs of Pakistan are listed in `scripts/culture-images.json` with author and licence. Event photographs are in `public/images/events`, named in `src/data/news.ts`.

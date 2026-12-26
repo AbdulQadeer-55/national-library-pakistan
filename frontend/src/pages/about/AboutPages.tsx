@@ -2,21 +2,19 @@ import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, Mail } from 'lucide-react'
 import { Band, Button, Go, Notice, PageHead, Rows, officialSite } from '@/components/ui/Kit'
-import { Figure, Photo } from '@/components/ui/Photo'
+import { Photo } from '@/components/ui/Photo'
 import { OfficeContacts } from '@/components/contact/OfficeContacts'
 import { developer } from '@/data/developer'
 import { milestones } from '@/data/heritage'
 import { officers } from '@/data/library'
-import { libraryPicture } from '@/data/pictures'
+import { libraryAtDusk, libraryByDay, libraryPicture } from '@/data/pictures'
 
 const image = (path: string) => import.meta.env.BASE_URL + 'images/' + path
-const facade = () => libraryPicture('originals/nlp-facade.webp', 'The white front of the National Library of Pakistan', 1600, 537)
 
 export function HistoryPage() {
   return (
     <div className="history">
-      <PageHead title="From an idea in 1951 to a national landmark" here="Our history" lead="It took forty-two years, two cities and several plans to build a home for the nation’s books." />
-      <div className="building-front" data-reveal="uncover"><Photo picture={facade()} sizes="100vw" eager /></div>
+      <PageHead title="From an idea in 1951 to a national landmark" here="Our history" lead="It took forty-two years, two cities and several plans to build a home for the nation’s books." photo={libraryAtDusk} />
       <section className="band">
         <div className="wrap">
           <ol className="timeline">
@@ -31,7 +29,7 @@ export function HistoryPage() {
         <blockquote>To become a world class national library of the region for inspiring creativity and innovation in the country.</blockquote>
         <p>The Library’s vision</p>
       </Band>
-      <Band title="Read on"><Rows items={[['What we do', 'Twelve functions set out in our mandate.', '/functions'], ['Inside the building', 'Four floors, 500 seats and 14 research rooms.', '/infrastructure'], ['Special donations', 'Among them, 1,806 volumes from Hafeez Hoshiarpuri.', '/rare-books']]} /></Band>
+      <Band title="Read on" look="split" tone="mist"><Rows items={[['What we do', 'Twelve functions set out in our mandate.', '/functions'], ['Inside the building', 'Four floors, 500 seats and 14 research rooms.', '/infrastructure'], ['Special donations', 'Among them, 1,806 volumes from Hafeez Hoshiarpuri.', '/rare-books']]} /></Band>
     </div>
   )
 }
@@ -39,7 +37,7 @@ export function HistoryPage() {
 export function WhoWeArePage() {
   return (
     <>
-      <PageHead title="The library that belongs to everyone" here="Who we are" tone="night" lead="We keep the published heritage of Pakistan and put it in front of readers, students and researchers." />
+      <PageHead title="The library that belongs to everyone" here="Who we are" photo={libraryByDay} lead="We keep the published heritage of Pakistan and put it in front of readers, students and researchers." />
       <Band>
         <div className="prose-photo">
           <div className="prose">
@@ -47,10 +45,10 @@ export function WhoWeArePage() {
             <p>It is the country’s legal depository, its ISBN agency and the publisher of the Pakistan National Bibliography. It is also a reading room with a seat for you.</p>
             <p>We work under the National Heritage &amp; Culture Division of the Government of Pakistan.</p>
           </div>
-          <Figure picture={libraryPicture('heritage/classic-library.webp', 'Wooden shelves around a reading hall')} shape="arch" />
+          <div className="round-photo"><Photo picture={libraryPicture('heritage/classic-library.webp', 'Wooden shelves around a reading hall')} sizes="50vw" /></div>
         </div>
       </Band>
-      <Band title="Get to know us" tone="mist">
+      <Band title="Get to know us" look="split" tone="gold">
         <Rows items={[['Our history', 'From 1951 to Constitution Avenue.', '/about'], ['Functions', 'What the Library is asked to do.', '/functions'], ['Leadership', 'The people who guide the institution.', '/leadership'], ['Departments', 'Three wings and their sections.', '/administration'], ['Organogram', 'Who reports to whom.', '/administration/organizational-structure']]} />
       </Band>
     </>
@@ -69,7 +67,7 @@ export function FunctionsPage() {
       <PageHead title="Preserve, connect, serve" here="Functions" lead="Twelve functions define the National Library’s mandate." />
       <div className="mandate">
         {functions.map(([name, items], i) => (
-          <section key={name} data-tone={(['night', 'mist', 'gold'] as const)[i]}>
+          <section key={name} data-tone={(['white', 'mist', 'gold'] as const)[i]}>
             <div className="wrap"><h2 data-reveal>{name}</h2><ul>{items.map((item) => <li key={item} data-reveal>{item}</li>)}</ul></div>
           </section>
         ))}
@@ -87,14 +85,14 @@ export function LeadershipPage() {
         <ul className="people">
           {officers.map(([key, name, role], i) => (
             <li key={key} data-reveal style={{ '--i': i % 3 } as CSSProperties}>
-              <div className="person-photo"><img src={image(`originals/${key}.webp`)} alt={name} width={1600} height={1800} loading={i < 3 ? 'eager' : 'lazy'} decoding="async" /></div>
+              <div className="person-photo"><img src={image(`leadership/${key}.webp`)} alt={name} width={1120} height={1400} loading={i < 3 ? 'eager' : 'lazy'} decoding="async" /></div>
               <h2>{name}</h2>
               <p>{role}</p>
             </li>
           ))}
         </ul>
       </Band>
-      <Band tone="mist" title="The Library’s own team" action={<Button to="/administration/organizational-structure">Open the organogram</Button>}><OfficeContacts path="/leadership" /></Band>
+      <Band title="The Library’s own team" look="split" tone="mist" action={<Button to="/administration/organizational-structure">Open the organogram</Button>}><OfficeContacts path="/leadership" /></Band>
     </div>
   )
 }
@@ -103,8 +101,8 @@ export function DirectorGeneralPage() {
   const [, name, role] = officers[officers.length - 1]
   return (
     <>
-      <PageHead title={name.replace('Mr. ', '')} here="Director General office" lead={`${role}, National Library of Pakistan`} tone="mist" aside={<div className="person-photo is-large"><img src={image('originals/dg.webp')} alt={name} width={1600} height={1851} /></div>} />
-      <Band title="Write to the office" intro="Feedback and complaints reach the Director General through the office of the Assistant Private Secretary."><OfficeContacts path="/dg-office" /></Band>
+      <PageHead title={name.replace('Mr. ', '')} here="Director General office" lead={`${role}, National Library of Pakistan`} aside={<div className="person-photo"><img src={image('leadership/dg.webp')} alt={name} width={1120} height={1400} /></div>} />
+      <Band title="Write to the office" look="split" intro="Feedback and complaints reach the Director General through the office of the Assistant Private Secretary."><OfficeContacts path="/dg-office" /></Band>
       <Band tone="mist"><Rows items={[['Send feedback', 'A form that goes straight to the office.', '/feedback'], ['Leadership', 'National and institutional office holders.', '/leadership'], ['Organogram', 'The two directorates and their sections.', '/administration/organizational-structure']]} /></Band>
     </>
   )
@@ -113,8 +111,8 @@ export function DirectorGeneralPage() {
 export function DigitalPage() {
   return (
     <>
-      <PageHead title="Making knowledge easier to reach" here="Digital transformation" lead="The Library’s records, documents and services are moving online, one careful step at a time." aside={<Figure picture={libraryPicture('digital-services/book-digitization.webp', 'A printed page being scanned by hand')} />} />
-      <Band title="Available on this website">
+      <PageHead title="Making knowledge easier to reach" here="Digital transformation" lead="The Library’s records, documents and services are moving online, one careful step at a time." photo={libraryPicture('digital-services/book-digitization.webp', 'A printed page being scanned by hand')} />
+      <Band title="Available on this website" look="split" tone="mist">
         <Rows items={[
           ['Catalogue search', 'Every search opens in the online public access catalogue.', '/catalogue'],
           ['Membership portal', 'Apply from home and keep a reference number.', '/membership'],
@@ -165,10 +163,10 @@ export function DeveloperPage() {
           </div>
         </div>
       </section>
-      <Band title="Skills behind the work" tone="mist">
+      <Band title="Skills behind the work" look="split" tone="mist">
         <dl className="skills">{developer.competencies.map(([name, text]) => <div key={name} data-reveal><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
       </Band>
-      <Band title="The work, and the section"><Rows items={[['Digital transformation', 'What is online now, and what is proposed.', '/digital-transformation'], ['Computer Section', 'Website, information technology and infrastructure.', '/administration/computer-section'], ['Organogram', 'Where the post sits in the Library.', '/administration/organizational-structure']]} /></Band>
+      <Band title="The work, and the section" look="split"><Rows items={[['Digital transformation', 'What is online now, and what is proposed.', '/digital-transformation'], ['Computer Section', 'Website, information technology and infrastructure.', '/administration/computer-section'], ['Organogram', 'Where the post sits in the Library.', '/administration/organizational-structure']]} /></Band>
     </div>
   )
 }
@@ -176,10 +174,10 @@ export function DeveloperPage() {
 export function CareersPage() {
   return (
     <>
-      <PageHead title="Work among books" here="Careers" lead="Vacancies are announced on the Library’s official recruitment page." aside={<Figure picture={libraryPicture('students/research-desk.webp', 'A reader at a desk')} />}>
+      <PageHead title="Work among books" here="Careers" lead="Vacancies are announced on the Library’s official recruitment page." photo={libraryPicture('students/research-desk.webp', 'A reader at a desk')}>
         <Button to={officialSite + 'career.html'}>Check current vacancies</Button>
       </PageHead>
-      <Band title="Before you apply" tone="mist">
+      <Band title="Before you apply" look="split" tone="mist">
         <Notice title="Stay safe">Rely only on official announcements. If someone asks you to pay for a post, contact the Administration Section.</Notice>
         <OfficeContacts path="/careers" />
       </Band>

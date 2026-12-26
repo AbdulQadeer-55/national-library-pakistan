@@ -38,7 +38,7 @@ export default function CataloguePage() {
           </p>
         </div>
       </section>
-      <Band title="Not sure what you need?">
+      <Band title="Not sure what you need?" look="split" tone="mist">
         <Rows
           items={[
             ['Browse the collections', 'See what the Library holds, and how much.', '/collections'],
