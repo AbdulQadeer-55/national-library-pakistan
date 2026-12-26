@@ -1,9 +1,15 @@
 import { Link } from 'react-router-dom'
 import LibraryMapLink from '@/components/contact/LibraryMapLink'
 import SocialLinks from '@/components/contact/SocialLinks'
+import KhatamEmblem from '@/components/heritage/KhatamEmblem'
+import { cultures, culturePath } from '@/data/cultures'
 import { useMotionPreferences } from '@/motion/preferences'
-import { ArrowUp, MapPin } from 'lucide-react'
+import { ArrowUp } from 'lucide-react'
 const groups = [
+  {
+    title: 'Cultures',
+    links: cultures.map(({ name, slug }) => [name, culturePath(slug)]),
+  },
   {
     title: 'Discover',
     links: [
@@ -39,38 +45,19 @@ const groups = [
 export default function Footer() {
   const { reduced } = useMotionPreferences()
   return (
-    <footer className="heritage-footer">
-      <div className="site-container">
-        <div className="footer-masthead">
-          <div className="footer-identity">
-            <img
-              src={import.meta.env.BASE_URL + 'images/optimized/nlp-logo.webp'}
-              alt=""
-              width={65}
-              height={65}
-              loading="lazy"
-            />
-            <div>
-              <h2>National Library of Pakistan</h2>
-              <p>National Heritage &amp; Culture Division · Government of Pakistan</p>
-            </div>
-          </div>
-          <div className="footer-visit">
-            <MapPin size={20} aria-hidden="true" />
-            <div>
-              <Link className="footer-visit-details" to="/contact">Plan your visit</Link>
-              <p>Constitution Avenue, Islamabad</p>
-              <LibraryMapLink />
-            </div>
-          </div>
-        </div>
-        <div className="heritage-footer-grid">
+    <footer className="site-footer">
+      <KhatamEmblem className="footer-emblem" />
+      <div className="site-container footer-inner">
+        <h2>National Library of Pakistan</h2>
+        <p className="footer-urdu" lang="ur" dir="rtl">قومی کتب خانہ پاکستان</p>
+        <address>
+          Constitution Avenue, G-5/3, Islamabad
+          <LibraryMapLink />
+        </address>
+        <SocialLinks compact />
+        <div className="footer-groups">
           {groups.map((group) => (
-            <nav
-              className="footer-link-group"
-              key={group.title}
-              aria-label={group.title + ' footer links'}
-            >
+            <nav key={group.title} aria-label={group.title + ' footer links'}>
               <h3>{group.title}</h3>
               <ul>
                 {group.links.map(([label, path]) => (
@@ -81,20 +68,17 @@ export default function Footer() {
               </ul>
             </nav>
           ))}
-          <div className="footer-connect">
-            <SocialLinks compact />
-          </div>
         </div>
-      </div>
-      <div className="footer-utility">
-        <div className="site-container heritage-footer-bottom">
-          <p>© {new Date().getFullYear()} National Library of Pakistan.</p>
-          <nav className="footer-policies" aria-label="Website policies">
+        <div className="footer-end">
+          <p>
+            © {new Date().getFullYear()} National Library of Pakistan. National
+            Heritage &amp; Culture Division, Government of Pakistan.
+          </p>
+          <nav aria-label="Website policies">
             <Link to="/privacy">Privacy</Link>
             <Link to="/accessibility">Accessibility</Link>
           </nav>
           <button
-            className="footer-back-top"
             type="button"
             onClick={() => {
               window.scrollTo({
@@ -102,7 +86,7 @@ export default function Footer() {
                 behavior: reduced ? 'auto' : 'smooth',
               })
               document
-                .querySelector<HTMLAnchorElement>('header .kb-brand')
+                .querySelector<HTMLAnchorElement>('header .nav-brand')
                 ?.focus({ preventScroll: true })
             }}
           >

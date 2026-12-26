@@ -22,17 +22,17 @@ test('editorial motion finishes with readable content and accurate, stable stati
   await page.goto('/#/')
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'full')
   const heading = page.getByRole('heading', { level: 1 })
-  await expect(heading).toHaveAccessibleName('Welcome to the National Library.')
-  await expect(page.locator('.motion-line')).toHaveCount(2)
+  await expect(heading).toHaveAccessibleName('Many cultures. One library.')
+  await expect(heading.locator('.rise-word')).toHaveCount(4)
   await expect
     .poll(() =>
       page
-        .locator('.motion-line > span')
+        .locator('.home-hero h1 .rise-word > span')
         .first()
         .evaluate((node) => node.getAnimations().length),
     )
     .toBe(0)
-  const number = page.locator('.heritage-stat-grid .motion-number').first()
+  const number = page.locator('.home-stats .motion-number').first()
   await number.scrollIntoViewIfNeeded()
   const initialWidth = await number.evaluate(
     (node) => node.getBoundingClientRect().width,
@@ -48,7 +48,7 @@ test('editorial motion finishes with readable content and accurate, stable stati
   )
   expect(
     await page
-      .locator('.kb-literary')
+      .locator('.home-verse')
       .evaluate((node) => node.getAnimations({ subtree: true }).length),
   ).toBe(0)
   expect(
@@ -95,14 +95,12 @@ test('live device preference overrides website motion and preserves keyboard nav
   await expect(
     page.getByRole('button', { name: 'Motion reduced by device' }),
   ).toHaveCount(0)
-  await page.getByRole('link', { name: 'Explore your library' }).click()
-  await expect(page.locator('#library-services')).toBeFocused()
-  await expect(page).toHaveURL(/#\/$/)
+  await expect(page.getByRole('button', { name: /slideshow/ })).toHaveCount(0)
   await page
     .locator('footer')
     .getByRole('button', { name: 'Back to top' })
     .click()
-  await expect(page.locator('header .kb-brand')).toBeFocused()
+  await expect(page.locator('header .nav-brand')).toBeFocused()
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
 })
 
@@ -145,16 +143,18 @@ test('quiet devices omit image parallax and counters retain their final values',
     'data-motion-quality',
     'quiet',
   )
-  const number = page.locator('.heritage-stat-grid .motion-number').first()
+  const number = page.locator('.home-stats .motion-number').first()
   await number.scrollIntoViewIfNeeded()
   expect(await number.locator('.motion-number-visual').textContent()).toBe(
     await number.locator('.motion-number-reserve').textContent(),
   )
-  const image = page.locator('[data-motion-hero-image=illustration] img')
-  if (await image.count())
-    expect(
-      await image.evaluate((node) => getComputedStyle(node).transform),
-    ).toBe('none')
+  await page.locator('.scatter-item').first().scrollIntoViewIfNeeded()
+  expect(
+    await page
+      .locator('.scatter-item')
+      .first()
+      .evaluate((node) => getComputedStyle(node).transform),
+  ).toBe('none')
 })
 
 test('native animation API failure leaves headings, services and institutional content visible', async ({
@@ -167,7 +167,7 @@ test('native animation API failure leaves headings, services and institutional c
   })
   await page.goto('/#/')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-  await expect(page.locator('.heritage-service').first()).toBeVisible()
+  await expect(page.locator('.service-row').first()).toBeVisible()
   await page.goto('/#/digital-transformation')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(page.locator('main')).toContainText('Making knowledge easier to reach.')

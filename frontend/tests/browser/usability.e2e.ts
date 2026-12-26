@@ -8,7 +8,7 @@ test('homepage catalogue and keyboard site search surface common tasks', async (
   await page.keyboard.press('Control+k')
   const search = page.getByRole('searchbox', { name: 'Find a page or service' })
   await expect(search).toBeFocused()
-  await page.locator('.kb-search-results').getByRole('link', { name: 'Opening hours & directions' }).click()
+  await page.locator('.nav-search-results').getByRole('link', { name: 'Opening hours & directions' }).click()
   await expect(page).toHaveURL(/#\/contact$/)
   await expect(page.locator('main')).toBeFocused()
 })
@@ -26,7 +26,7 @@ test('service search understands visitor vocabulary and explains empty results',
   await search.fill('opening hours')
   await expect(
     page
-      .locator('.kb-search-results')
+      .locator('.nav-search-results')
       .getByRole('link', { name: 'Contact us' }),
   ).toBeVisible()
   await search.fill('no-such-service')
@@ -52,7 +52,7 @@ test('navigation supports keyboard disclosure and focuses the destination', asyn
   await trigger.focus()
   await page.keyboard.press('ArrowDown')
   const catalogue = page
-    .locator('#kb-panel-0')
+    .locator('#nav-panel-1')
     .getByRole('link', { name: 'Online catalogue', exact: true })
   await expect(catalogue).toBeFocused()
   await page.keyboard.press('Escape')
@@ -60,7 +60,7 @@ test('navigation supports keyboard disclosure and focuses the destination', asyn
   await expect(trigger).toHaveAttribute('aria-expanded', 'false')
   await trigger.click()
   if (testInfo.project.name !== 'desktop') {
-    const menu = await page.locator('#kb-nav').boundingBox()
+    const menu = await page.locator('#site-nav').boundingBox()
     expect(menu!.y + menu!.height).toBeLessThanOrEqual(
       page.viewportSize()!.height,
     )
@@ -77,6 +77,7 @@ test('skip link bypasses the header without changing the hash route', async ({
   page,
 }) => {
   await page.goto('/#/infrastructure')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await page.keyboard.press('Tab')
   await expect(
     page.getByRole('link', { name: 'Skip to content' }),

@@ -19,6 +19,13 @@ const keywords: Record<string, string> = {
   '/feedback': 'complaint complaints suggestion enquiry help support report',
   '/events': 'news stories activities archive programme programs',
   '/calendar': 'dates events observances annual programme programs',
+  '/cultures': 'culture heritage provinces regions crafts languages music festivals',
+  '/cultures/punjab': 'culture phulkari multan lahore saraiki bulleh shah waris',
+  '/cultures/sindh': 'culture ajrak ralli mohenjo daro latif bhittai sindhi',
+  '/cultures/balochistan': 'culture balochi brahui embroidery mehrgarh quetta',
+  '/cultures/khyber-pakhtunkhwa': 'culture kpk kp pashto peshawar swat kalash chitral',
+  '/cultures/gilgit-baltistan': 'culture gb hunza balti skardu shina burushaski',
+  '/cultures/azad-jammu-kashmir': 'culture ajk kashmiri pahari neelum sharda shawl',
   '/accessibility': 'disability access assistive keyboard support',
 }
 
