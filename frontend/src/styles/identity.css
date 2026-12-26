@@ -439,6 +439,11 @@ main .news-card h3 { font-size: clamp(1.5rem, 1rem + 1.25vw, 2.2rem); font-weigh
 .culture-credits { margin-top: 1.5rem; font-size: .92rem; }
 .culture-credits h3 { font-size: 1.1rem; }
 .culture-credits a { text-decoration: underline; }
+.photo-credits { margin-top: 5rem; }
+.photo-credits summary { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; font-size: 1.15rem; cursor: pointer; }
+.photo-credits > div { columns: 2 24rem; column-gap: 3rem; }
+.photo-credits .culture-credits { break-inside: avoid; }
+.photo-credits li { padding-block: .3rem; }
 .culture-next { display: grid; place-items: center; min-height: 62vh; background-size: 220px; background-position: center; color: var(--r-ink); }
 .culture-next > span { display: grid; justify-items: center; text-align: center; padding: clamp(1.75rem, 4vw, 3.5rem) clamp(2rem, 6vw, 5rem); border-radius: 18px; background: var(--r-bg); transition: transform 700ms var(--ease-out); }
 .culture-next:hover > span { transform: scale(1.05) rotate(-1.5deg); }

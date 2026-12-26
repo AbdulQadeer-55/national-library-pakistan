@@ -77,6 +77,7 @@ export default function Footer() {
           <nav aria-label="Website policies">
             <Link to="/privacy">Privacy</Link>
             <Link to="/accessibility">Accessibility</Link>
+            <Link to="/cultures">Photo credits</Link>
           </nav>
           <button
             type="button"

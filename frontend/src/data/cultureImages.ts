@@ -14,7 +14,7 @@ export type CultureImage = {
 }
 export type CultureShot = 'hero' | 'craft' | 'people' | 'place'
 
-// Filled in by scripts/import-culture-images.mjs. A region without an entry
+// Filled in by scripts/import-culture-images.py. A region without an entry
 // shows its craft pattern instead, so pages never depend on a photograph.
 import images from './cultureImages.json'
 export const cultureImages = images as unknown as Readonly<

@@ -4,8 +4,7 @@ import { ArrowRight, ExternalLink, Plus } from 'lucide-react'
 import { siteConfig } from '@/config/site'
 import type { Culture } from '@/data/cultures'
 import { cultures, culturePath } from '@/data/cultures'
-import { cultureImages } from '@/data/cultureImages'
-import type { CultureShot } from '@/data/cultureImages'
+import PhotoCredits from '@/components/culture/PhotoCredits'
 import CulturePhoto, { patternUrl } from '@/components/culture/CulturePhoto'
 import { themeStyle } from '@/components/culture/CultureCard'
 import { useMotionPreferences } from '@/motion/preferences'
@@ -19,29 +18,6 @@ const parts = [
   ['places', 'Places'],
   ['explore', 'In the library'],
 ] as const
-
-function Credits({ slug }: { slug: string }) {
-  const shots = cultureImages[slug]
-  if (!shots) return null
-  return (
-    <div className="culture-credits">
-      <h3>Photographs</h3>
-      <ul>
-        {(['hero', 'craft', 'people', 'place'] as CultureShot[]).map((shot) => {
-          const image = shots[shot]
-          return image && (
-            <li key={shot}>
-              <a href={image.source} target="_blank" rel="noopener noreferrer">{image.alt}</a>
-              {' '}by {image.credit},{' '}
-              <a href={image.licenseUrl} target="_blank" rel="noopener noreferrer">{image.license}</a>.
-              Cropped and colour-graded.
-            </li>
-          )
-        })}
-      </ul>
-    </div>
-  )
-}
 
 export default function CulturePage({ culture }: { culture: Culture }) {
   const root = useRef<HTMLDivElement>(null)
@@ -199,7 +175,7 @@ export default function CulturePage({ culture }: { culture: Culture }) {
             </Link>
           </div>
           <p className="culture-pattern-note">{culture.patternNote} The pattern on this page is a new drawing inspired by it.</p>
-          <Credits slug={culture.slug} />
+          <PhotoCredits slug={culture.slug} />
         </div>
       </section>
 

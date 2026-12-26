@@ -25,7 +25,7 @@ const services = [
 
 // [text] or [text, region, photograph]: a picture set into the sentence.
 const statement: readonly (readonly [string] | readonly [string, string, CultureShot])[] = [
-  ['From'], ['the'], ['Karakoram', 'gilgit-baltistan', 'place'], ['to'], ['the'], ['coast', 'balochistan', 'place'],
+  ['From'], ['the'], ['Karakoram', 'gilgit-baltistan', 'place'], ['to'], ['the'], ['coast', 'balochistan', 'hero'],
   ['Pakistan'], ['speaks'], ['in'], ['many'], ['voices.', 'sindh', 'people'],
   ['We'], ['keep'], ['them'], ['in'], ['print.', 'khyber-pakhtunkhwa', 'craft'],
 ]
