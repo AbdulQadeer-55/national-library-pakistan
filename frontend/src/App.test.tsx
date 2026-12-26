@@ -39,7 +39,7 @@ describe('public routes', () => {
     'renders the news article %s',
     async (slug) => {
       const html = await renderPage(`/events/${slug}`)
-      expect(html).toMatch(/<h1[ >]/)
+      expect(html).toContain('<h1>')
       expect(html).not.toContain('Story not found')
     },
   )

@@ -1,0 +1,451 @@
+/* The approved Contemporary Pakistani Editorial palette. This is the final
+   theme boundary for legacy feature sheets; imagery retains its real colors. */
+
+body {
+  background: var(--nlp-white);
+}
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: var(--font-heading);
+}
+.news-prose,
+.kb-translation {
+  font-family: var(--font-editorial);
+}
+.news-prose {
+  font-size: clamp(1.2rem, 1rem + 0.5vw, 1.5rem);
+}
+[lang='ur'] {
+  font-family: var(--font-urdu);
+}
+[lang='ar'] {
+  font-family: var(--font-arabic);
+}
+::selection {
+  color: white;
+  background: var(--nlp-jade);
+}
+.primary-button,
+.dp-button {
+  color: white;
+  background: var(--nlp-jade);
+}
+.primary-button:hover,
+.dp-button:hover {
+  color: white;
+  background: var(--nlp-ink);
+}
+.heritage-home .heritage-hero {
+  background: var(--nlp-mint);
+}
+.heritage-home .heritage-hero-copy {
+  background: var(--nlp-mint);
+  position: relative;
+}
+.heritage-home .heritage-hero h1 {
+  color: var(--nlp-ink);
+  font-weight: 600;
+  font-size: clamp(2.75rem, 2rem + 3.5vw, 5.5rem);
+}
+.heritage-home .heritage-hero-lead {
+  color: var(--nlp-muted);
+}
+.heritage-home .heritage-hero .heritage-hero-link {
+  background: var(--nlp-jade);
+  color: white;
+}
+.heritage-home .heritage-hero .heritage-hero-link:hover {
+  background: var(--nlp-ink);
+}
+.heritage-hero-photo {
+  overflow: clip;
+}
+.heritage-home .heritage-hero-photo,
+.heritage-home .heritage-hero-photo figcaption {
+  background: var(--nlp-paper);
+  color: var(--nlp-muted);
+}
+.heritage-home .heritage-service {
+  background: white;
+  color: var(--nlp-ink);
+  border: 1px solid var(--nlp-border);
+  border-top: 3px solid var(--nlp-emerald);
+}
+.heritage-home .heritage-service h3 {
+  color: var(--nlp-ink);
+}
+.heritage-home .heritage-service p {
+  color: var(--nlp-muted);
+}
+.heritage-home .heritage-service svg {
+  color: var(--nlp-jade);
+}
+.heritage-home .heritage-service:hover {
+  background: var(--nlp-paper);
+}
+.heritage-home .heritage-collection-band,
+.heritage-timeline-section,
+.news-home-band,
+.dp-home {
+  background: var(--nlp-paper);
+}
+.heritage-stat-grid,
+.heritage-stat-grid > div {
+  border-color: var(--nlp-border);
+}
+.heritage-stat-grid dd,
+.service-stats dd {
+  color: var(--nlp-jade);
+}
+.heritage-stat-grid dt {
+  color: var(--nlp-muted);
+}
+.heritage-visit,
+.kb-literary {
+  background: var(--nlp-mint);
+  color: var(--nlp-ink);
+}
+.heritage-visit .heritage-kicker,
+.kb-literary .heritage-kicker {
+  color: var(--nlp-jade);
+}
+.heritage-hours {
+  background: white;
+  border-color: var(--nlp-border);
+}
+.heritage-hours dl > div {
+  border-color: var(--nlp-border);
+}
+.heritage-visit .heritage-hero-link {
+  background: white;
+  color: var(--nlp-jade);
+  border: 1px solid var(--nlp-control-border);
+}
+.kb-literary h2,
+.kb-arabic,
+.kb-translation {
+  color: var(--nlp-ink);
+}
+.kb-literary-grid > div > p:last-child,
+.kb-urdu,
+.kb-urdu-line,
+.kb-verse figcaption {
+  color: var(--nlp-muted);
+}
+.kb-arabic {
+  font-family: var(--font-arabic);
+  line-height: 1.8;
+}
+.kb-verse {
+  background: white;
+  border: 1px solid var(--nlp-border);
+}
+.kb-verse-mark {
+  display: none;
+}
+.kb-verse figcaption a {
+  color: var(--nlp-jade);
+}
+.kb-utility-links {
+  background: var(--nlp-paper);
+  border-color: var(--nlp-border);
+}
+.kb-mega,
+.kb-search {
+  background: white;
+}
+.kb-featured,
+.kb-search-field {
+  background: var(--nlp-mint);
+}
+.kb-mega-column h2 {
+  font-family: var(--font-heading);
+}
+.kb-brand strong {
+  font-family: var(--font-body);
+}
+.kb-brand small {
+  font-family: var(--font-urdu);
+  line-height: 2.3;
+}
+.kb-close:hover {
+  background: var(--nlp-mint);
+}
+.nlp-page-side,
+.service-note,
+.service-feature,
+.service-stats > div,
+.heritage-duo article,
+.phase9-card,
+.news-empty,
+.cal-entry,
+.nlp-doc-card,
+.office-contact-panel {
+  background: var(--nlp-paper);
+}
+.service-link,
+.nlp-content .service-link {
+  background: var(--nlp-mint);
+}
+.service-link:hover,
+.nlp-content .service-link:hover {
+  background: var(--nlp-border);
+}
+.service-note,
+.nlp-rate-status,
+.service-feature,
+.office-contact-panel,
+.office-card,
+.nlp-doc-card {
+  border-color: var(--nlp-border);
+  border-inline-start-color: var(--nlp-jade);
+}
+.nlp-rate-status,
+.phase9-aside,
+.news-social,
+.cal-notice,
+.dp-tinted {
+  background: var(--nlp-mint);
+  color: var(--nlp-ink);
+}
+.nlp-doc-icon {
+  background: var(--nlp-mint);
+  color: var(--nlp-jade);
+}
+.news-graphic {
+  background: var(--nlp-mint);
+  color: var(--nlp-jade);
+}
+.news-photo figcaption {
+  background: white;
+  color: var(--nlp-ink);
+}
+.office-muted,
+.service-count,
+.news-count,
+.news-meta,
+.news-card-copy > p:not(.news-meta) {
+  color: var(--nlp-muted);
+}
+.nlp-content a:not(.primary-button),
+.heritage-inline,
+.dp-text-link,
+.dp-email,
+.office-links a,
+.office-page-link,
+.news-read,
+.news-meta span,
+.cal-meta,
+.cal-bottom a,
+.cal-entry a,
+.cal-notice a {
+  color: var(--nlp-jade);
+}
+.cal-weekday {
+  background: var(--nlp-mint);
+  color: var(--nlp-ink);
+}
+.cal-date {
+  background: white;
+  color: var(--nlp-jade);
+  border: 1px solid var(--nlp-border);
+}
+.cal-date strong {
+  font-family: var(--font-heading);
+}
+.cal-day.has-event {
+  background: var(--nlp-paper);
+}
+.cal-day:hover,
+.cal-day[aria-pressed='true'] {
+  background: var(--nlp-mint);
+}
+.cal-switch button[aria-pressed='true'],
+.cal-months button[aria-pressed='true'] {
+  background: var(--nlp-jade);
+  color: white;
+  border-color: var(--nlp-jade);
+}
+.cal-grid,
+.cal-entry,
+.cal-toolbar select,
+.cal-switch button,
+.cal-months button,
+.cal-monthbar button {
+  border-color: var(--nlp-border);
+}
+.cal-grid {
+  background: var(--nlp-border);
+}
+.cal-proposal {
+  border-color: var(--nlp-emerald);
+}
+.cal-home-dates strong,
+.cal-home-dates small {
+  color: var(--nlp-jade);
+}
+.nlp-content th,
+.service-table-wrap tbody tr:nth-child(even),
+.nlp-rates-table tbody tr:nth-child(even) {
+  background: var(--nlp-paper);
+}
+.nlp-content .nlp-rates-table thead th {
+  background: var(--nlp-mint);
+  color: var(--nlp-ink);
+}
+.dp-home,
+.dp-page {
+  --dp-green: var(--nlp-jade);
+  --dp-gold: var(--nlp-emerald);
+}
+.dp-capabilities article,
+.dp-overview-link {
+  background: white;
+  border-color: var(--nlp-border);
+  border-top-color: var(--nlp-emerald);
+}
+.dp-skills li,
+.dp-links {
+  background: var(--nlp-paper);
+  color: var(--nlp-jade);
+}
+.dp-name,
+.dp-capabilities h3,
+.dp-links h3 {
+  color: var(--nlp-ink);
+}
+.dp-role {
+  color: var(--nlp-jade);
+}
+.dp-organization,
+.dp-copy,
+.dp-capabilities p,
+.dp-profile-end p {
+  color: var(--nlp-muted);
+}
+.dp-details > .dp-copy {
+  margin-top: 1.25rem;
+}
+.dp-gold-rule {
+  background: var(--nlp-border);
+}
+.phase9-status,
+.phase9-success {
+  color: var(--nlp-ink);
+}
+.phase9-form [role='status']:not(:empty) {
+  background: var(--nlp-mint);
+  border-color: var(--nlp-jade);
+}
+.heritage-footer {
+  background: var(--nlp-paper);
+  color: var(--nlp-ink);
+  border-top: 1px solid var(--nlp-border);
+}
+.heritage-footer .heritage-footer-brand h2 {
+  color: var(--nlp-jade);
+  font-size: 2.25rem;
+}
+.heritage-footer .heritage-footer-brand p {
+  color: var(--nlp-muted);
+}
+.heritage-footer .footer-link-group h3 {
+  color: var(--nlp-jade);
+}
+.heritage-footer a {
+  color: var(--nlp-ink);
+}
+.heritage-footer a:hover {
+  color: var(--nlp-jade);
+}
+.heritage-footer .dp-footer-credit {
+  background: white;
+  border-color: var(--nlp-border);
+  border-inline-start: 3px solid var(--nlp-emerald);
+  border-radius: 6px;
+}
+.heritage-footer .footer-credit-label,
+.heritage-footer .footer-credit-person span {
+  color: var(--nlp-muted);
+}
+.heritage-footer .footer-credit-person a {
+  color: var(--nlp-jade);
+  font-family: var(--font-editorial);
+  font-size: 1.5rem;
+}
+.heritage-footer .footer-credit-action {
+  color: var(--nlp-jade);
+  border-color: var(--nlp-jade);
+  background: white;
+}
+.heritage-footer .footer-credit-action:hover {
+  color: white;
+  background: var(--nlp-jade);
+}
+.heritage-footer-bottom {
+  border-color: var(--nlp-border);
+  margin-top: 0;
+}
+.heritage-footer-bottom p {
+  color: var(--nlp-muted);
+}
+.footer-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.25rem;
+}
+.motion-toggle,
+.footer-back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 44px;
+  font-size: 0.8125rem;
+  color: var(--nlp-jade);
+}
+.motion-toggle:disabled {
+  color: var(--nlp-muted);
+  cursor: default;
+}
+.motion-toggle-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--nlp-jade);
+  border-radius: 50%;
+}
+.motion-toggle-mark i {
+  height: 8px;
+  width: 2px;
+  background: currentColor;
+}
+.heritage-footer :is(a, button):focus-visible,
+.heritage-service:focus-visible,
+.kb-literary a:focus-visible,
+.heritage-visit a:focus-visible {
+  outline-color: var(--nlp-jade);
+  box-shadow: 0 0 0 3px white;
+}
+.nlp-static {
+  padding-block: 4rem;
+}
+@media (max-width: 640px) {
+  .heritage-home .heritage-hero h1 {
+    font-size: clamp(2.5rem, 10vw, 3.5rem);
+  }
+  .kb-brand small {
+    font-size: 0.75rem;
+  }
+  .kb-verse {
+    padding: 1.25rem;
+  }
+}
