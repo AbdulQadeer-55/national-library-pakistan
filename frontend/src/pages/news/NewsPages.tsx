@@ -3,12 +3,18 @@ import SocialLinks from '@/components/contact/SocialLinks'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowRight, ExternalLink, Search, CalendarDays } from 'lucide-react'
 import { categories, facebookPage, news } from '@/data/news'
+import { Rise } from '@/motion/Stage'
 import type { NewsItem } from '@/data/news'
+import { cultures } from '@/data/cultures'
+import { patternUrl } from '@/components/culture/CulturePhoto'
 import '@/styles/news.css'
 const availablePhotos = import.meta.glob<string>(
   '/public/images/events/*.webp',
   { eager: true, query: '?url', import: 'default' },
 )
+// Stories without a published photograph carry a craft pattern instead.
+const patternFor = (item: NewsItem) =>
+  cultures[news.indexOf(item) % cultures.length].slug
 function Photo({ item }: { item: NewsItem }) {
   const [failed, setFailed] = useState(false)
   const photoUrl = item.photo
@@ -27,7 +33,11 @@ function Photo({ item }: { item: NewsItem }) {
       <figcaption>{item.photo.credit}</figcaption>
     </figure>
   ) : (
-    <div className="news-photo news-graphic" aria-hidden="true">
+    <div
+      className="news-photo news-graphic"
+      style={{ backgroundImage: patternUrl(patternFor(item)) }}
+      aria-hidden="true"
+    >
       <span>NLP / {item.category}</span>
       <CalendarDays size={35} />
       <strong>{item.date.slice(0, 4)}</strong>
@@ -37,7 +47,7 @@ function Photo({ item }: { item: NewsItem }) {
 }
 function Card({ item }: { item: NewsItem }) {
   return (
-    <article className="news-card">
+    <article className="news-card" data-cursor="Read">
       <Link to={`/events/${item.slug}`}>
         <Photo item={item} />
         <div className="news-card-copy">
@@ -57,16 +67,12 @@ function Card({ item }: { item: NewsItem }) {
 }
 export function NewsHighlights() {
   return (
-    <section className="news-home-band">
-      <div className="site-container heritage-section">
-        <div className="news-section-head">
-          <div>
-            <p className="heritage-kicker">THE LIBRARY IN ACTION</p>
-            <h2>Stories, ideas & encounters.</h2>
-            <p>Discover activities from across our national institution.</p>
-          </div>
-          <Link className="heritage-inline" to="/events">
-            All news & events <ArrowRight size={20} />
+    <section className="home-news">
+      <div className="site-container">
+        <div className="band-head">
+          <Rise text="Latest from the library" />
+          <Link className="pill-link" to="/events">
+            All news <ArrowRight aria-hidden="true" />
           </Link>
         </div>
         <div className="news-grid">
@@ -208,7 +214,7 @@ export function NewsArticle() {
   const item = news.find((n) => n.slug === slug)
   if (!item)
     return (
-      <section className="site-container heritage-section">
+      <section className="site-container plain-page">
         <h1>Story not found</h1>
         <Link to="/events">Back to news & events</Link>
       </section>

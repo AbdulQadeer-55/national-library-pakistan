@@ -1,0 +1,352 @@
+{
+  "punjab": {
+    "hero": {
+      "file": "punjab-hero",
+      "widths": [
+        800,
+        1600,
+        2400
+      ],
+      "width": 2400,
+      "height": 1350,
+      "alt": "Wazir Khan Mosque and its tiled minarets above the rooftops of Lahore",
+      "credit": "Shahbaz Aslam6669",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:15_Wazir_Khan_Mosque.jpg"
+    },
+    "craft": {
+      "file": "punjab-craft",
+      "widths": [
+        700
+      ],
+      "width": 700,
+      "height": 700,
+      "alt": "A phulkari bridal shawl from Punjab, early twentieth century, in gold and crimson silk",
+      "credit": "Unknown maker, Honolulu Museum of Art",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:%27Phulkari%27_(bridal_shawl),_Punjab,_early_20th_century,_cotton,_silk_and_embroidery,_Honolulu_Academy_of_Arts.jpg"
+    },
+    "people": {
+      "file": "punjab-people",
+      "widths": [
+        700
+      ],
+      "width": 700,
+      "height": 700,
+      "alt": "A dervish sings beside the fire at Mela Chiraghan, the Festival of Lights in Lahore",
+      "credit": "Tahsin Shah",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Festival_of_Light_-_A_Dervish_in_ecstasy.jpg"
+    },
+    "place": {
+      "file": "punjab-place",
+      "widths": [
+        800,
+        1400,
+        2000
+      ],
+      "width": 2000,
+      "height": 1000,
+      "alt": "The mirrored walls and marble floor of the Sheesh Mahal in Lahore Fort",
+      "credit": "Faisalrazamalik",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sheesh_Mahal,_Shahi_Qila,_Lahore_(1).jpg"
+    }
+  },
+  "sindh": {
+    "hero": {
+      "file": "sindh-hero",
+      "widths": [
+        800,
+        1600,
+        2400
+      ],
+      "width": 2400,
+      "height": 1350,
+      "alt": "Blue tilework and brick arches inside the Shah Jahan Mosque, Thatta",
+      "credit": "Asultanahmad",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Shah_Jahan_Masjid,_Thatta.jpg"
+    },
+    "craft": {
+      "file": "sindh-craft",
+      "widths": [
+        700
+      ],
+      "width": 700,
+      "height": 700,
+      "alt": "An artisan in Sindh prints patterned cloth with a carved wooden block",
+      "credit": "Kashif11",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Block_printing.jpg"
+    },
+    "people": {
+      "file": "sindh-people",
+      "widths": [
+        700
+      ],
+      "width": 700,
+      "height": 700,
+      "alt": "Sufi musicians in black play long-necked lutes hung with coloured tassels, Sindh",
+      "credit": "Kashif11",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sufi_faqeer.jpg"
+    },
+    "place": {
+      "file": "sindh-place",
+      "widths": [
+        800,
+        1400,
+        2000
+      ],
+      "width": 2000,
+      "height": 1000,
+      "alt": "Afternoon light across the brick walls of Mohenjo-daro",
+      "credit": "Usman.pg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:An_afternoon_light_on_Moenjodaro_by_Usman_Ghani.jpg"
+    }
+  },
+  "balochistan": {
+    "hero": {
+      "file": "balochistan-hero",
+      "widths": [
+        800,
+        1600,
+        2400
+      ],
+      "width": 2400,
+      "height": 1350,
+      "alt": "The Princess of Hope, a wind-carved rock figure in Hingol National Park",
+      "credit": "Aareez Asif",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Princess_of_hope_Balochistan.jpg"
+    },
+    "craft": {
+      "file": "balochistan-craft",
+      "widths": [
+        700,
+        1300
+      ],
+      "width": 1300,
+      "height": 1300,
+      "alt": "Embroidered Balochi dresses and textiles laid out in red, black and gold",
+      "credit": "Laila Khaan",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Traditional_Balouchi_Dresses.JPG"
+    },
+    "people": {
+      "file": "balochistan-people",
+      "widths": [
+        700
+      ],
+      "width": 700,
+      "height": 700,
+      "alt": "A Baloch man in a white turban and embroidered cap",
+      "credit": "Khalid Mahmood",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pakistani_Baloch.JPG"
+    },
+    "place": {
+      "file": "balochistan-place",
+      "widths": [
+        800,
+        1400
+      ],
+      "width": 1400,
+      "height": 700,
+      "alt": "Quaid-e-Azam Residency at Ziarat, a green timber house beneath a bright sky",
+      "credit": ":) :)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Residency_z.jpg"
+    }
+  },
+  "khyber-pakhtunkhwa": {
+    "hero": {
+      "file": "khyber-pakhtunkhwa-hero",
+      "widths": [
+        800,
+        1600,
+        2400
+      ],
+      "width": 2400,
+      "height": 1350,
+      "alt": "The Swat River running past green slopes and snow peaks at Kalam",
+      "credit": "Mohammad Yaseen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Colors_of_Kalam,_Swat_Valley.jpg"
+    },
+    "craft": {
+      "file": "khyber-pakhtunkhwa-craft",
+      "widths": [
+        700,
+        1300
+      ],
+      "width": 1300,
+      "height": 1300,
+      "alt": "A carved wooden window with coloured glass at the Sethi House, Peshawar",
+      "credit": "Shujaulmulk4",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Windows_opening_in_courtyard_-_Sethi_House_Complex.jpg"
+    },
+    "people": {
+      "file": "khyber-pakhtunkhwa-people",
+      "widths": [
+        700
+      ],
+      "width": 700,
+      "height": 700,
+      "alt": "Kalash women seen from behind, in beaded headdresses and embroidered dress at the Chilam Joshi festival",
+      "credit": "Jugni",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kalaash_valley_cultural_dress.jpg"
+    },
+    "place": {
+      "file": "khyber-pakhtunkhwa-place",
+      "widths": [
+        800,
+        1400
+      ],
+      "width": 1400,
+      "height": 700,
+      "alt": "The hilltop courts and stupas of the Buddhist monastery at Takht-i-Bahi",
+      "credit": "Muhammad Zahir",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:General_View_of_Takht-i-Bahi_Site.JPG"
+    }
+  },
+  "gilgit-baltistan": {
+    "hero": {
+      "file": "gilgit-baltistan-hero",
+      "widths": [
+        800,
+        1600,
+        2400
+      ],
+      "width": 2400,
+      "height": 1350,
+      "alt": "The jagged Passu Cones above the Hunza River",
+      "credit": "Hammad Hassan Baloch",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Near_Pasu_Glacier.jpg"
+    },
+    "craft": {
+      "file": "gilgit-baltistan-craft",
+      "widths": [
+        700
+      ],
+      "width": 700,
+      "height": 700,
+      "alt": "Geometric wood carving at Altit Fort, Hunza",
+      "credit": "Yousuf Khan99",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Wood_engravings_in_the_congress_area_of_Altit_Fort.jpg"
+    },
+    "people": {
+      "file": "gilgit-baltistan-people",
+      "widths": [
+        700,
+        1300
+      ],
+      "width": 1300,
+      "height": 1300,
+      "alt": "Elders in white robes and caps perform the traditional dance of Shimshal before a village crowd",
+      "credit": "Spiture",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Traditional_Dance_of_Shimshal.jpg"
+    },
+    "place": {
+      "file": "gilgit-baltistan-place",
+      "widths": [
+        800,
+        1400,
+        2000
+      ],
+      "width": 2000,
+      "height": 1000,
+      "alt": "Red timber balconies of Baltit Fort above its stone walls, Hunza",
+      "credit": "Azhaider",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Baltit_Fort_Clasic_3.JPG"
+    }
+  },
+  "azad-jammu-kashmir": {
+    "hero": {
+      "file": "azad-jammu-kashmir-hero",
+      "widths": [
+        800,
+        1600,
+        2400
+      ],
+      "width": 2400,
+      "height": 1350,
+      "alt": "Timber houses, maize fields and pine forest at Arang Kel in the Neelum Valley",
+      "credit": "Durray Sameen Rajouri",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Arang_Kel,_Azad_Kashmir._Camp_side.jpg"
+    },
+    "craft": {
+      "file": "azad-jammu-kashmir-craft",
+      "widths": [
+        700,
+        1300
+      ],
+      "width": 1300,
+      "height": 1300,
+      "alt": "Three Kashmiri papier-mâché boxes painted with flowers and birds",
+      "credit": "Catlemur",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kashmir_papier-m%C3%A2ch%C3%A9_trinket_boxes.jpg"
+    },
+    "people": {
+      "file": "azad-jammu-kashmir-people",
+      "widths": [
+        700
+      ],
+      "width": 700,
+      "height": 700,
+      "alt": "A group links arms on a snowy ridge at Toli Pir",
+      "credit": "Diyan Muhammad",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tuli_Pir_Top_Azad_Kashmir_Pakistan_3.JPG"
+    },
+    "place": {
+      "file": "azad-jammu-kashmir-place",
+      "widths": [
+        800,
+        1400,
+        2000
+      ],
+      "width": 2000,
+      "height": 1000,
+      "alt": "The stone remains of Sharda in the Neelum Valley",
+      "credit": "Muhammad Azhar Khan",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Remains_of_Buddhist_University_in_Sharda.JPG"
+    }
+  }
+}

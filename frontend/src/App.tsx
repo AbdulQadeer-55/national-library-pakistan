@@ -27,6 +27,10 @@ import './styles/interactions.css'
 import './styles/footer.css'
 import './styles/editorial-refinement.css'
 import './styles/organization.css'
+import './styles/identity.css'
+import { cultures, culturePath } from '@/data/cultures'
+import Cursor from '@/motion/Cursor'
+import { Curtain, useCurtain } from '@/motion/Curtain'
 import { MotionProvider } from '@/motion/preferences'
 import { useMotionSystem } from '@/motion/useMotionSystem'
 
@@ -36,6 +40,8 @@ const LibraryPage = lazy(() => import('@/pages/shared/LibraryPage'))
 const OrganizationPage = lazy(() => import('@/pages/organization/OrganizationPage'))
 const CataloguePage = lazy(() => import('@/pages/catalogue/CataloguePage'))
 const FeedbackPage = lazy(() => import('@/pages/shared/FeedbackPage'))
+const CulturesPage = lazy(() => import('@/pages/cultures/CulturesPage'))
+const CulturePage = lazy(() => import('@/pages/cultures/CulturePage'))
 const AdditionalPage = lazy(() =>
   import('@/pages/shared/AdditionalPages').then((module) => ({
     default: module.AdditionalPage,
@@ -47,7 +53,9 @@ const AdministrationPage = lazy(() =>
   })),
 )
 function SiteApp() {
-  const { pathname } = useLocation()
+  const location = useLocation()
+  const { shown, phase } = useCurtain(location)
+  const { pathname } = shown
   const previousPath = useRef(pathname)
   useMotionSystem(pathname)
   useEffect(() => {
@@ -78,15 +86,23 @@ function SiteApp() {
       >
         <Suspense
           fallback={
-            <section className="site-container heritage-section">
+            <section className="site-container plain-page">
               <p role="status">Loading library information…</p>
             </section>
           }
         >
-          <Routes>
+          <Routes location={shown}>
             <Route path="/" element={<HomePage />} />
             <Route path="/catalogue" element={<CataloguePage />} />
             <Route path="/calendar" element={<CalendarPage />} />
+            <Route path="/cultures" element={<CulturesPage />} />
+            {cultures.map((culture) => (
+              <Route
+                key={culture.slug}
+                path={culturePath(culture.slug)}
+                element={<CulturePage key={culture.slug} culture={culture} />}
+              />
+            ))}
             <Route path="/events" element={<NewsPage />} />
             <Route path="/events/:slug" element={<NewsArticle />} />
             {pageLinks
@@ -94,6 +110,7 @@ function SiteApp() {
                 ([, path]) =>
                   path !== '/catalogue' &&
                   path !== '/events' &&
+                  !path.startsWith('/cultures') &&
                   path !== '/calendar',
               )
               .map(([title, path]) => (
@@ -135,8 +152,8 @@ function SiteApp() {
             <Route
               path="*"
               element={
-                <section className="site-container py-20">
-                  <h1 className="text-5xl mb-6">Page not found</h1>
+                <section className="site-container plain-page">
+                  <h1 className="mb-6">Page not found</h1>
                   <Link to="/" className="primary-button">
                     Return to homepage
                   </Link>
@@ -147,6 +164,8 @@ function SiteApp() {
         </Suspense>
       </main>
       <Footer />
+      <Curtain phase={phase} />
+      <Cursor />
     </div>
   )
 }

@@ -2,14 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import {
   Search,
-  X,
-  ChevronDown,
   ArrowRight,
-  BookOpen,
-  Contact,
 } from 'lucide-react'
 import { navigation } from '@/data/navigation'
 import { searchPages } from '@/data/search'
+import { cultures, culturePath } from '@/data/cultures'
 
 const searchShortcuts = [
   ['Reader services', '/administration/reader-services'],
@@ -17,6 +14,12 @@ const searchShortcuts = [
   ['Forms & downloads', '/downloads'],
   ['Events calendar', '/calendar'],
 ] as const
+
+const urduNames = new Map(
+  cultures.map((culture) => [culturePath(culture.slug), culture]),
+)
+const canHover = () =>
+  window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1181px)').matches
 
 export default function Header() {
   const [active, setActive] = useState<number | null>(null)
@@ -29,6 +32,27 @@ export default function Header() {
   const mobileTrigger = useRef<HTMLButtonElement>(null)
   const searchInput = useRef<HTMLInputElement>(null)
   const location = useLocation()
+  // Menus open on hover as well as on click. A click straight after a hover
+  // keeps the menu open instead of closing it again.
+  const hovered = useRef(false)
+  const closing = useRef(0)
+  useEffect(() => () => window.clearTimeout(closing.current), [])
+  function hoverOpen(index: number) {
+    if (!canHover()) return
+    window.clearTimeout(closing.current)
+    if (active !== index) {
+      hovered.current = true
+      setActive(index)
+      setSearchOpen(false)
+    }
+  }
+  function hoverClose() {
+    if (!canHover()) return
+    window.clearTimeout(closing.current)
+    closing.current = window.setTimeout(() => {
+      if (hovered.current) setActive(null)
+    }, 220)
+  }
   // Font loading and narrow layouts can change the header height. Keep overlays
   // within the remaining viewport without measuring on every scroll frame.
   useEffect(() => {
@@ -111,7 +135,7 @@ export default function Header() {
   )
   return (
     <header
-      className="kb-inspired-header"
+      className="nav-shell"
       ref={header}
       onBlur={(event) => {
         if (
@@ -135,7 +159,7 @@ export default function Header() {
     >
       <a
         href="#main-content"
-        className="kb-skip"
+        className="nav-skip"
         onClick={(e) => {
           e.preventDefault()
           document.getElementById('main-content')?.focus()
@@ -143,172 +167,155 @@ export default function Header() {
       >
         Skip to content
       </a>
-      <div className="kb-head-inner">
-        <div className="kb-utility">
-          <span className="kb-government">
-            Government of Pakistan · National Heritage &amp; Culture Division
+      <div className="nav-bar">
+        <Link to="/" className="nav-brand" onClick={reset}>
+          <img
+            src={import.meta.env.BASE_URL + 'images/optimized/nlp-logo.webp'}
+            alt=""
+            width="46"
+            height="46"
+          />
+          <span>
+            <strong>National Library of Pakistan</strong>
+            <small lang="ur" dir="rtl">قومی کتب خانہ پاکستان</small>
           </span>
-          <div className="kb-utility-links">
-            <Link to="/catalogue" onClick={reset}>
-              <BookOpen size={19} aria-hidden="true" />
-              Catalogue
-            </Link>
-            <Link to="/contact" onClick={reset}>
-              <Contact size={19} aria-hidden="true" />
-              Contact
-            </Link>
-            <button
-              ref={searchTrigger}
-              type="button"
-              aria-expanded={searchOpen}
-              aria-controls="kb-search-panel"
-              aria-keyshortcuts="Control+K Meta+K"
-              onClick={() => {
-                setSearchOpen(!searchOpen)
-                setActive(null)
-                setMobile(false)
-              }}
+        </Link>
+        <nav
+          className={'nav-menu' + (mobile ? ' is-open' : '')}
+          id="site-nav"
+          aria-label="Main navigation"
+        >
+          {navigation.map((group, i) => (
+            <div
+              className="nav-group"
+              key={group.title}
+              onPointerEnter={() => hoverOpen(i)}
+              onPointerLeave={hoverClose}
             >
-              <Search size={21} aria-hidden="true" />
-              Search
-            </button>
-          </div>
-        </div>
-        <div className="kb-main-row">
-          <Link to="/" className="kb-brand" onClick={reset}>
-            <img
-              src={import.meta.env.BASE_URL + 'images/optimized/nlp-logo.webp'}
-              alt=""
-              width="76"
-              height="76"
-            />
-            <span>
-              <strong>
-                National Library
-                <br />
-                of Pakistan
-              </strong>
-              <small lang="ur" dir="rtl">
-                قومی کتب خانہ پاکستان
-              </small>
-            </span>
+              <button
+                type="button"
+                ref={(el) => {
+                  triggers.current[i] = el
+                }}
+                className={
+                  'nav-trigger' + (currentGroup === i ? ' is-current' : '')
+                }
+                onKeyDown={(event) => {
+                  if (event.key === 'ArrowDown') {
+                    event.preventDefault()
+                    hovered.current = false
+                    setActive(i)
+                    requestAnimationFrame(() =>
+                      document
+                        .querySelector<HTMLAnchorElement>('#nav-panel-' + i + ' a')
+                        ?.focus(),
+                    )
+                  }
+                }}
+                aria-expanded={active === i}
+                aria-controls={'nav-panel-' + i}
+                onClick={() => {
+                  setActive(active === i && !hovered.current ? null : i)
+                  hovered.current = false
+                  setSearchOpen(false)
+                }}
+              >
+                {group.title}
+              </button>
+              <div
+                className="nav-panel"
+                id={'nav-panel-' + i}
+                data-open={active === i}
+                inert={active !== i}
+              >
+                <div className="nav-card" data-columns={group.columns.length}>
+                  {group.columns.map((column) => (
+                    <section key={column.heading}>
+                      <h2>{column.heading}</h2>
+                      <ol>
+                        {column.links.map(([label, path], index) => {
+                          const culture = urduNames.get(path)
+                          return (
+                            <li key={path}>
+                              <Link
+                                to={path}
+                                aria-current={
+                                  location.pathname === path ? 'page' : undefined
+                                }
+                                onClick={reset}
+                              >
+                                <i aria-hidden="true">
+                                  {String(index + 1).padStart(2, '0')}
+                                </i>
+                                <span className="nav-label">{label}</span>
+                                {culture && (
+                                  <span className="nav-urdu" lang="ur" dir="rtl" aria-hidden="true">
+                                    {culture.urdu}
+                                    <b style={{ background: culture.theme.bg }} />
+                                  </span>
+                                )}
+                              </Link>
+                            </li>
+                          )
+                        })}
+                      </ol>
+                    </section>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </nav>
+        <div className="nav-actions">
+          <button
+            ref={searchTrigger}
+            type="button"
+            className="nav-search-button"
+            aria-label="Search"
+            aria-expanded={searchOpen}
+            aria-controls="site-search"
+            aria-keyshortcuts="Control+K Meta+K"
+            onClick={() => {
+              setSearchOpen(!searchOpen)
+              setActive(null)
+              setMobile(false)
+            }}
+          >
+            <Search size={19} aria-hidden="true" />
+          </button>
+          <Link to="/catalogue" onClick={reset} className="nav-cta">
+            <span>Catalogue</span>
+            <i aria-hidden="true"><ArrowRight size={18} /></i>
           </Link>
           <button
-            className="kb-mobile-toggle"
+            className="nav-toggle"
             type="button"
             ref={mobileTrigger}
             aria-expanded={mobile}
-            aria-controls="kb-nav"
+            aria-controls="site-nav"
             onClick={() => {
               setMobile(!mobile)
               setActive(null)
               setSearchOpen(false)
             }}
           >
-            <span className="menu-glyph" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
-            <span>{mobile ? 'Close' : 'Menu'}</span>
+            {mobile ? 'Close' : 'Menu'}
           </button>
-          <nav
-            className={'kb-nav' + (mobile ? ' is-open' : '')}
-            id="kb-nav"
-            aria-label="Main navigation"
-          >
-            {navigation.map((group, i) => (
-              <div className="kb-nav-group" key={group.title}>
-                <button
-                  type="button"
-                  ref={(el) => {
-                    triggers.current[i] = el
-                  }}
-                  className={
-                    'kb-nav-trigger' + (currentGroup === i ? ' is-current' : '')
-                  }
-                  onKeyDown={(event) => {
-                    if (event.key === 'ArrowDown') {
-                      event.preventDefault()
-                      setActive(i)
-                      requestAnimationFrame(() =>
-                        document
-                          .querySelector<HTMLAnchorElement>(
-                            '#kb-panel-' + i + ' a',
-                          )
-                          ?.focus(),
-                      )
-                    }
-                  }}
-                  aria-expanded={active === i}
-                  aria-controls={'kb-panel-' + i}
-                  onClick={() => {
-                    setActive(active === i ? null : i)
-                    setSearchOpen(false)
-                  }}
-                >
-                  {group.title}
-                  <ChevronDown size={19} aria-hidden="true" />
-                </button>
-                <div
-                  className="kb-mega"
-                  id={'kb-panel-' + i}
-                  hidden={active !== i}
-                >
-                  <button
-                    type="button"
-                    className="kb-close"
-                    onClick={closeMenu}
-                    aria-label={'Close ' + group.title + ' menu'}
-                  >
-                    <X size={24} />
-                  </button>
-                  {group.columns.map((column) => (
-                    <section
-                      className={
-                        'kb-mega-column' +
-                        (column.featured ? ' kb-featured' : '')
-                      }
-                      key={column.heading}
-                    >
-                      <h2>{column.heading}</h2>
-                      <ul>
-                        {column.links.map(([label, path]) => (
-                          <li key={path}>
-                            <Link
-                              to={path}
-                              aria-current={
-                                location.pathname === path ? 'page' : undefined
-                              }
-                              onClick={reset}
-                            >
-                              <ArrowRight size={21} aria-hidden="true" />
-                              <span>{label}</span>
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </section>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </nav>
         </div>
-        <div className="kb-search" id="kb-search-panel" hidden={!searchOpen}>
-          <div className="site-search-label">
-            <label htmlFor="kb-query">Find a page or service</label>
+        <div className="nav-search" id="site-search" hidden={!searchOpen}>
+          <div className="nav-search-label">
+            <label htmlFor="site-query">Find a page or service</label>
             <kbd aria-hidden="true">Ctrl / ⌘ + K</kbd>
           </div>
-          <div className="kb-search-field">
+          <div className="nav-search-field">
             <Search aria-hidden="true" size={24} />
             <input
               ref={searchInput}
-              id="kb-query"
+              id="site-query"
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search ISBN, opening hours, manuscripts…"
+              placeholder="ISBN, opening hours, ajrak…"
             />
           </div>
           <p aria-live="polite">
@@ -317,12 +324,11 @@ export default function Header() {
               : 'Search the website or explore the book catalogue.'}
           </p>
           {normalized && results.length === 0 && (
-            <p className="kb-search-empty">
-              Try a service name such as ISBN, opening hours or
-              manuscripts.
+            <p>
+              Try a service name such as ISBN, opening hours or manuscripts.
             </p>
           )}
-          <div className="kb-search-results">
+          <div className="nav-search-results">
             {(normalized ? results : searchShortcuts).map(([label, path]) => (
               <Link key={path} to={path} onClick={reset}>
                 {label}
@@ -330,10 +336,6 @@ export default function Header() {
               </Link>
             ))}
           </div>
-          <Link to="/catalogue" onClick={reset} className="kb-search-catalogue">
-            Search for books in the catalogue{' '}
-            <ArrowRight size={18} aria-hidden="true" />
-          </Link>
         </div>
       </div>
     </header>

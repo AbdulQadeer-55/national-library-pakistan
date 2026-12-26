@@ -1,7 +1,12 @@
 import { sections } from './sections'
+import { cultures, culturePath } from './cultures'
 type NavLink = readonly [string, string]
 type Column = { heading: string; links: readonly NavLink[]; featured?: boolean }
+const cultureLinks: readonly NavLink[] = cultures.map(({name,slug})=>[name,culturePath(slug)] as const)
 const groups: { title: string; columns: readonly Column[] }[] = [
+ {title:'Cultures',columns:[
+  {heading:'Cultures of Pakistan',featured:true,links:[['All six regions','/cultures'],...cultureLinks]}
+ ]},
  {title:'Research & find',columns:[
   {heading:'Search in…',featured:true,links:[['Online catalogue','/catalogue'],['Collections & resources','/collections'],['National bibliography','/bibliography'],['New arrivals','/new-arrivals']]},
   {heading:'Start your research',links:[['Manuscripts','/manuscripts'],['Digital Information Division','/administration/digital-information'],['National library directory','/library-directory']]},
@@ -24,7 +29,7 @@ const groups: { title: string; columns: readonly Column[] }[] = [
  ]}
 ]
 // Keep the canonical route names stable for the page title and content components.
-const canonical: readonly NavLink[] = [ ['Online catalogue','/catalogue'], ['Collections & resources','/collections'], ['National bibliography','/bibliography'], ['New arrivals','/new-arrivals'], ['Manuscripts','/manuscripts'], ['Infrastructure','/infrastructure'], ['Library rules','/rules'], ['Children library','/children-library'], ['Library directory','/library-directory'], ['Islamabad public library','/islamabad-public-library'], ['Community libraries','/community-libraries'], ['ISBN agency','/isbn'], ['Legal deposit','/legal-deposit'], ['Library rates','/library-rates'], ['Forms & downloads','/downloads'], ['Feedback & complaints','/feedback'], ['About NLP','/about'], ['Who we are','/who-we-are'], ['Digital transformation','/digital-transformation'],  ['Functions','/functions'], ['Leadership','/leadership'], ['Administration','/administration'], ['Organizational Structure','/administration/organizational-structure'], ['Director General office','/dg-office'], ['News & events','/events'], ['Event calendar','/calendar'], ['Messages','/messages'], ['Careers','/careers'], ['Contact us','/contact'], ['Important links','/quick-links'], ['Site directory','/site-directory'], ['Privacy information','/privacy'], ['Accessibility information','/accessibility'] ]
+const canonical: readonly NavLink[] = [ ['Online catalogue','/catalogue'], ['Collections & resources','/collections'], ['National bibliography','/bibliography'], ['New arrivals','/new-arrivals'], ['Manuscripts','/manuscripts'], ['Infrastructure','/infrastructure'], ['Library rules','/rules'], ['Children library','/children-library'], ['Library directory','/library-directory'], ['Islamabad public library','/islamabad-public-library'], ['Community libraries','/community-libraries'], ['ISBN agency','/isbn'], ['Legal deposit','/legal-deposit'], ['Library rates','/library-rates'], ['Forms & downloads','/downloads'], ['Feedback & complaints','/feedback'], ['About NLP','/about'], ['Who we are','/who-we-are'], ['Digital transformation','/digital-transformation'],  ['Functions','/functions'], ['Leadership','/leadership'], ['Administration','/administration'], ['Organizational Structure','/administration/organizational-structure'], ['Director General office','/dg-office'], ['News & events','/events'], ['Event calendar','/calendar'], ['Messages','/messages'], ['Careers','/careers'], ['Contact us','/contact'], ['Important links','/quick-links'], ['Site directory','/site-directory'], ['Privacy information','/privacy'], ['Accessibility information','/accessibility'], ['Cultures of Pakistan','/cultures'], ...cultureLinks ]
 export const pageLinks: readonly NavLink[] = [...canonical,...sections.map(([name,slug])=>[name,`/administration/${slug}`] as const)]
 const valid = new Set(pageLinks.map(([,path])=>path))
 export const navigation = groups.map(group=>({ ...group,columns:group.columns.map(column=>({...column,links:column.links.filter(([,path])=>valid.has(path))})),links:group.columns.flatMap(column=>column.links).filter(([,path])=>valid.has(path)) }))

@@ -3,7 +3,7 @@ import { useMotionPreferences } from './preferences'
 import { quietDevice, readMotionTokens } from './tokens'
 
 const selector = [
-  'h1:not(.heritage-hero h1)',
+  'h1:not(.rise)',
   '.heritage-section h2',
   '.nlp-content > h2',
   '.dp-section > h2',
@@ -95,6 +95,16 @@ export function useMotionSystem(pathname: string) {
         play(
           node,
           [{ clipPath: 'inset(0 0 12% 0)' }, { clipPath: 'inset(0 0 0% 0)' }],
+          tokens.section,
+        )
+      } else if (!quiet && node.matches('h1')) {
+        // Page titles rise out of a mask, like the headings on the homepage.
+        play(
+          node,
+          [
+            { transform: 'translateY(70%)', clipPath: 'inset(-10% 0 78% 0)' },
+            { transform: 'translateY(0)', clipPath: 'inset(-10% 0 -15% 0)' },
+          ],
           tokens.section,
         )
       } else {
