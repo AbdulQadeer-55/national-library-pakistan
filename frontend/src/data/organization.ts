@@ -202,3 +202,13 @@ export const listedPosts: readonly ListedPost[] = [
   { designation: 'Store Officer', scale: 16, count: 1 },
   { designation: 'Assistant Private Secretary', scale: 16, count: 1 },
 ]
+
+/** From the Director General down to one post, or empty when it is unknown. */
+export function reportingPath(root: OrganizationNode, id: string): OrganizationNode[] {
+  if (root.id === id) return [root]
+  for (const child of root.children ?? []) {
+    const rest = reportingPath(child, id)
+    if (rest.length) return [root, ...rest]
+  }
+  return []
+}

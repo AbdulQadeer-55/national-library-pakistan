@@ -9,7 +9,7 @@ import { searchPages } from '@/data/search'
 import { cultures, culturePath } from '@/data/cultures'
 
 const searchShortcuts = [
-  ['Reader services', '/administration/reader-services'],
+  ['Membership portal', '/membership'],
   ['Opening hours & directions', '/contact'],
   ['Forms & downloads', '/downloads'],
   ['Events calendar', '/calendar'],
@@ -233,7 +233,7 @@ export default function Header() {
                     <section key={column.heading}>
                       <h2>{column.heading}</h2>
                       <ol>
-                        {column.links.map(([label, path], index) => {
+                        {column.links.map(([label, path]) => {
                           const culture = urduNames.get(path)
                           return (
                             <li key={path}>
@@ -244,9 +244,6 @@ export default function Header() {
                                 }
                                 onClick={reset}
                               >
-                                <i aria-hidden="true">
-                                  {String(index + 1).padStart(2, '0')}
-                                </i>
                                 <span className="nav-label">{label}</span>
                                 {culture && (
                                   <span className="nav-urdu" lang="ur" dir="rtl" aria-hidden="true">
@@ -283,8 +280,8 @@ export default function Header() {
           >
             <Search size={19} aria-hidden="true" />
           </button>
-          <Link to="/catalogue" onClick={reset} className="nav-cta">
-            <span>Catalogue</span>
+          <Link to="/membership" onClick={reset} className="nav-cta">
+            <span>Membership</span>
             <i aria-hidden="true"><ArrowRight size={18} /></i>
           </Link>
           <button
@@ -315,7 +312,7 @@ export default function Header() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="ISBN, opening hours, ajrak…"
+              placeholder="ISBN, opening hours, manuscripts…"
             />
           </div>
           <p aria-live="polite">
