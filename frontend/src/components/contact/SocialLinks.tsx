@@ -1,4 +1,5 @@
 import { socialLinks } from '@/data/socialLinks'
+import '@/styles/social-links.css'
 
 function SocialIcon({ id }: { id: typeof socialLinks[number]['id'] }) {
   return (
@@ -18,20 +19,38 @@ function SocialIcon({ id }: { id: typeof socialLinks[number]['id'] }) {
   )
 }
 
-/** Icon links in the footer; named links elsewhere. */
 export default function SocialLinks({ compact = false }: { compact?: boolean }) {
-  return (
-    <nav className={compact ? 'social' : 'social social-named'} aria-label="Follow the library">
+  if (compact) return (
+    <nav className="library-social-compact" aria-label="Follow the library">
+      <p>Follow the Library</p>
       <ul>
-        {socialLinks.map((social) => (
-          <li key={social.id}>
-            <a href={social.url} target="_blank" rel="noopener noreferrer" aria-label={`${social.name} (opens in a new tab)`}>
-              <SocialIcon id={social.id} />
-              {!compact && <span><strong>{social.name}</strong>{social.description}</span>}
-            </a>
-          </li>
-        ))}
+        {socialLinks.map((social) => <li key={social.id}>
+          <a href={social.url} target="_blank" rel="noopener noreferrer" aria-label={`National Library of Pakistan on ${social.name} (opens in a new tab)`} title={`${social.name} (opens in a new tab)`}>
+            <SocialIcon id={social.id} />
+          </a>
+        </li>)}
       </ul>
     </nav>
+  )
+
+  return (
+    <section className="library-social-panel" aria-label="Official social channels">
+      <div className="library-social-intro">
+        <p className="library-social-eyebrow">BEYOND THE BOOKSHELVES</p>
+        <h2>Stay connected.</h2>
+        <p>Discover stories, cultural moments and the latest from the National Library of Pakistan.</p>
+      </div>
+      <nav aria-label="Library social channels">
+        <ul className="library-social-cards">
+          {socialLinks.map((social) => <li key={social.id}>
+            <a href={social.url} target="_blank" rel="noopener noreferrer" aria-label={`${social.name}: ${social.description} (opens in a new tab)`}>
+              <span className="library-social-icon"><SocialIcon id={social.id} /></span>
+              <span><strong>{social.name}</strong><span className="library-social-description">{social.description}</span></span>
+            </a>
+          </li>)}
+        </ul>
+      </nav>
+      <p className="library-social-note">Official social channels · Links open in a new tab</p>
+    </section>
   )
 }

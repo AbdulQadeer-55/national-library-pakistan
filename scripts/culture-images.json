@@ -1,41 +1,15 @@
 [
   {
     "region": "punjab",
-    "shot": "landmark",
-    "source": "https://commons.wikimedia.org/wiki/File:Badshahi_Mosque,_Lahore_I.jpg",
-    "credit": "Fassifarooq",
+    "shot": "hero",
+    "source": "https://commons.wikimedia.org/wiki/File:15_Wazir_Khan_Mosque.jpg",
+    "credit": "Shahbaz Aslam6669",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "alt": "Badshahi Mosque, Lahore, framed by a scalloped arch",
+    "alt": "Wazir Khan Mosque and its tiled minarets above the rooftops of Lahore",
     "focus": [
       0.5,
-      0.75
-    ]
-  },
-  {
-    "region": "punjab",
-    "shot": "wide",
-    "source": "https://commons.wikimedia.org/wiki/File:A_view_Of_Backside_wall_of_Rohtas_fort.JPG",
-    "credit": "Usmaan.khaled",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "alt": "Warm light on the walls of Rohtas Fort",
-    "focus": [
-      0.5,
-      0.6
-    ]
-  },
-  {
-    "region": "punjab",
-    "shot": "detail",
-    "source": "https://commons.wikimedia.org/wiki/File:Courtyard_of_Wazir_Khan_Mosque,_Lahore.jpg",
-    "credit": "Muhammad Umair Mirza",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "alt": "Tiled walls of the Wazir Khan Mosque courtyard, Lahore",
-    "focus": [
-      0.5,
-      0.35
+      0.45
     ]
   },
   {
@@ -71,39 +45,29 @@
     }
   },
   {
-    "region": "sindh",
-    "shot": "landmark",
-    "source": "https://commons.wikimedia.org/wiki/File:Moenjodaro_by_Usman_Ghani.jpg",
-    "credit": "Usman.pg",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "alt": "Mohenjo-daro and its Buddhist stupa, beside a lone tree",
-    "focus": [
-      0.5,
-      0.8
-    ]
-  },
-  {
-    "region": "sindh",
-    "shot": "wide",
-    "source": "https://commons.wikimedia.org/wiki/File:II._Mirza_%C4%B0sa_Han_An%C4%B1t_Mezar%C4%B1.jpg",
-    "credit": "Meralkocak",
+    "region": "punjab",
+    "shot": "place",
+    "source": "https://commons.wikimedia.org/wiki/File:Sheesh_Mahal,_Shahi_Qila,_Lahore_(1).jpg",
+    "credit": "Faisalrazamalik",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "alt": "Tomb of Isa Khan Tarkhan II at Makli, near Thatta",
+    "alt": "The mirrored walls and marble floor of the Sheesh Mahal in Lahore Fort",
     "focus": [
       0.5,
-      0.5
-    ]
+      0.45
+    ],
+    "grade": {
+      "light": 1.05
+    }
   },
   {
     "region": "sindh",
-    "shot": "detail",
+    "shot": "hero",
     "source": "https://commons.wikimedia.org/wiki/File:Shah_Jahan_Masjid,_Thatta.jpg",
     "credit": "Asultanahmad",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "alt": "Blue tilework inside the Shah Jahan Mosque, Thatta",
+    "alt": "Blue tilework and brick arches inside the Shah Jahan Mosque, Thatta",
     "focus": [
       0.5,
       0.62
@@ -151,101 +115,26 @@
     }
   },
   {
-    "region": "khyber-pakhtunkhwa",
-    "shot": "landmark",
-    "source": "https://commons.wikimedia.org/wiki/File:General_View_of_Takht-i-Bahi_Site.JPG",
-    "credit": "Muhammad Zahir",
+    "region": "sindh",
+    "shot": "place",
+    "source": "https://commons.wikimedia.org/wiki/File:An_afternoon_light_on_Moenjodaro_by_Usman_Ghani.jpg",
+    "credit": "Usman.pg",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "alt": "The Buddhist monastery of Takht-i-Bahi on its hilltop",
+    "alt": "Afternoon light across the brick walls of Mohenjo-daro",
     "focus": [
       0.5,
-      0.72
-    ],
-    "grade": {
-      "colour": 1.3,
-      "contrast": 1.12
-    }
-  },
-  {
-    "region": "khyber-pakhtunkhwa",
-    "shot": "wide",
-    "source": "https://commons.wikimedia.org/wiki/File:Colors_of_Kalam,_Swat_Valley.jpg",
-    "credit": "Mohammad Yaseen",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "alt": "The Swat River at Kalam, below snow peaks",
-    "focus": [
-      0.5,
-      0.3
-    ]
-  },
-  {
-    "region": "khyber-pakhtunkhwa",
-    "shot": "detail",
-    "source": "https://commons.wikimedia.org/wiki/File:Interior_of_Mahabat_Khan_Mosque.jpg",
-    "credit": "Faysalelahi",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "alt": "Painted interior of the Mahabat Khan Mosque, Peshawar",
-    "focus": [
-      0.6,
-      0.5
-    ]
-  },
-  {
-    "region": "khyber-pakhtunkhwa",
-    "shot": "craft",
-    "source": "https://commons.wikimedia.org/wiki/File:Windows_opening_in_courtyard_-_Sethi_House_Complex.jpg",
-    "credit": "Shujaulmulk4",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "alt": "A carved wooden window with coloured glass at the Sethi House, Peshawar",
-    "focus": [
-      0.5,
-      0.12
-    ],
-    "grade": {
-      "colour": 1.05
-    }
-  },
-  {
-    "region": "khyber-pakhtunkhwa",
-    "shot": "people",
-    "source": "https://commons.wikimedia.org/wiki/File:Kalaash_valley_cultural_dress.jpg",
-    "credit": "Jugni",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "alt": "Kalash women seen from behind, in beaded headdresses and embroidered dress at the Chilam Joshi festival",
-    "focus": [
-      0.62,
-      0.5
-    ],
-    "grade": {
-      "colour": 1.0
-    }
-  },
-  {
-    "region": "balochistan",
-    "shot": "landmark",
-    "source": "https://commons.wikimedia.org/wiki/File:Quaid_e_Azam_Ziarat_Residency.jpg",
-    "credit": "Mhtoori",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "alt": "Quaid-e-Azam Residency, Ziarat",
-    "focus": [
-      0.5,
-      0.35
+      0.6
     ]
   },
   {
     "region": "balochistan",
-    "shot": "wide",
+    "shot": "hero",
     "source": "https://commons.wikimedia.org/wiki/File:Princess_of_hope_Balochistan.jpg",
     "credit": "Aareez Asif",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "alt": "The Princess of Hope rock formation in Hingol National Park",
+    "alt": "The Princess of Hope, a wind-carved rock figure in Hingol National Park",
     "focus": [
       0.5,
       0.6
@@ -253,19 +142,6 @@
     "grade": {
       "colour": 1.05
     }
-  },
-  {
-    "region": "balochistan",
-    "shot": "detail",
-    "source": "https://commons.wikimedia.org/wiki/File:Balochi_Thela.JPG",
-    "credit": "Khalid Mahmood",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "alt": "A Balochi bag embroidered with small round mirrors",
-    "focus": [
-      0.4,
-      0.5
-    ]
   },
   {
     "region": "balochistan",
@@ -303,47 +179,98 @@
     }
   },
   {
-    "region": "gilgit-baltistan",
-    "shot": "landmark",
-    "source": "https://commons.wikimedia.org/wiki/File:Baltit_Fort_Clasic_3.JPG",
-    "credit": "Azhaider",
+    "region": "balochistan",
+    "shot": "place",
+    "source": "https://commons.wikimedia.org/wiki/File:Residency_z.jpg",
+    "credit": ":) :)",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "alt": "Baltit Fort above Karimabad, Hunza",
+    "alt": "Quaid-e-Azam Residency at Ziarat, a green timber house beneath a bright sky",
     "focus": [
       0.5,
-      0.45
+      0.42
+    ],
+    "grade": {
+      "light": 1.5,
+      "colour": 1.0,
+      "contrast": 1.02,
+      "range_": 0.2
+    }
+  },
+  {
+    "region": "khyber-pakhtunkhwa",
+    "shot": "hero",
+    "source": "https://commons.wikimedia.org/wiki/File:Colors_of_Kalam,_Swat_Valley.jpg",
+    "credit": "Mohammad Yaseen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "The Swat River running past green slopes and snow peaks at Kalam",
+    "focus": [
+      0.5,
+      0.3
     ]
   },
   {
-    "region": "gilgit-baltistan",
-    "shot": "wide",
-    "source": "https://commons.wikimedia.org/wiki/File:Sunrise_from_Eagle%27s_Nest,_Hunza.jpg",
-    "credit": "AdnanKakazai",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "alt": "Autumn in the Hunza Valley, from Eagle’s Nest",
-    "focus": [
-      0.5,
-      0.5
-    ]
-  },
-  {
-    "region": "gilgit-baltistan",
-    "shot": "detail",
-    "source": "https://commons.wikimedia.org/wiki/File:%27By_@ibneAzhar%27-ShigarFort-Skardu-Pakistan-_(110).JPG",
-    "credit": "Ibnazhar",
+    "region": "khyber-pakhtunkhwa",
+    "shot": "craft",
+    "source": "https://commons.wikimedia.org/wiki/File:Windows_opening_in_courtyard_-_Sethi_House_Complex.jpg",
+    "credit": "Shujaulmulk4",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "alt": "Carved timber window and balcony of Shigar Fort",
+    "alt": "A carved wooden window with coloured glass at the Sethi House, Peshawar",
     "focus": [
-      0.4,
+      0.5,
+      0.12
+    ],
+    "grade": {
+      "colour": 1.05
+    }
+  },
+  {
+    "region": "khyber-pakhtunkhwa",
+    "shot": "people",
+    "source": "https://commons.wikimedia.org/wiki/File:Kalaash_valley_cultural_dress.jpg",
+    "credit": "Jugni",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Kalash women seen from behind, in beaded headdresses and embroidered dress at the Chilam Joshi festival",
+    "focus": [
+      0.62,
       0.5
     ],
     "grade": {
-      "light": 0.92,
-      "contrast": 1.08
+      "colour": 1.0
     }
+  },
+  {
+    "region": "khyber-pakhtunkhwa",
+    "shot": "place",
+    "source": "https://commons.wikimedia.org/wiki/File:General_View_of_Takht-i-Bahi_Site.JPG",
+    "credit": "Muhammad Zahir",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "alt": "The hilltop courts and stupas of the Buddhist monastery at Takht-i-Bahi",
+    "focus": [
+      0.5,
+      0.72
+    ],
+    "grade": {
+      "colour": 1.3,
+      "contrast": 1.12
+    }
+  },
+  {
+    "region": "gilgit-baltistan",
+    "shot": "hero",
+    "source": "https://commons.wikimedia.org/wiki/File:Near_Pasu_Glacier.jpg",
+    "credit": "Hammad Hassan Baloch",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "The jagged Passu Cones above the Hunza River",
+    "focus": [
+      0.5,
+      0.6
+    ]
   },
   {
     "region": "gilgit-baltistan",
@@ -382,50 +309,21 @@
     }
   },
   {
-    "region": "azad-jammu-kashmir",
-    "shot": "landmark",
-    "source": "https://commons.wikimedia.org/wiki/File:Remains_of_Buddhist_University_in_Sharda.JPG",
-    "credit": "Muhammad Azhar Khan",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "alt": "The remains of Sharda Peeth in the Neelum Valley",
+    "region": "gilgit-baltistan",
+    "shot": "place",
+    "source": "https://commons.wikimedia.org/wiki/File:Baltit_Fort_Clasic_3.JPG",
+    "credit": "Azhaider",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Red timber balconies of Baltit Fort above its stone walls, Hunza",
     "focus": [
       0.5,
-      0.3
+      0.45
     ]
   },
   {
     "region": "azad-jammu-kashmir",
-    "shot": "wide",
-    "source": "https://commons.wikimedia.org/wiki/File:%22Paradise%22_Neelum_Valley_in_Azad_Kashmir.jpg",
-    "credit": "MazharNazir",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "alt": "The Neelum River winding through its valley",
-    "focus": [
-      0.5,
-      0.5
-    ]
-  },
-  {
-    "region": "azad-jammu-kashmir",
-    "shot": "detail",
-    "source": "https://commons.wikimedia.org/wiki/File:Kashmir_papier-m%C3%A2ch%C3%A9_trinket_boxes.jpg",
-    "credit": "Catlemur",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "alt": "Three Kashmiri papier-mâché boxes painted with flowers and birds",
-    "focus": [
-      0.45,
-      0.6
-    ],
-    "grade": {
-      "light": 1.08
-    }
-  },
-  {
-    "region": "azad-jammu-kashmir",
-    "shot": "craft",
+    "shot": "hero",
     "source": "https://commons.wikimedia.org/wiki/File:Arang_Kel,_Azad_Kashmir._Camp_side.jpg",
     "credit": "Durray Sameen Rajouri",
     "license": "CC BY-SA 4.0",
@@ -437,6 +335,22 @@
     ],
     "grade": {
       "colour": 1.04
+    }
+  },
+  {
+    "region": "azad-jammu-kashmir",
+    "shot": "craft",
+    "source": "https://commons.wikimedia.org/wiki/File:Kashmir_papier-m%C3%A2ch%C3%A9_trinket_boxes.jpg",
+    "credit": "Catlemur",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "Three Kashmiri papier-mâché boxes painted with flowers and birds",
+    "focus": [
+      0.45,
+      0.6
+    ],
+    "grade": {
+      "light": 1.08
     }
   },
   {
@@ -459,62 +373,16 @@
     }
   },
   {
-    "region": "islamabad",
-    "shot": "landmark",
-    "source": "https://commons.wikimedia.org/wiki/File:Ali_Mujtaba_WLM2021_FAISAL_MOSQUE_3_final.jpg",
-    "credit": "Ali Mujtaba",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "alt": "Faisal Mosque, Islamabad, under a bright sky",
-    "focus": [
-      0.5,
-      0.6
-    ],
-    "grade": {
-      "light": 1.12
-    }
-  },
-  {
-    "region": "islamabad",
-    "shot": "wide",
-    "source": "https://commons.wikimedia.org/wiki/File:Blue_Hour_at_Pakistan_Monument.jpg",
-    "credit": "Muhammad Ashar",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "alt": "Pakistan Monument lit at night, Shakarparian",
-    "focus": [
-      0.5,
-      0.4
-    ]
-  },
-  {
-    "region": "islamabad",
-    "shot": "detail",
-    "source": "https://commons.wikimedia.org/wiki/File:National_Library_of_Pakistan-Front_View.jpg",
-    "credit": "Raiasadmehdi",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "alt": "The National Library of Pakistan on Constitution Avenue",
-    "focus": [
-      0.5,
-      0.22
-    ],
-    "grade": {
-      "colour": 0.98
-    }
-  },
-  {
-    "region": "islamabad",
-    "shot": "craft",
-    "source": "https://commons.wikimedia.org/wiki/File:Faisal_Masjid_From_Damn_e_koh.jpg",
-    "credit": "Abdul Baqi",
+    "region": "azad-jammu-kashmir",
+    "shot": "place",
+    "source": "https://commons.wikimedia.org/wiki/File:Remains_of_Buddhist_University_in_Sharda.JPG",
+    "credit": "Muhammad Azhar Khan",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "alt": "Faisal Mosque at dusk, from Daman-e-Koh",
+    "alt": "The stone remains of Sharda in the Neelum Valley",
     "focus": [
       0.5,
-      0.5
-    ],
-    "ratio": 1.7777777777777777
+      0.3
+    ]
   }
 ]

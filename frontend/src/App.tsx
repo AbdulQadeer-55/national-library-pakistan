@@ -1,74 +1,57 @@
+import {
+  DigitalTransformationPage,
+  WhoWeArePage,
+} from '@/pages/shared/DeveloperPages'
+import CalendarPage from '@/pages/calendar/CalendarPage'
 import { lazy, Suspense, useEffect, useRef } from 'react'
-import type { ComponentType } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
-import Footer from '@/components/layout/Footer'
-import Header from '@/components/layout/Header'
-import BookLoader from '@/components/ui/BookLoader'
-import { cultures, culturePath } from '@/data/cultures'
-import { pageLinks } from '@/data/navigation'
 import { news } from '@/data/news'
-import { sections } from '@/data/sections'
+import { Routes, Route, Link, useLocation } from 'react-router-dom'
+import Header from '@/components/layout/Header'
+import Footer from '@/components/layout/Footer'
+import HomePage from '@/pages/home/HomePage'
+import { pageLinks } from '@/data/navigation'
+import './styles/phase4.css'
+import './styles/heritage.css'
+import './styles/photo-editorial.css'
+import './styles/heritage-premium.css'
+import './styles/kb-editorial.css'
+import { HeritagePage, LeadershipPage } from '@/pages/shared/HeritagePages'
+import { NewsPage, NewsArticle } from '@/pages/news/NewsPages'
+import './styles/service-pages.css'
+import './styles/feedback.css'
+import './styles/office-contacts.css'
+import './styles/design-system.css'
+import './styles/contemporary.css'
+import './styles/motion.css'
+import './styles/interactions.css'
+import './styles/footer.css'
+import './styles/editorial-refinement.css'
+import './styles/organization.css'
+import './styles/identity.css'
+import { cultures, culturePath } from '@/data/cultures'
 import Cursor from '@/motion/Cursor'
 import { Curtain, useCurtain } from '@/motion/Curtain'
 import { MotionProvider } from '@/motion/preferences'
 import { useMotionSystem } from '@/motion/useMotionSystem'
-import HomePage from '@/pages/home/HomePage'
 
-// Everything beyond the homepage loads when it is first opened.
-const from = <Name extends string>(load: () => Promise<Record<Name, ComponentType>>, name: Name) =>
-  lazy(() => load().then((module) => ({ default: module[name] })))
-const about = () => import('@/pages/about/AboutPages')
-const services = () => import('@/pages/services/ServicePages')
-const visit = () => import('@/pages/visit/VisitPages')
-const site = () => import('@/pages/site/SitePages')
-const newsPages = () => import('@/pages/news/NewsPages')
-
-const pages: Record<string, ComponentType> = {
-  '/catalogue': lazy(() => import('@/pages/collections/CataloguePage')),
-  '/collections': lazy(() => import('@/pages/collections/CollectionsPage')),
-  '/manuscripts': lazy(() => import('@/pages/collections/ManuscriptsPage')),
-  '/rare-books': lazy(() => import('@/pages/collections/RareBooksPage')),
-  '/newspapers': lazy(() => import('@/pages/collections/NewspapersPage')),
-  '/bibliography': lazy(() => import('@/pages/collections/BibliographyPage')),
-  '/new-arrivals': from(services, 'NewArrivalsPage'),
-  '/membership': lazy(() => import('@/pages/services/MembershipPage')),
-  '/isbn': lazy(() => import('@/pages/services/IsbnPage')),
-  '/legal-deposit': from(services, 'LegalDepositPage'),
-  '/library-rates': lazy(() => import('@/pages/services/RatesPage')),
-  '/downloads': from(services, 'DownloadsPage'),
-  '/rules': from(services, 'RulesPage'),
-  '/children-library': from(services, 'ChildrenPage'),
-  '/feedback': lazy(() => import('@/pages/services/FeedbackPage')),
-  '/contact': from(visit, 'ContactPage'),
-  '/infrastructure': from(visit, 'BuildingPage'),
-  '/community-libraries': from(visit, 'CommunityLibrariesPage'),
-  '/islamabad-public-library': from(visit, 'IslamabadPublicLibraryPage'),
-  '/library-directory': from(visit, 'LibraryDirectoryPage'),
-  '/about': from(about, 'HistoryPage'),
-  '/who-we-are': from(about, 'WhoWeArePage'),
-  '/functions': from(about, 'FunctionsPage'),
-  '/leadership': from(about, 'LeadershipPage'),
-  '/dg-office': from(about, 'DirectorGeneralPage'),
-  '/digital-transformation': from(about, 'DigitalPage'),
-  '/developer': from(about, 'DeveloperPage'),
-  '/careers': from(about, 'CareersPage'),
-  '/messages': from(about, 'MessagesPage'),
-  '/quick-links': from(about, 'LinksPage'),
-  '/administration': lazy(() => import('@/pages/administration/UnitPages').then((module) => ({ default: module.AdministrationPage }))),
-  '/administration/organizational-structure': lazy(() => import('@/pages/administration/OrganizationPage')),
-  '/cultures': lazy(() => import('@/pages/cultures/CulturesPage')),
-  '/events': from(newsPages, 'NewsPage'),
-  '/calendar': lazy(() => import('@/pages/calendar/CalendarPage')),
-  '/site-directory': from(site, 'SiteDirectoryPage'),
-  '/privacy': from(site, 'PrivacyPage'),
-  '/accessibility': from(site, 'AccessibilityPage'),
-  '/photo-credits': from(site, 'PhotoCreditsPage'),
-}
+// Keep service-only code out of the homepage's initial JavaScript. Shared
+// presentation stays eager so route chunks cannot change the cascade order.
+const LibraryPage = lazy(() => import('@/pages/shared/LibraryPage'))
+const OrganizationPage = lazy(() => import('@/pages/organization/OrganizationPage'))
+const CataloguePage = lazy(() => import('@/pages/catalogue/CataloguePage'))
+const FeedbackPage = lazy(() => import('@/pages/shared/FeedbackPage'))
+const CulturesPage = lazy(() => import('@/pages/cultures/CulturesPage'))
 const CulturePage = lazy(() => import('@/pages/cultures/CulturePage'))
-const UnitPage = lazy(() => import('@/pages/administration/UnitPages').then((module) => ({ default: module.UnitPage })))
-const NewsArticle = from(newsPages, 'NewsArticle')
-const NotFoundPage = from(site, 'NotFoundPage')
-
+const AdditionalPage = lazy(() =>
+  import('@/pages/shared/AdditionalPages').then((module) => ({
+    default: module.AdditionalPage,
+  })),
+)
+const AdministrationPage = lazy(() =>
+  import('@/pages/shared/AdditionalPages').then((module) => ({
+    default: module.AdministrationPage,
+  })),
+)
 function SiteApp() {
   const location = useLocation()
   const { shown, phase } = useCurtain(location)
@@ -93,25 +76,90 @@ function SiteApp() {
     }
   }, [pathname])
   return (
-    <div className="site">
+    <div className="min-h-screen flex flex-col">
       <Header />
       <main
         data-path={pathname}
         id="main-content"
         tabIndex={-1}
+        className="flex-1"
       >
-        <Suspense fallback={<div className="page-loading" role="status"><BookLoader /><p>Opening the page</p></div>}>
+        <Suspense
+          fallback={
+            <section className="site-container plain-page">
+              <p role="status">Loading library information…</p>
+            </section>
+          }
+        >
           <Routes location={shown}>
             <Route path="/" element={<HomePage />} />
-            {Object.entries(pages).map(([path, Page]) => <Route key={path} path={path} element={<Page />} />)}
+            <Route path="/catalogue" element={<CataloguePage />} />
+            <Route path="/calendar" element={<CalendarPage />} />
+            <Route path="/cultures" element={<CulturesPage />} />
             {cultures.map((culture) => (
-              <Route key={culture.slug} path={culturePath(culture.slug)} element={<CulturePage key={culture.slug} culture={culture} />} />
+              <Route
+                key={culture.slug}
+                path={culturePath(culture.slug)}
+                element={<CulturePage key={culture.slug} culture={culture} />}
+              />
             ))}
-            {sections.map(([, slug]) => (
-              <Route key={slug} path={'/administration/' + slug} element={<UnitPage key={slug} slug={slug} />} />
-            ))}
+            <Route path="/events" element={<NewsPage />} />
             <Route path="/events/:slug" element={<NewsArticle />} />
-            <Route path="*" element={<NotFoundPage />} />
+            {pageLinks
+              .filter(
+                ([, path]) =>
+                  path !== '/catalogue' &&
+                  path !== '/events' &&
+                  !path.startsWith('/cultures') &&
+                  path !== '/calendar',
+              )
+              .map(([title, path]) => (
+                <Route
+                  key={path}
+                  path={path}
+                  element={
+                    path === '/digital-transformation' ? (
+                      <DigitalTransformationPage />
+                    ) : path === '/who-we-are' ? (
+                      <WhoWeArePage />
+                    ) : path === '/about' ? (
+                      <HeritagePage />
+                    ) : path === '/leadership' ? (
+                      <LeadershipPage />
+                    ) : path === '/feedback' ? (
+                      <FeedbackPage />
+                    ) : path === '/administration' ? (
+                      <AdministrationPage />
+                    ) : path === '/administration/organizational-structure' ? (
+                      <OrganizationPage />
+                    ) : path.startsWith('/administration/') ||
+                      [
+                        '/islamabad-public-library',
+                        '/community-libraries',
+                        '/messages',
+                        '/calendar',
+                        '/site-directory',
+                        '/privacy',
+                        '/accessibility',
+                      ].includes(path) ? (
+                      <AdditionalPage path={path} title={title} />
+                    ) : (
+                      <LibraryPage path={path} title={title} />
+                    )
+                  }
+                />
+              ))}
+            <Route
+              path="*"
+              element={
+                <section className="site-container plain-page">
+                  <h1 className="mb-6">Page not found</h1>
+                  <Link to="/" className="primary-button">
+                    Return to homepage
+                  </Link>
+                </section>
+              }
+            />
           </Routes>
         </Suspense>
       </main>

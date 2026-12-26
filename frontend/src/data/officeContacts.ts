@@ -32,6 +32,5 @@ export const pageOfficeIds: Readonly<Record<string,readonly string[]>> = {
  '/administration/collection-development':['acq'], '/administration/conservation':['conservation'],
  '/administration/reader-services':['readers'], '/rules':['readers'],
  '/administration/computer-section':['computer'], '/isbn':['isbn'], '/children-library':['children'],
- '/careers':['admin'], '/manuscripts':['readers'], '/administration/rare-books':['readers'], '/newspapers':['serial'],
- '/administration/record-creation':['tech'], '/administration/digital-information':['readers'], '/developer':['computer'],
+ '/careers':['admin'],
 }

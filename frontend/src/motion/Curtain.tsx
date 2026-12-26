@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Location } from 'react-router-dom'
-import BookLoader from '@/components/ui/BookLoader'
+import KhatamEmblem from '@/components/heritage/KhatamEmblem'
 import { useMotionPreferences } from './preferences'
 
 const COVER = 420
-const HOLD = 420
+const HOLD = 260
 type Phase = 'idle' | 'cover' | 'reveal'
 
 /**
@@ -45,7 +45,10 @@ export function Curtain({ phase }: { phase: Phase }) {
   if (phase === 'idle') return null
   return (
     <div className="curtain" data-phase={phase} aria-hidden="true">
-      <BookLoader />
+      <div>
+        <KhatamEmblem simple className="curtain-mark" />
+        <p lang="ur" dir="rtl">قومی کتب خانہ پاکستان</p>
+      </div>
     </div>
   )
 }

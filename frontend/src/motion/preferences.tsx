@@ -32,8 +32,6 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     }
     media.addEventListener('change', update)
     window.addEventListener('storage', sync)
-    // The setting may have changed between the first render and this effect.
-    update()
     return () => {
       media.removeEventListener('change', update)
       window.removeEventListener('storage', sync)

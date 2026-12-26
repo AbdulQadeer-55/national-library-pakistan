@@ -6,7 +6,6 @@ export const siteConfig = {
 
   url: 'https://nlp.gov.pk',
   catalogueUrl: 'https://nlp.slims.pk',
-  memberUrl: 'https://nlp.slims.pk/index.php?p=member',
   mapUrl: 'https://share.google/SUWX5HHf9p5I9tfzu',
 
   developer: {
@@ -16,16 +15,16 @@ export const siteConfig = {
     responsibility: 'IT Section Incharge',
   },
 
+  colors: {
+    primary: '#146B52',
+    secondary: '#249D78',
+    surface: '#E5F4EE',
+    white: '#FFFFFF',
+    dark: '#172D27',
+  },
 
   languages: [
     { code: 'en', label: 'English', direction: 'ltr' },
     { code: 'ur', label: 'اردو', direction: 'rtl' },
   ],
 } as const
-
-export function catalogueSearch(keywords: string) {
-  const url = new URL('/index.php', siteConfig.catalogueUrl)
-  url.searchParams.set('keywords', keywords.trim())
-  url.searchParams.set('search', 'search')
-  return url.toString()
-}
