@@ -5,7 +5,7 @@ const regions = ['punjab', 'sindh', 'balochistan', 'khyber-pakhtunkhwa', 'gilgit
 test('homepage introduces every region and each page fits the viewport', async ({ page }) => {
   await page.goto('/#/')
   for (const slug of regions)
-    await expect(page.locator(`.region-rail a[href$="/cultures/${slug}"]`)).toHaveCount(1)
+    await expect(page.locator(`.regions a.region-card[href$="/cultures/${slug}"]`)).toHaveCount(1)
   for (const slug of regions) {
     await page.goto('/#/cultures/' + slug)
     await expect(page.locator('main')).toHaveAttribute('data-path', '/cultures/' + slug)

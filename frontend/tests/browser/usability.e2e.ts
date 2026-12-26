@@ -222,3 +222,43 @@ test('every page fits the viewport without sideways scrolling', async ({ page })
   }
   expect(wide).toEqual([])
 })
+
+test('carousels move with their buttons and stop at both ends', async ({ page }) => {
+  await page.goto('/#/')
+  const carousel = page.getByRole('group', { name: 'Latest news' })
+  const back = carousel.getByRole('button', { name: 'Previous, Latest news' })
+  const next = carousel.getByRole('button', { name: 'Next, Latest news' })
+  await carousel.scrollIntoViewIfNeeded()
+  await expect(back).toBeDisabled()
+  await next.click()
+  await expect(back).toBeEnabled()
+  await carousel.getByRole('list').evaluate((node) => { node.scrollLeft = node.scrollWidth })
+  await expect(next).toBeDisabled()
+})
+
+test('every news story shows its own photograph', async ({ page }) => {
+  await page.goto('/#/events')
+  await page.locator('.story').first().waitFor()
+  const missing = await page.locator('.story').evaluateAll((stories) => stories.filter((story) => !story.querySelector('img')).map((story) => story.textContent))
+  expect(missing).toEqual([])
+  await page.goto('/#/events/indonesian-corner')
+  await page.getByRole('button', { name: /Show photograph 2/ }).click()
+  await expect(page.locator('.slideshow-caption')).toContainText('signed agreement')
+})
+
+test('the library map works from its list of cities, with or without WebGL', async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+      return type.startsWith('webgl') ? null : Reflect.apply(original, this, [type, ...rest])
+    } as typeof original
+  })
+  await page.goto('/#/library-directory')
+  const map = page.locator('.library-map')
+  await map.scrollIntoViewIfNeeded()
+  await expect(map.locator('.scene')).toHaveAttribute('data-state', 'unavailable')
+  await expect(map.locator('.scene-poster')).toBeVisible()
+  await map.getByRole('list', { name: 'Cities' }).getByRole('button', { name: 'Lahore' }).click()
+  await expect(map.getByRole('heading', { name: 'Punjab Public Library' })).toBeVisible()
+  await expect(map.getByRole('heading', { name: 'Quaid-e-Azam Library' })).toBeVisible()
+})

@@ -27,7 +27,7 @@ export function HistoryPage() {
           <p className="small">Chronology: <a href={officialSite + 'about_nlp.html'} target="_blank" rel="noopener noreferrer">official institutional history</a>.</p>
         </div>
       </section>
-      <Band tone="lapis" className="vision">
+      <Band tone="night" className="vision">
         <blockquote>To become a world class national library of the region for inspiring creativity and innovation in the country.</blockquote>
         <p>The Library’s vision</p>
       </Band>
@@ -39,7 +39,7 @@ export function HistoryPage() {
 export function WhoWeArePage() {
   return (
     <>
-      <PageHead title="The library that belongs to everyone" here="Who we are" tone="lapis" lead="We keep the published heritage of Pakistan and put it in front of readers, students and researchers." />
+      <PageHead title="The library that belongs to everyone" here="Who we are" tone="night" lead="We keep the published heritage of Pakistan and put it in front of readers, students and researchers." />
       <Band>
         <div className="prose-photo">
           <div className="prose">
@@ -69,7 +69,7 @@ export function FunctionsPage() {
       <PageHead title="Preserve, connect, serve" here="Functions" lead="Twelve functions define the National Library’s mandate." />
       <div className="mandate">
         {functions.map(([name, items], i) => (
-          <section key={name} data-tone={(['lapis', 'mist', 'gold'] as const)[i]}>
+          <section key={name} data-tone={(['night', 'mist', 'gold'] as const)[i]}>
             <div className="wrap"><h2 data-reveal>{name}</h2><ul>{items.map((item) => <li key={item} data-reveal>{item}</li>)}</ul></div>
           </section>
         ))}
@@ -123,7 +123,7 @@ export function DigitalPage() {
           ['Rates and documents', 'Signed quarterly notices, with previews.', '/library-rates'],
         ]} />
       </Band>
-      <Band title="Proposed next" tone="lapis" intro="These ideas need institutional approval before work begins.">
+      <Band title="Proposed next" tone="night" intro="These ideas need institutional approval before work begins.">
         <div className="columns">
           <section><h3>Publishing tools</h3><p>Authorized workflows for news, notices and department pages.</p></section>
           <section><h3>Multilingual help</h3><p>Assistance for readers in Urdu, English and regional languages.</p></section>

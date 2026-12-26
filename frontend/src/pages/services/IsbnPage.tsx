@@ -52,7 +52,7 @@ export default function IsbnPage() {
           ]}
         />
       </Band>
-      <Band tone="lapis" title="Issuing numbers since 1985" intro="The system was introduced in 1984, when the Library was designated the national agency. Work began on 16 May 1985.">
+      <Band tone="night" title="Issuing numbers since 1985" intro="The system was introduced in 1984, when the Library was designated the national agency. Work began on 16 May 1985.">
         <Facts items={[['ISBNs issued, 1985 to 2025', '121,000+'], ['Registered publishers', '≈ 5,000']]} />
       </Band>
       <Band title="Talk to the agency"><OfficeContacts path="/isbn" /></Band>

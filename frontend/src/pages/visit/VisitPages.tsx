@@ -3,6 +3,8 @@ import { Band, Button, Facts, Notice, PageHead, Rows, officialSite } from '@/com
 import { Figure, Photo } from '@/components/ui/Photo'
 import { OfficeDirectory } from '@/components/contact/OfficeContacts'
 import OpenStatus from '@/components/contact/OpenStatus'
+import LibraryModel from '@/three/LibraryModel'
+import LibraryMap from '@/three/LibraryMap'
 import SocialLinks from '@/components/contact/SocialLinks'
 import { siteConfig } from '@/config/site'
 import { libraryPicture, regionPicture } from '@/data/pictures'
@@ -15,7 +17,7 @@ export function ContactPage() {
       <PageHead title="Come in, call or write" here="Contact" lead="Constitution Avenue, G-5/3, Islamabad." />
       <section className="contact-hours">
         <div className="wrap">
-          <div data-tone="lapis">
+          <div data-tone="night">
             <OpenStatus />
             <dl className="hours">
               <div><dt>Monday to Saturday</dt><dd>8 AM to 9 PM</dd></div>
@@ -51,7 +53,7 @@ export function BuildingPage() {
   return (
     <div className="building">
       <PageHead title="Four floors of quiet" here="Inside the building" lead="A white building with a wide arch, designed for books and opened to readers in 1993." />
-      <div className="building-front" data-reveal="uncover"><Photo picture={libraryPicture('originals/nlp-facade.webp', 'The white front of the National Library of Pakistan, with its wide arch', 1600, 537)} sizes="100vw" eager /></div>
+      <div className="wrap"><LibraryModel /></div>
       <Band title="What is where">
         <ol className="cutaway">
           {floors.map(([name, rooms]) => (
@@ -62,7 +64,7 @@ export function BuildingPage() {
           ))}
         </ol>
       </Band>
-      <Band tone="lapis" title="The building in figures">
+      <Band tone="night" title="The building in figures">
         <Facts items={[['Covered area in square feet', '168,844'], ['Reading seats', '500'], ['Research rooms', '14'], ['Auditorium seats, approximately', '400']]} />
       </Band>
       <Band title="Plan around it">
@@ -137,6 +139,7 @@ export function LibraryDirectoryPage() {
       <PageHead title="Libraries across Pakistan" here="Library directory" lead="Look up libraries by province in the Electronic Directory of Libraries in Pakistan.">
         <Button to={officialSite + 'visual_search.html'}>Open the directory</Button>
       </PageHead>
+      <Band tone="night" title="Nine cities to begin with" intro="A relief of the land with a light for each notable public library. It shows terrain and rivers, and draws no boundaries."><LibraryMap /></Band>
       <Band title="Closer to Islamabad" tone="mist">
         <Rows items={[['Community libraries', 'Ten libraries listed by sector.', '/community-libraries'], ['Islamabad Public Library', 'Membership, history and borrowing.', '/islamabad-public-library'], ['Cultures of Pakistan', 'Read about each region before you travel.', '/cultures']]} />
       </Band>

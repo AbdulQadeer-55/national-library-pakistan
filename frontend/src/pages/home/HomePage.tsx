@@ -1,68 +1,89 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Pause, Play, Search } from 'lucide-react'
+import { ArrowRight, Pause, Play } from 'lucide-react'
 import OpenStatus from '@/components/contact/OpenStatus'
 import RegionCard, { themeStyle } from '@/components/ui/RegionCard'
-import { Band, Button, Facts, Rows } from '@/components/ui/Kit'
+import Carousel from '@/components/ui/Carousel'
+import { Icon } from '@/components/ui/Icon'
+import { Band, Button, Facts, IconGrid } from '@/components/ui/Kit'
 import { Photo } from '@/components/ui/Photo'
 import { catalogueSearch } from '@/config/site'
 import type { CultureShot } from '@/data/cultureImages'
 import { cultures, culturePath } from '@/data/cultures'
 import { folios } from '@/data/folios'
 import { libraryPicture, regionPicture } from '@/data/pictures'
+import type { Picture } from '@/data/pictures'
 import { useMotionPreferences } from '@/motion/preferences'
 import { Rise, useScrollStage } from '@/motion/Stage'
 import { CalendarHighlights } from '@/pages/calendar/CalendarPage'
 import { NewsHighlights } from '@/pages/news/NewsPages'
+import LibraryMap from '@/three/LibraryMap'
+import LibraryModel from '@/three/LibraryModel'
 
 const SECONDS = 6
+const dusk = (width: number) => `${import.meta.env.BASE_URL}images/optimized/nlp-dusk-${width}.webp`
+const library: Picture = {
+  id: 'library',
+  src: dusk(2172),
+  srcSet: [800, 1400, 2172].map((width) => `${dusk(width)} ${width}w`).join(', '),
+  thumb: dusk(800),
+  width: 2172,
+  height: 1222,
+  alt: 'The National Library of Pakistan at dusk, its windows lit (illustration)',
+  caption: 'The National Library at dusk',
+}
+const slides: readonly { id: string; name: string; caption: string; path: string; picture?: Picture; style?: CSSProperties }[] = [
+  { id: 'library', name: 'The Library', caption: 'The National Library at dusk (illustration)', path: '/infrastructure', picture: library },
+  ...cultures.map((culture) => {
+    const picture = regionPicture(culture.slug, 'landmark')
+    return { id: culture.slug, name: culture.shortName, caption: picture?.alt ?? culture.name, path: culturePath(culture.slug), picture, style: themeStyle(culture) }
+  }),
+]
 
 function Hero() {
   const { reduced } = useMotionPreferences()
   const [slide, setSlide] = useState(0)
   const [paused, setPaused] = useState(false)
-  // Only the first photograph competes with the initial page load.
+  // Only the first picture competes with the initial page load.
   const [seen, setSeen] = useState(() => new Set([0]))
   const [query, setQuery] = useState('')
   const running = !paused && !reduced
   const show = (index: number) => {
     setSlide(index)
-    setSeen((previous) => new Set(previous).add(index).add((index + 1) % cultures.length))
+    setSeen((previous) => new Set(previous).add(index).add((index + 1) % slides.length))
   }
   useEffect(() => {
     if (!running) return
     const timer = window.setTimeout(() => {
-      if (!document.hidden) show((slide + 1) % cultures.length)
+      if (!document.hidden) show((slide + 1) % slides.length)
     }, SECONDS * 1000)
-    const preload = window.setTimeout(() => setSeen((previous) => new Set(previous).add((slide + 1) % cultures.length)), 2500)
+    const preload = window.setTimeout(() => setSeen((previous) => new Set(previous).add((slide + 1) % slides.length)), 2500)
     return () => {
       window.clearTimeout(timer)
       window.clearTimeout(preload)
     }
   }, [running, slide])
-  const active = cultures[slide]
+  const active = slides[slide]
   function search(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (query.trim()) window.location.assign(catalogueSearch(query))
   }
   return (
-    <section className="hero" aria-labelledby="hero-title">
+    <section className="hero" aria-labelledby="hero-title" data-slide={active.id}>
       <div className="hero-slides" aria-hidden="true">
-        {cultures.map((culture, i) => (
-          <div key={culture.slug} data-active={i === slide}>
-            {seen.has(i) && (
-              <Photo picture={regionPicture(culture.slug, 'landmark')} pattern={culture.slug} sizes="100vw" eager={i === 0} decorative />
-            )}
+        {slides.map((item, i) => (
+          <div key={item.id} data-active={i === slide}>
+            {seen.has(i) && <Photo picture={item.picture} pattern={item.id} sizes="100vw" eager={i === 0} decorative />}
           </div>
         ))}
       </div>
       <div className="wrap hero-body">
-        <Rise as="h1" id="hero-title" text="The memory of a nation, open to every reader" />
+        <Rise as="h1" id="hero-title" text="Pakistan’s memory, open to every reader" />
         <section className="hero-search" aria-label="Search the catalogue">
           <form onSubmit={search}>
             <label htmlFor="hero-query" className="sr-only">Title, author, ISBN or keyword</label>
-            <Search size={22} aria-hidden="true" />
+            <Icon name="catalogue" size={30} />
             <input id="hero-query" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Title, author, ISBN or keyword" required />
             <button type="submit">Search</button>
           </form>
@@ -70,9 +91,7 @@ function Hero() {
       </div>
       <div className="wrap hero-foot">
         <p>
-          <Link to={culturePath(active.slug)}>
-            {regionPicture(active.slug, 'landmark')?.alt ?? active.name} <ArrowRight size={17} aria-hidden="true" />
-          </Link>
+          <Link to={active.path}>{active.caption} <ArrowRight size={17} aria-hidden="true" /></Link>
           {!reduced && (
             <button type="button" onClick={() => setPaused(!paused)}>
               {paused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
@@ -81,18 +100,15 @@ function Hero() {
           )}
         </p>
         <ul className="hero-thumbs">
-          {cultures.map((culture, i) => {
-            const picture = regionPicture(culture.slug, 'landmark')
-            return (
-              <li key={culture.slug} style={themeStyle(culture)}>
-                <button type="button" aria-label={`Show ${culture.name}`} aria-current={i === slide ? 'true' : undefined} onClick={() => { setPaused(true); show(i) }}>
-                  {picture && <img src={picture.thumb} alt="" width={320} height={200} decoding="async" />}
-                  <span>{culture.shortName}</span>
-                  <i data-running={running && i === slide} style={{ animationDuration: `${SECONDS}s` }} />
-                </button>
-              </li>
-            )
-          })}
+          {slides.map((item, i) => (
+            <li key={item.id} style={item.style}>
+              <button type="button" aria-label={`Show ${item.name}`} aria-current={i === slide ? 'true' : undefined} onClick={() => { setPaused(true); show(i) }}>
+                {item.picture && <img src={item.picture.thumb} alt="" width={320} height={200} decoding="async" />}
+                <span>{item.name}</span>
+                <i data-running={running && i === slide} style={{ animationDuration: `${SECONDS}s` }} />
+              </button>
+            </li>
+          ))}
         </ul>
       </div>
     </section>
@@ -107,9 +123,11 @@ const statement: readonly (readonly [string] | readonly [string, string, Culture
 ]
 
 const treasures = [
-  ['Manuscripts', '580 handwritten works, listed in a 57-page catalogue.', '/manuscripts', 'folio'],
-  ['Rare books', 'Ten thousand early and uncommon printed books.', '/rare-books', 'collections/rare-books-detail.webp'],
-  ['Newspapers', '56,000 bound volumes of the country’s daily record.', '/newspapers', 'digital-services/book-digitization.webp'],
+  ['Manuscripts', '580 handwritten works, listed in a 57-page catalogue.', '/manuscripts', folios[0].picture],
+  ['Rare books', 'Ten thousand early and uncommon printed books.', '/rare-books', libraryPicture('bindings/tie-1600.webp', 'Rare books')],
+  ['Newspapers', '56,000 bound volumes of the country’s daily record.', '/newspapers', libraryPicture('digital-services/book-digitization.webp', 'Newspapers')],
+  ['National bibliography', 'What Pakistan published, edition by edition, from 1947.', '/bibliography', libraryPicture('collections/rare-books-detail.webp', 'National bibliography')],
+  ['The collections', 'Theses, gazettes, microfiche and whole libraries given by scholars.', '/collections', libraryPicture('collections/antique-display.webp', 'The collections')],
 ] as const
 
 export default function HomePage() {
@@ -134,49 +152,53 @@ export default function HomePage() {
       </section>
 
       <Band title="What brings you here?" className="home-doors" id="library-services">
-        <Rows
+        <IconGrid
           items={[
-            ['Find a book', 'Search the online catalogue by title, author, ISBN or subject.', '/catalogue'],
-            ['Become a member', 'Send your membership application from home.', '/membership'],
-            ['Publish a book', 'Register for an ISBN and deposit your publication.', '/isbn'],
-            ['Bring a child', 'More than 3,000 books and story sessions for ages 7 to 13.', '/children-library'],
-            ['Plan a visit', 'Opening hours, directions and what is on each floor.', '/contact'],
+            ['Find a book', 'Search the online catalogue.', '/catalogue'],
+            ['Become a member', 'Apply from home.', '/membership'],
+            ['See manuscripts', 'Zoom into the handwritten tradition.', '/manuscripts'],
+            ['Get an ISBN', 'Register and publish.', '/isbn'],
+            ['Bring a child', 'Stories and 3,000 books.', '/children-library'],
+            ['Plan a visit', 'Hours, map and floors.', '/contact'],
+            ['Meet the regions', 'Craft, poetry and places.', '/cultures'],
+            ['Deposit a book', 'Keep one copy for the nation.', '/legal-deposit'],
           ]}
         />
       </Band>
 
-      <section className="treasures" data-tone="lapis">
-        <div className="wrap">
-          <div className="band-head"><Rise text="Kept for centuries, opened for you" /></div>
-          <ul>
-            {treasures.map(([title, text, path, photo], i) => (
-              <li key={path} data-reveal style={{ '--i': i } as CSSProperties}>
-                <Link to={path} data-tilt data-cursor="Open">
-                  <span className="treasure-photo"><Photo picture={photo === 'folio' ? folios[0].picture : libraryPicture(photo, title)} sizes="(max-width: 800px) 90vw, 33vw" decorative /></span>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <Band tone="mist" title="Walk around the Library" className="home-model" intro="Turn the building, step under its arch, or light every window." action={<Button to="/infrastructure">See each floor</Button>}>
+        <LibraryModel />
+      </Band>
+
+      <section className="treasures" data-tone="night">
+        <div className="wrap band-head"><Rise text="Kept for centuries, opened for you" /></div>
+        <Carousel label="Treasures of the Library">
+          {treasures.map(([title, text, path, picture]) => (
+            <Link to={path} key={path} data-tilt data-cursor="Open" className="treasure">
+              <span className="treasure-photo frame" data-frame="jharokha"><Photo picture={picture} sizes="(max-width: 800px) 80vw, 400px" decorative /></span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </Link>
+          ))}
+        </Carousel>
       </section>
 
-      <Band className="home-figures">
-        <Facts items={[['Items in the collection', '500,000'], ['Purchased books', '112,000'], ['Ph.D. theses', '6,000'], ['Reading seats', '500']]} />
-        <p className="small">Figures from the Library’s published resource statistics.</p>
+      <Band className="home-figures" title="One year at the Library" intro="July 2025 to June 2026.">
+        <Facts items={[['Readers used the reading and research rooms', '270,000+'], ['ISBNs given to Pakistani publications', '7,897'], ['Publishers registered for the first time', '372'], ['Students visited from across Pakistan', '7,000+']]} />
+        <p className="small">Source: <a href="https://heritage.pakistan.gov.pk/SiteImage/Misc/files/YB%202526_compressed.pdf#page=54" target="_blank" rel="noopener noreferrer">National Heritage &amp; Culture Division, Year Book 2025–26, page 54</a>.</p>
+      </Band>
+
+      <Band tone="night" title="Where Pakistan reads" className="home-map" intro="Follow the Indus from the glaciers to the sea, and stop at the libraries on the way.">
+        <LibraryMap />
+        <p className="small">Terrain and rivers only. This is not a political map and draws no boundaries.</p>
       </Band>
 
       <section className="regions" aria-labelledby="regions-title">
-        <div className="wrap">
-          <div className="band-head">
-            <Rise id="regions-title" text="Seven regions, many languages, one shelf" />
-            <Button to="/cultures" look="quiet">Cultures of Pakistan</Button>
-          </div>
+        <div className="wrap band-head">
+          <Rise id="regions-title" text="Seven regions, many languages, one shelf" />
+          <Button to="/cultures" look="quiet">Cultures of Pakistan</Button>
         </div>
-        <ul className="region-rail" tabIndex={0} aria-label="Regions of Pakistan">
-          {cultures.map((culture) => <li key={culture.slug} data-reveal><RegionCard culture={culture} /></li>)}
-        </ul>
+        <Carousel label="Regions of Pakistan">{cultures.map((culture) => <RegionCard key={culture.slug} culture={culture} />)}</Carousel>
       </section>
 
       <NewsHighlights />

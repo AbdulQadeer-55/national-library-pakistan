@@ -17,7 +17,7 @@ export default function CataloguePage() {
   }
   return (
     <>
-      <section className="catalogue-hero" data-tone="lapis">
+      <section className="catalogue-hero" data-tone="night">
         <div className="wrap">
           <Trail here="Catalogue" />
           <Rise as="h1" text="Search the catalogue" />

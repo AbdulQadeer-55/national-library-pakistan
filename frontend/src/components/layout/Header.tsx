@@ -5,6 +5,7 @@ import {
   ArrowRight,
 } from 'lucide-react'
 import { navigation } from '@/data/navigation'
+import { Icon, iconFor } from '@/components/ui/Icon'
 import { searchPages } from '@/data/search'
 import { cultures, culturePath } from '@/data/cultures'
 
@@ -244,6 +245,7 @@ export default function Header() {
                                 }
                                 onClick={reset}
                               >
+                                <i><Icon name={iconFor(path)} size={26} /></i>
                                 <span className="nav-label">{label}</span>
                                 {culture && (
                                   <span className="nav-urdu" lang="ur" dir="rtl" aria-hidden="true">
@@ -278,7 +280,7 @@ export default function Header() {
               setMobile(false)
             }}
           >
-            <Search size={19} aria-hidden="true" />
+            <Icon name="catalogue" size={24} />
           </button>
           <Link to="/membership" onClick={reset} className="nav-cta">
             <span>Membership</span>

@@ -42,7 +42,7 @@ export default function Cursor() {
       }
       label.textContent = host.dataset.cursor || ''
       const style = getComputedStyle(host)
-      node.style.setProperty('--cursor-bg', style.getPropertyValue('--r-bg') || 'var(--lapis)')
+      node.style.setProperty('--cursor-bg', style.getPropertyValue('--r-bg') || 'var(--green)')
       node.style.setProperty('--cursor-ink', style.getPropertyValue('--r-ink') || '#fff')
     }
     const move = (event: PointerEvent) => {

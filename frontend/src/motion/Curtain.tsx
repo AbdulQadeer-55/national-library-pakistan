@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Location } from 'react-router-dom'
-import BookLoader from '@/components/ui/BookLoader'
+import LibraryMark from '@/components/ui/LibraryMark'
 import { useMotionPreferences } from './preferences'
 
 const COVER = 420
@@ -45,7 +45,7 @@ export function Curtain({ phase }: { phase: Phase }) {
   if (phase === 'idle') return null
   return (
     <div className="curtain" data-phase={phase} aria-hidden="true">
-      <BookLoader />
+      <LibraryMark />
     </div>
   )
 }

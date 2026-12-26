@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { OfficeContacts } from '@/components/contact/OfficeContacts'
 import { Band, Button, PageHead, TextLink } from '@/components/ui/Kit'
+import { Icon, iconFor } from '@/components/ui/Icon'
 import Slideshow from '@/components/ui/Slideshow'
 import { DeveloperCard } from '@/pages/about/AboutPages'
 import { organization, reportingPath } from '@/data/organization'
@@ -27,9 +28,9 @@ export function AdministrationPage() {
             <div className="wrap">
               <div><h2>{wing}</h2><p>{purpose}</p></div>
               <ul>
-                {extra.map(([name, path, text]) => <li key={path}><Link to={path}><h3>{name}</h3><p>{text}</p></Link></li>)}
+                {extra.map(([name, path, text]) => <li key={path}><Link to={path}><Icon name={iconFor(path)} size={40} /><h3>{name}</h3><p>{text}</p></Link></li>)}
                 {sections.filter((section) => section[2] === wing).map(([name, slug]) => (
-                  <li key={slug}><Link to={'/administration/' + slug}><h3>{name}</h3><p>{unitWork[slug].lead}</p></Link></li>
+                  <li key={slug}><Link to={'/administration/' + slug}><Icon name={iconFor('/administration/' + slug)} size={40} /><h3>{name}</h3><p>{unitWork[slug].lead}</p></Link></li>
                 ))}
               </ul>
             </div>

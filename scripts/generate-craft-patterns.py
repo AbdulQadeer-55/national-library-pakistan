@@ -167,6 +167,17 @@ def capital():
     save('islamabad', s, ''.join(out), '#E9EFFD')
 
 
-for draw in (phulkari, ajrak, doch, truck, cap, boteh, capital):
+# The Library itself: its low arch and fins, repeated like a woven border.
+def arches():
+    s, out = 120, []
+    for x, y in [(0, 0), (-60, 60), (60, 60)]:
+        out.append(f'<path d="M{x + 6} {y + 56}a54 44 0 0 1 108 0z" fill="#0B5D3B"/>')
+        for i, (dx, h) in enumerate([(18, 18), (32, 30), (46, 37), (60, 40), (74, 37), (88, 30), (102, 18)]):
+            out.append(f'<rect x="{x + dx - 4}" y="{y + 56 - h}" width="8" height="{h}" fill="{["#F7B21A", "#FFFFFF"][i % 2]}"/>')
+        out.append(f'<path d="M{x} {y + 57}h120" stroke="#F7B21A" stroke-width="3"/>')
+    save('library', s, ''.join(out), '#06231A')
+
+
+for draw in (phulkari, ajrak, doch, truck, cap, boteh, capital, arches):
     draw()
 print('Wrote', *sorted(p.name for p in OUT.glob('*.svg')))

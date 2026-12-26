@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { ArrowUp, ArrowUpRight, Mail, Phone } from 'lucide-react'
 import SocialLinks from '@/components/contact/SocialLinks'
 import OpenStatus from '@/components/contact/OpenStatus'
+import LibraryFacade from '@/components/ui/LibraryFacade'
+import { Icon, iconFor } from '@/components/ui/Icon'
 import { developer } from '@/data/developer'
 import { siteConfig } from '@/config/site'
 import { useMotionPreferences } from '@/motion/preferences'
@@ -47,7 +49,7 @@ export default function Footer() {
           {groups.map(([title, links]) => (
             <nav key={title} aria-label={title + ' footer links'}>
               <h3>{title}</h3>
-              <ul>{links.map(([label, path]) => <li key={path}><Link to={path}>{label}</Link></li>)}</ul>
+              <ul>{links.map(([label, path]) => <li key={path}><Link to={path}><Icon name={iconFor(path)} size={22} />{label}</Link></li>)}</ul>
             </nav>
           ))}
           <div className="footer-side">
@@ -63,7 +65,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <Facade />
+      <LibraryFacade />
       <div className="footer-end">
         <div className="wrap">
           <p>© {new Date().getFullYear()} National Library of Pakistan, {siteConfig.division}, {siteConfig.government}</p>
@@ -85,31 +87,5 @@ export default function Footer() {
         </div>
       </div>
     </footer>
-  )
-}
-
-/**
- * The Library's own front on Constitution Avenue: a wide, low arch in a white
- * wall. The fins behind the arch are drawn here as the spines of books.
- */
-function Facade() {
-  const spines = Array.from({ length: 37 }, (_, i) => {
-    const x = 262 + i * 24.6
-    const from = Math.abs(i - 18) / 18
-    const top = 42 + 150 * (1 - Math.sqrt(Math.max(0, 1 - from * from * 0.98)))
-    return { x, top: top + ((i * 7) % 5) * 5, tone: i % 7 }
-  })
-  return (
-    <svg className="facade" viewBox="0 0 1440 236" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-      <g className="facade-books">
-        {spines.map(({ x, top, tone }, i) => (
-          <g key={x} data-tone={tone} style={{ transitionDelay: `${Math.abs(i - 18) * 22}ms` }}>
-            <rect x={x} y={top} width="20.6" height={236 - top} rx="1.5" />
-            <path d={`M${x + 4} ${top + 14}h12.6M${x + 4} ${top + 20}h12.6`} />
-          </g>
-        ))}
-      </g>
-      <path className="facade-wall" d="M0 0H1440V236H1182C1182 118 978 30 720 30S258 118 258 236H0Z" />
-    </svg>
   )
 }

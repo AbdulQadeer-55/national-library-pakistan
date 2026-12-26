@@ -22,8 +22,8 @@ test('editorial motion finishes with readable content and accurate, stable stati
   await page.goto('/#/')
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'full')
   const heading = page.getByRole('heading', { level: 1 })
-  await expect(heading).toHaveAccessibleName('The memory of a nation, open to every reader')
-  await expect(heading.locator('.rise-word')).toHaveCount(9)
+  await expect(heading).toHaveAccessibleName('Pakistan’s memory, open to every reader')
+  await expect(heading.locator('.rise-word')).toHaveCount(6)
   await expect
     .poll(() =>
       page
@@ -162,7 +162,7 @@ test('native animation API failure leaves headings, services and institutional c
   })
   await page.goto('/#/')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-  await expect(page.locator('.home-doors .rows a').first()).toBeVisible()
+  await expect(page.locator('.home-doors .icon-card').first()).toBeVisible()
   await page.goto('/#/digital-transformation')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(page.locator('main')).toContainText('Making knowledge easier to reach')

@@ -1,34 +1,36 @@
 import { useState } from 'react'
-import type { CSSProperties } from 'react'
+import { Rise } from '@/motion/Stage'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import SocialLinks from '@/components/contact/SocialLinks'
+import Carousel from '@/components/ui/Carousel'
+import { Icon } from '@/components/ui/Icon'
+import { Photo } from '@/components/ui/Photo'
+import Slideshow from '@/components/ui/Slideshow'
 import { Band, Button, PageHead, SearchField } from '@/components/ui/Kit'
-import { cultures } from '@/data/cultures'
 import { categories, facebookPage, news } from '@/data/news'
 import type { NewsItem } from '@/data/news'
-import { patternUrl } from '@/data/pictures'
+import type { Picture } from '@/data/pictures'
 
 const availablePhotos = import.meta.glob<string>(
   '/public/images/events/*.webp',
   { eager: true, query: '?url', import: 'default' },
 )
-// Stories without a published photograph carry a craft pattern and the date.
-function Picture({ item, eager = false }: { item: NewsItem; eager?: boolean }) {
-  const [failed, setFailed] = useState(false)
-  const url = item.photo ? availablePhotos['/public/images/events/' + item.photo.file] : undefined
-  if (item.photo && url && !failed)
-    return (
-      <figure className="news-picture">
-        <img src={url} alt={item.photo.alt} width={1200} height={800} loading={eager ? 'eager' : 'lazy'} onError={() => setFailed(true)} />
-        <figcaption>{item.photo.credit}</figcaption>
-      </figure>
-    )
-  const pattern = cultures[news.indexOf(item) % cultures.length].slug
-  const date = new Date(item.date + 'T00:00:00Z')
+const eventUrl = (file: string) => availablePhotos['/public/images/events/' + file]
+/** Every published photograph of an event, in the shape a slideshow needs. */
+function eventPictures(item: NewsItem): Picture[] {
+  const { photo } = item
+  if (!photo) return []
+  return [[photo.file, photo.alt] as const, ...(photo.more ?? [])].flatMap(([file, alt]) => {
+    const src = eventUrl(file)
+    return src ? [{ id: file, src, thumb: src, width: 960, height: 540, alt, caption: alt, credit: photo.credit, source: photo.url ?? item.source, license: 'official photograph' }] : []
+  })
+}
+function Cover({ item }: { item: NewsItem }) {
+  const [picture] = eventPictures(item)
   return (
-    <div className="news-picture news-plate" style={{ backgroundImage: patternUrl(pattern) } as CSSProperties} aria-hidden="true">
-      <span><strong>{date.getUTCDate()}</strong>{date.toLocaleDateString('en-GB', { month: 'long', timeZone: 'UTC' })}</span>
+    <div className="news-picture frame" data-frame="corners">
+      {picture ? <Photo picture={picture} sizes="(max-width: 860px) 100vw, 50vw" /> : <span className="news-plate"><Icon name="news" size={72} /></span>}
     </div>
   )
 }
@@ -36,7 +38,7 @@ function Story({ item, lead = false }: { item: NewsItem; lead?: boolean }) {
   return (
     <article className="story" data-lead={lead} data-reveal>
       <Link to={`/events/${item.slug}`} data-cursor="Read">
-        <Picture item={item} />
+        <Cover item={item} />
         <div>
           <h3>{item.title}</h3>
           <p>{item.summary}</p>
@@ -48,9 +50,13 @@ function Story({ item, lead = false }: { item: NewsItem; lead?: boolean }) {
 }
 export function NewsHighlights() {
   return (
-    <Band title="Latest from the Library" action={<Button to="/events" look="quiet">All news</Button>}>
-      <div className="stories">{news.slice(0, 3).map((item, i) => <Story key={item.slug} item={item} lead={i === 0} />)}</div>
-    </Band>
+    <section className="home-news">
+      <div className="wrap band-head">
+        <Rise text="Latest from the Library" />
+        <Button to="/events" look="quiet">All news</Button>
+      </div>
+      <Carousel label="Latest news">{news.slice(0, 8).map((item) => <Story key={item.slug} item={item} />)}</Carousel>
+    </section>
   )
 }
 export function NewsPage() {
@@ -91,7 +97,7 @@ export function NewsArticle() {
     <div className="article">
       <PageHead title={item.title} here={item.category} crumbs={[['News & events', '/events']]} lead={item.summary} />
       <div className="wrap">
-        <Picture item={item} eager />
+        <Slideshow label={`Photographs: ${item.title}`} pictures={eventPictures(item)} />
         <div className="article-body">
           <p className="small"><time dateTime={item.date}>{item.dateLabel}</time></p>
           <div className="prose">{item.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>

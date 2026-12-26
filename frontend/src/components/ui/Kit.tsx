@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, Search } from 'lucide-react'
 import { Rise } from '@/motion/Stage'
 import AnimatedNumber from '@/motion/AnimatedNumber'
+import { Icon, iconFor } from './Icon'
 
 export const officialSite = 'https://nlp.gov.pk/'
 
@@ -69,7 +70,7 @@ export function PageHead({
   here?: string
   lead?: ReactNode
   crumbs?: readonly Crumb[]
-  tone?: 'white' | 'lapis' | 'mist' | 'gold'
+  tone?: 'white' | 'night' | 'mist' | 'gold'
   children?: ReactNode
   aside?: ReactNode
 }) {
@@ -98,7 +99,7 @@ export function Band({
 }: {
   title?: string
   intro?: ReactNode
-  tone?: 'white' | 'lapis' | 'mist' | 'gold'
+  tone?: 'white' | 'night' | 'mist' | 'gold'
   id?: string
   action?: ReactNode
   className?: string
@@ -132,17 +133,34 @@ export function Rows({ items }: { items: readonly (readonly [title: string, text
   return (
     <ul className="rows">
       {items.map(([title, text, to]) => {
-        const Icon = to.startsWith('/') ? ArrowRight : ArrowUpRight
+        const Arrow = to.startsWith('/') ? ArrowRight : ArrowUpRight
         return (
           <li key={title}>
             <Go to={to}>
+              <Icon name={iconFor(to)} size={44} />
               <h3>{title}</h3>
               <p>{text}</p>
-              <i aria-hidden="true"><Icon size={22} /></i>
+              <i aria-hidden="true"><Arrow size={22} /></i>
             </Go>
           </li>
         )
       })}
+    </ul>
+  )
+}
+export function IconGrid({ items }: { items: readonly (readonly [title: string, text: string, to: string])[] }) {
+  return (
+    <ul className="icon-grid">
+      {items.map(([title, text, to]) => (
+        <li key={title} data-reveal>
+          <Go to={to} className="icon-card">
+            <Icon name={iconFor(to)} size={64} />
+            <h3>{title}</h3>
+            <p>{text}</p>
+            <i aria-hidden="true"><ArrowRight size={20} /></i>
+          </Go>
+        </li>
+      ))}
     </ul>
   )
 }

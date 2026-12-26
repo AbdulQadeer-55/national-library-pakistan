@@ -3,7 +3,7 @@ import type { ComponentType } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Footer from '@/components/layout/Footer'
 import Header from '@/components/layout/Header'
-import BookLoader from '@/components/ui/BookLoader'
+import LibraryMark from '@/components/ui/LibraryMark'
 import { cultures, culturePath } from '@/data/cultures'
 import { pageLinks } from '@/data/navigation'
 import { news } from '@/data/news'
@@ -100,7 +100,7 @@ function SiteApp() {
         id="main-content"
         tabIndex={-1}
       >
-        <Suspense fallback={<div className="page-loading" role="status"><BookLoader /><p>Opening the page</p></div>}>
+        <Suspense fallback={<div className="page-loading" role="status"><LibraryMark /><p>Opening the page</p></div>}>
           <Routes location={shown}>
             <Route path="/" element={<HomePage />} />
             {Object.entries(pages).map(([path, Page]) => <Route key={path} path={path} element={<Page />} />)}

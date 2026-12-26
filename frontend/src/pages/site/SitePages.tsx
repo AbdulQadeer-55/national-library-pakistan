@@ -75,6 +75,14 @@ export function PhotoCreditsPage() {
             </section>
           ))}
           <section>
+            <h2>The Library and its events</h2>
+            <p>Event photographs were published by the National Heritage &amp; Culture Division, Radio Pakistan and the Library, and are credited on each story. The dusk view on the homepage is an illustration, and the 3D building is a model drawn for this website.</p>
+          </section>
+          <section>
+            <h2>Relief map</h2>
+            <p>Elevation from <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">Terrain Tiles</a>, which combine SRTM, GMTED2010 and ETOPO1 data courtesy of the U.S. Geological Survey and NOAA. Rivers from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>. The map shows land and water, not boundaries.</p>
+          </section>
+          <section>
             <h2>Manuscript folios</h2>
             <ul>{folios.map(({ picture, title }) => <li key={picture.id}><a href={picture.source} target="_blank" rel="noopener noreferrer">{title}</a>, {picture.credit}, {picture.license}</li>)}</ul>
           </section>
