@@ -1,15 +1,12 @@
 import { ArrowUpRight } from 'lucide-react'
-import { Band, Button, Facts, Notice, PageHead, Rows, officialSite } from '@/components/ui/Kit'
-import { Figure, Photo } from '@/components/ui/Photo'
+import { Band, Button, Cta, Facts, Faq, Notice, PageHead, Rows, TextLink, officialSite } from '@/components/ui/Kit'
+import { Photo } from '@/components/ui/Photo'
 import { OfficeDirectory } from '@/components/contact/OfficeContacts'
 import OpenStatus from '@/components/contact/OpenStatus'
-import LibraryModel from '@/three/LibraryModel'
-import LibraryMap from '@/three/LibraryMap'
+import { libraryPlaces } from '@/data/libraries'
 import SocialLinks from '@/components/contact/SocialLinks'
 import { siteConfig } from '@/config/site'
-import { libraryPicture, regionPicture } from '@/data/pictures'
-
-const facade = () => regionPicture('islamabad', 'detail') ?? libraryPicture('originals/nlp-facade.webp', 'The white front of the National Library of Pakistan', 1600, 537)
+import { libraryAtDusk, libraryByDay, libraryPicture } from '@/data/pictures'
 
 export function ContactPage() {
   return (
@@ -28,16 +25,27 @@ export function ContactPage() {
             <p className="small">Call before a long journey. Hours can change on public holidays.</p>
           </div>
           <a href={siteConfig.mapUrl} target="_blank" rel="noopener noreferrer" data-cursor="Map">
-            <Photo picture={facade()} sizes="(max-width: 900px) 100vw, 55vw" />
+            <Photo picture={libraryByDay} sizes="(max-width: 900px) 100vw, 55vw" />
             <span>Open in Google Maps <ArrowUpRight size={18} aria-hidden="true" /></span>
           </a>
         </div>
       </section>
       <Band title="Find the right office"><OfficeDirectory /></Band>
-      <Band tone="mist" title="Say something">
+      <Band title="Say something" look="split" tone="gold">
         <div className="actions"><Button to="/feedback">Send feedback or a complaint</Button></div>
         <SocialLinks />
       </Band>
+      <Band title="Common questions" look="split" tone="mist">
+        <Faq
+          items={[
+            { question: 'When is the Library open?', answer: <p>Monday to Saturday, 8 AM to 9 PM, with a break from 1 to 1:30 PM. On Friday the break is from 12:30 to 2 PM. It is closed on Sunday.</p> },
+            { question: 'Who can use it?', answer: <p>The Library serves citizens and foreigners residing in Islamabad. The membership rules explain who can join.</p> },
+            { question: 'Can I bring my child?', answer: <p>Yes. The children’s library is for ages 7 to 13 and opens Monday to Saturday, 8:30 AM to 4:30 PM.</p> },
+            { question: 'Is there internet and photocopying?', answer: <p>The published reader services include photocopying, microfilming and internet access for eligible members.</p> },
+          ]}
+        />
+      </Band>
+      <Cta picture={libraryAtDusk} title="Bring your curiosity" text="Send your membership application before you come." to="/membership" button="Membership" />
     </div>
   )
 }
@@ -52,9 +60,8 @@ const floors = [
 export function BuildingPage() {
   return (
     <div className="building">
-      <PageHead title="Four floors of quiet" here="Inside the building" lead="A white building with a wide arch, designed for books and opened to readers in 1993." />
-      <div className="wrap"><LibraryModel /></div>
-      <Band title="What is where">
+      <PageHead title="Four floors of quiet" here="Inside the building" lead="A white building with a wide arch, designed for books and opened to readers in 1993." photo={libraryByDay} />
+      <Band title="What is where" tab="Floors">
         <ol className="cutaway">
           {floors.map(([name, rooms]) => (
             <li key={name} data-reveal>
@@ -64,10 +71,10 @@ export function BuildingPage() {
           ))}
         </ol>
       </Band>
-      <Band tone="night" title="The building in figures">
+      <Band title="The building in figures" look="split" tab="In figures" tone="gold">
         <Facts items={[['Covered area in square feet', '168,844'], ['Reading seats', '500'], ['Research rooms', '14'], ['Auditorium seats, approximately', '400']]} />
       </Band>
-      <Band title="Plan around it">
+      <Band title="Plan around it" look="split" tab="Plan">
         <Rows
           items={[
             ['Hours and directions', 'When we open, when we pause and how to find us.', '/contact'],
@@ -96,7 +103,7 @@ const community = [
 export function CommunityLibrariesPage() {
   return (
     <>
-      <PageHead title="A library near you" here="Community libraries" lead="Ten libraries across the sectors of Islamabad, as listed by the National Library." tone="mist" />
+      <PageHead title="A library near you" here="Community libraries" lead="Ten libraries across the sectors of Islamabad, as listed by the National Library." />
       <Band>
         <ul className="sectors">
           {community.map(([name, street, sector]) => (
@@ -113,11 +120,11 @@ export function CommunityLibrariesPage() {
 export function IslamabadPublicLibraryPage() {
   return (
     <>
-      <PageHead title="The city’s own library" here="Islamabad Public Library" lead="Opened to residents on 1 July 1996, when the Central Secretariat Library became the Islamabad Public Library." aside={<Figure picture={libraryPicture('students/study-group.webp', 'Readers working among full shelves')} />} />
+      <PageHead title="The city’s own library" here="Islamabad Public Library" lead="Opened to residents on 1 July 1996, when the Central Secretariat Library became the Islamabad Public Library." photo={libraryPicture('students/study-group.webp', 'Readers working among full shelves')} />
       <Band>
         <Facts items={[['Books recorded in its published history', '34,000'], ['Year it opened to the public', '1996']]} />
       </Band>
-      <Band title="Joining and borrowing" tone="mist">
+      <Band title="Joining and borrowing" look="panel" tone="gold">
         <div className="columns">
           <section><h3>Security fee</h3><p>The published rules set a security fee of Rs. 500 and yearly renewal.</p></section>
           <section><h3>Who is exempt</h3><p>Government servants and senior citizens do not pay the fee under those rules.</p></section>
@@ -139,8 +146,17 @@ export function LibraryDirectoryPage() {
       <PageHead title="Libraries across Pakistan" here="Library directory" lead="Look up libraries by province in the Electronic Directory of Libraries in Pakistan.">
         <Button to={officialSite + 'visual_search.html'}>Open the directory</Button>
       </PageHead>
-      <Band tone="night" title="Nine cities to begin with" intro="A relief of the land with a light for each notable public library. It shows terrain and rivers, and draws no boundaries."><LibraryMap /></Band>
-      <Band title="Closer to Islamabad" tone="mist">
+      <Band title="Nine cities to begin with" tone="mist" look="split" intro="Notable public libraries, from the coast to the mountains.">
+        <Faq
+          items={libraryPlaces.flatMap(({ city, libraries }) =>
+            libraries.map((library) => ({
+              question: `${library.name}, ${city}`,
+              answer: <><p>{library.text}</p><TextLink to={library.source}>Source</TextLink></>,
+            })),
+          )}
+        />
+      </Band>
+      <Band title="Closer to Islamabad" look="split" tone="mist">
         <Rows items={[['Community libraries', 'Ten libraries listed by sector.', '/community-libraries'], ['Islamabad Public Library', 'Membership, history and borrowing.', '/islamabad-public-library'], ['Cultures of Pakistan', 'Read about each region before you travel.', '/cultures']]} />
       </Band>
     </>

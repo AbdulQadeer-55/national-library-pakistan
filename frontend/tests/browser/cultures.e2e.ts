@@ -14,10 +14,12 @@ test('homepage introduces every region and each page fits the viewport', async (
   }
 })
 
-test('section pills move focus within a region page and keep its address', async ({ page }) => {
+test('the floating bar moves focus within a region page and keeps its address', async ({ page }) => {
   await page.goto('/#/cultures/sindh')
+  await page.locator('main[data-path="/cultures/sindh"] h1').waitFor()
+  await page.evaluate(() => window.scrollTo(0, innerHeight))
   await page.getByRole('navigation', { name: 'On this page' }).getByRole('button', { name: 'Places' }).click()
-  await expect(page.locator('#culture-places')).toBeFocused()
+  await expect(page.locator('[data-tab="Places"]')).toBeFocused()
   await expect(page).toHaveURL(/#\/cultures\/sindh$/)
   await expect(page.getByText('A vast necropolis near Thatta')).toBeVisible()
 })
@@ -26,11 +28,11 @@ test('region slideshow changes photograph from its thumbnails and the keyboard',
   await page.goto('/#/cultures/punjab')
   const show = page.getByRole('region', { name: 'Photographs of Punjab' })
   await expect(show.getByRole('img')).toHaveCount(1)
-  await show.getByRole('button', { name: /Show photograph 3/ }).click()
-  await expect(show.getByRole('button', { name: /Show photograph 3/ })).toHaveAttribute('aria-current', 'true')
-  await expect(show.locator('.slideshow-caption')).toContainText('phulkari')
+  await show.getByRole('button', { name: /Show photograph 2/ }).click()
+  await expect(show.getByRole('button', { name: /Show photograph 2/ })).toHaveAttribute('aria-current', 'true')
+  await expect(show.locator('.slideshow-caption')).toContainText('Wazir Khan')
   await page.keyboard.press('ArrowRight')
-  await expect(show.getByRole('button', { name: /Show photograph 4/ })).toHaveAttribute('aria-current', 'true')
+  await expect(show.getByRole('button', { name: /Show photograph 3/ })).toHaveAttribute('aria-current', 'true')
 })
 
 test.describe('with full motion', () => {
@@ -51,9 +53,6 @@ test.describe('with full motion', () => {
 
   test('hero slideshow can be paused', async ({ page }) => {
     await page.goto('/#/')
-    await page.getByRole('button', { name: 'Show Sindh' }).click()
-    await expect(page.getByRole('button', { name: 'Show Sindh' })).toHaveAttribute('aria-current', 'true')
-    await page.getByRole('button', { name: 'Play slideshow' }).click()
     await page.getByRole('button', { name: 'Pause slideshow' }).click()
     await expect(page.getByRole('button', { name: 'Play slideshow' })).toBeVisible()
   })

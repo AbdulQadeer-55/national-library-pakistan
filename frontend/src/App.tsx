@@ -4,6 +4,7 @@ import { Routes, Route, useLocation } from 'react-router-dom'
 import Footer from '@/components/layout/Footer'
 import Header from '@/components/layout/Header'
 import LibraryMark from '@/components/ui/LibraryMark'
+import PageBar from '@/components/ui/PageBar'
 import { cultures, culturePath } from '@/data/cultures'
 import { pageLinks } from '@/data/navigation'
 import { news } from '@/data/news'
@@ -115,6 +116,7 @@ function SiteApp() {
           </Routes>
         </Suspense>
       </main>
+      <PageBar path={pathname} />
       <Footer />
       <Curtain phase={phase} />
       <Cursor />

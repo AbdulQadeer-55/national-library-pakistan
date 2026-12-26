@@ -15,9 +15,8 @@
   --display: "Bricolage Grotesque Variable", "Arial Narrow", sans-serif;
   --text: "Instrument Sans Variable", "Segoe UI", Arial, sans-serif;
   --urdu: "Noto Nastaliq Urdu Variable", serif;
-  --jharokha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 370' preserveAspectRatio='none'%3E%3Cpath d='M0 370V120c12-2 20-10 20-24 16 0 26-8 28-24 18 2 32-6 36-22 18 0 32-8 38-22 12-2 22-12 28-28 6 16 16 26 28 28 6 14 20 22 38 22 4 16 18 24 36 22 2 16 12 24 28 24 0 14 8 22 20 24v250z'/%3E%3C/svg%3E");
   --ease: cubic-bezier(.16, 1, .3, 1);
-  --gutter: clamp(1.1rem, 3.6vw, 4rem);
+  --gutter: clamp(1.1rem, 3.2vw, 3.8rem);
   --space: clamp(4.5rem, 9vw, 9rem);
   /* A band's own colours. Components read these, never the palette. */
   --bg: var(--paper);
@@ -26,8 +25,10 @@
   --rule: var(--line);
   --accent: var(--green);
 }
+[data-tone='white'] { --bg: var(--paper); --fg: var(--ink); --quiet: var(--soft); --rule: var(--line); --accent: var(--green); }
 [data-tone='mist'] { --bg: var(--mist); --rule: #c5d6bd; }
-[data-tone='gold'] { --bg: var(--gold); --quiet: #4a3408; --rule: #a67d1d; --accent: var(--night); }
+[data-tone='gold'] { --bg: var(--gold); --fg: #3d2300; --quiet: #573805; --rule: #c78606; --accent: #3d2300; }
+[data-tone='green'] { --bg: var(--green); --fg: #fff; --quiet: #d5e8d8; --rule: #3a8163; --accent: var(--gold); }
 [data-tone='night'] { --bg: var(--night); --fg: #fff; --quiet: #c9dcc8; --rule: #2f5847; --accent: var(--gold); }
 section[data-tone], [data-tone].band { background: var(--bg); color: var(--fg); }
 
@@ -43,10 +44,11 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3 { font-family: var(--display); font-stretch: 78%; font-weight: 750; line-height: 1.02; letter-spacing: -.012em; text-wrap: balance; }
-h1 { font-size: clamp(3rem, 1.2rem + 6.6vw, 8.5rem); font-stretch: 75%; font-weight: 800; line-height: .88; text-transform: uppercase; }
-h2 { font-size: clamp(2.3rem, 1.3rem + 3.5vw, 5rem); font-stretch: 75%; font-weight: 800; line-height: .93; }
-h3 { font-size: clamp(1.4rem, 1.2rem + .65vw, 1.95rem); }
+h1, h2, h3 { font-family: var(--display); font-stretch: 86%; font-weight: 800; line-height: .95; letter-spacing: -.028em; text-transform: uppercase; text-wrap: balance; }
+h1 { font-size: clamp(2.9rem, 1rem + 6.1vw, 7.6rem); line-height: .88; letter-spacing: -.04em; }
+h2 { font-size: clamp(1.9rem, 1.2rem + 2.5vw, 4.1rem); letter-spacing: -.034em; }
+h3 { font-size: clamp(1.2rem, 1.05rem + .65vw, 1.75rem); line-height: 1.02; }
+.serif { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -.01em; }
 p { text-wrap: pretty; }
 a { color: inherit; }
 button { cursor: pointer; }
@@ -55,11 +57,9 @@ button { cursor: pointer; }
 ::selection { background: var(--gold); color: var(--ink); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
 main:focus, [data-part]:focus { outline: none; }
-.wrap { width: 100%; max-width: 1560px; margin-inline: auto; padding-inline: var(--gutter); }
+.wrap { width: 100%; max-width: 1880px; margin-inline: auto; padding-inline: var(--gutter); }
 .small { font-size: .93rem; line-height: 1.5; color: var(--quiet); }
 .small a, .prose a, .credit a, .notice a, .side-note a, .credits a { text-decoration: underline; text-underline-offset: 3px; }
-
-.rise { text-transform: uppercase; }
 
 /* Words rise out of a mask. Hidden only while full motion is active. */
 .rise-word { display: inline-block; overflow: clip; overflow-clip-margin: .04em; padding-block: .1em .16em; margin-block: -.1em -.16em; vertical-align: top; }

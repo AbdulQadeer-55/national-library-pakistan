@@ -3,8 +3,8 @@ import { useLocation } from 'react-router-dom'
 import { useMotionPreferences } from './preferences'
 
 /**
- * A label that follows the pointer over anything with data-cursor and stretches
- * with speed. It is absent everywhere else. The real cursor is never hidden.
+ * A bead trails the pointer, stretches with speed and swells into a label over
+ * anything with data-cursor. The real cursor is never hidden.
  */
 export default function Cursor() {
   const ref = useRef<HTMLDivElement>(null)
@@ -42,8 +42,8 @@ export default function Cursor() {
       }
       label.textContent = host.dataset.cursor || ''
       const style = getComputedStyle(host)
-      node.style.setProperty('--cursor-bg', style.getPropertyValue('--r-bg') || 'var(--green)')
-      node.style.setProperty('--cursor-ink', style.getPropertyValue('--r-ink') || '#fff')
+      node.style.setProperty('--cursor-bg', style.getPropertyValue('--r-bg') || 'var(--gold)')
+      node.style.setProperty('--cursor-ink', style.getPropertyValue('--r-ink') || 'var(--night)')
     }
     const move = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse') return
@@ -58,12 +58,16 @@ export default function Cursor() {
       inspect(event.target)
       if (!frame) frame = requestAnimationFrame(tick)
     }
+    // The page moves beneath a still pointer, so look again at what is there.
+    const scrolled = () => { if (started) inspect(document.elementFromPoint(tx, ty)) }
+    window.addEventListener('scroll', scrolled, { passive: true })
     const leave = () => { node.dataset.visible = 'false' }
     window.addEventListener('pointermove', move, { passive: true })
     document.documentElement.addEventListener('pointerleave', leave)
     return () => {
       cancelAnimationFrame(frame)
       window.removeEventListener('pointermove', move)
+      window.removeEventListener('scroll', scrolled)
       document.documentElement.removeEventListener('pointerleave', leave)
       node.dataset.visible = 'false'
     }

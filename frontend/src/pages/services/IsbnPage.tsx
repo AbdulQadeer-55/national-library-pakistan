@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Band, Button, Facts, PageHead, Steps, officialSite } from '@/components/ui/Kit'
+import { Band, Button, Facts, Faq, PageHead, Steps, officialSite } from '@/components/ui/Kit'
 import { OfficeContacts } from '@/components/contact/OfficeContacts'
 import { checkIsbn } from '@/lib/isbn'
 
@@ -28,10 +28,10 @@ function Checker() {
 export default function IsbnPage() {
   return (
     <div className="isbn">
-      <PageHead title="Thirteen digits that travel the world" here="ISBN agency" lead="The National Library is Pakistan’s ISBN agency. Register here to give each book its own number." tone="mist">
+      <PageHead title="Thirteen digits that travel the world" here="ISBN agency" lead="The National Library is Pakistan’s ISBN agency. Register here to give each book its own number.">
         <Button to={officialSite + 'downloads.html'}>Registration forms</Button>
       </PageHead>
-      <section className="isbn-anatomy">
+      <section className="isbn-anatomy" data-tab="The number" tabIndex={-1}>
         <div className="wrap">
           <ol aria-label="How a Pakistani ISBN is built (sample number)">
             {parts.map(([digits, name, text]) => (
@@ -41,7 +41,7 @@ export default function IsbnPage() {
           <Checker />
         </div>
       </section>
-      <Band title="How to get one">
+      <Band title="How to get one" look="split" tab="How to register" tone="mist">
         <Steps
           items={[
             ['Register once', 'First-time publishers and self-publishers complete the registration form.'],
@@ -52,10 +52,20 @@ export default function IsbnPage() {
           ]}
         />
       </Band>
-      <Band tone="night" title="Issuing numbers since 1985" intro="The system was introduced in 1984, when the Library was designated the national agency. Work began on 16 May 1985.">
+      <Band title="Issuing numbers since 1985" look="split" tab="In numbers" tone="gold" intro="The system was introduced in 1984, when the Library was designated the national agency. Work began on 16 May 1985.">
         <Facts items={[['ISBNs issued, 1985 to 2025', '121,000+'], ['Registered publishers', '≈ 5,000']]} />
       </Band>
-      <Band title="Talk to the agency"><OfficeContacts path="/isbn" /></Band>
+      <Band title="Common questions" look="split" tab="Questions" tone="mist">
+        <Faq
+          items={[
+            { question: 'Does each format need its own number?', answer: <p>Yes. Fill in Form 2 separately for the paperback, the hardback and the e-book.</p> },
+            { question: 'I publish my own books. Can I register?', answer: <p>Yes. Self-publishers register in the same way as publishing houses.</p> },
+            { question: 'What about books I have already published?', answer: <p>List them on Form 1, in English or Urdu.</p> },
+            { question: 'What does 969 mean?', answer: <p>It is the group number for publishers in Pakistan.</p> },
+          ]}
+        />
+      </Band>
+      <Band title="Talk to the agency" look="split" tab="Contact"><OfficeContacts path="/isbn" /></Band>
     </div>
   )
 }

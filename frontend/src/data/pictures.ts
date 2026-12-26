@@ -3,6 +3,23 @@ import { cultureImages, shots } from './cultureImages'
 import type { CultureShot } from './cultureImages'
 import { photoCredits } from './photoCredits'
 
+const building = (time: 'day' | 'dusk', caption: string): Picture => {
+  const url = (width: number) => `${import.meta.env.BASE_URL}images/optimized/nlp-${time}-${width}.webp`
+  return {
+    id: 'library-' + time,
+    src: url(2172),
+    srcSet: [800, 1400, 2172].map((width) => `${url(width)} ${width}w`).join(', '),
+    thumb: url(800),
+    width: 2172,
+    height: 1222,
+    alt: caption,
+    caption,
+  }
+}
+/** Edited views of the Library's front, used wherever the building is shown. */
+export const libraryByDay = building('day', 'The National Library of Pakistan (illustration)')
+export const libraryAtDusk = building('dusk', 'The National Library at dusk (illustration)')
+
 /** Everything a slideshow, folio or figure needs to show one photograph. */
 export type Picture = {
   id: string
@@ -43,8 +60,10 @@ export function regionPicture(slug: string, shot: CultureShot): Picture | undefi
     source: image.source,
   }
 }
-export const regionPictures = (slug: string) =>
-  shots.map((shot) => regionPicture(slug, shot)).filter((picture) => picture !== undefined)
+export const regionPictures = (slug: string) => {
+  const pictures = shots.map((shot) => regionPicture(slug, shot)).filter((picture) => picture !== undefined)
+  return slug === 'islamabad' ? [...pictures, libraryByDay] : pictures
+}
 
 const licenses: Record<string, string | undefined> = {
   'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/',

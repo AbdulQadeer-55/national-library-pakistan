@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { transitionUpdate } from '@/motion/transitionUpdate'
-import { Link } from 'react-router-dom'
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { calendarEntries } from '@/data/calendar'
-import { Band, Button, Notice, PageHead } from '@/components/ui/Kit'
+import { Band, Button, Card, Notice, PageHead } from '@/components/ui/Kit'
 const year=2027
 const months=Array.from({length:12},(_,i)=>new Date(Date.UTC(year,i,1)).toLocaleDateString('en-GB',{month:'long',timeZone:'UTC'}))
 const dateLabel=(s:string)=>new Date(s+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})
@@ -18,9 +17,9 @@ export default function CalendarPage(){
  function changeMonth(m:number){transitionUpdate(()=>{setMonth(m);setSelected(null)})}
  return (
   <div className="calendar">
-   <PageHead title={`${year}, day by day`} here="Calendar" crumbs={[['News & events','/events']]} lead="Dates that celebrate books, learning, heritage and access to knowledge." />
-   <section className="band"><div className="wrap">
-    <div className="calendar-tools">
+   <PageHead tone="mist" title={`${year}, day by day`} here="Calendar" crumbs={[['News & events','/events']]} lead="Dates that celebrate books, learning, heritage and access to knowledge." />
+   <section className="band" data-tone="mist"><div className="wrap">
+    <div className="calendar-tools filter-bar">
      <div className="switch" role="group" aria-label="View">
       <button type="button" aria-pressed={view==='month'} onClick={()=>{setView('month');setSelected(null)}}>Month</button>
       <button type="button" aria-pressed={view==='year'} onClick={()=>{setView('year');setSelected(null)}}>Full year</button>
@@ -54,19 +53,37 @@ export default function CalendarPage(){
   </div>
  )
 }
+const tones = ['night', 'white', 'green'] as const
+/** A date set as a poster, standing in the Library's arch. */
+function Poster({ day, month, tone }: { day: number; month: string; tone: (typeof tones)[number] }) {
+  return (
+    <span className="poster" data-tone={tone}>
+      <small>National Library, {year}</small>
+      <strong>{day}</strong>
+      <b>{month}</b>
+      <svg viewBox="0 0 300 96" aria-hidden="true">
+        <path d="M8 96a142 88 0 0 1 284 0z" />
+        {Array.from({ length: 11 }, (_, i) => { const x = 34 + i * 21.6; const h = 78 * Math.sqrt(Math.max(0, 1 - ((x + 8 - 150) / 136) ** 2)) - ((i * 5) % 3) * 7; return <rect key={i} x={x} y={96 - h} width="17" height={Math.max(h, 0)} /> })}
+      </svg>
+    </span>
+  )
+}
 export function CalendarHighlights() {
   const today = new Date().toISOString().slice(0, 10)
   const ahead = ordered.filter((entry) => entry.date >= today)
-  const entries = (ahead.length ? ahead : ordered).slice(0, 4)
+  const entries = (ahead.length ? ahead : ordered).slice(0, 3)
   return (
-    <Band title="Dates to look forward to" tone="gold" className="home-calendar" action={<Button to="/calendar" look="quiet">{`${year} calendar`}</Button>}>
-      <ul>
-        {entries.map((entry) => (
+    <Band title="What’s coming" tone="gold" className="home-calendar" action={<Button to="/calendar" look="quiet">Full calendar</Button>}>
+      <ul className="cards">
+        {entries.map((entry, i) => (
           <li key={entry.id} data-reveal>
-            <Link to="/calendar">
-              <time dateTime={entry.date}><strong>{Number(entry.date.slice(8))}</strong>{months[Number(entry.date.slice(5, 7)) - 1]}</time>
-              <h3>{entry.title}</h3>
-            </Link>
+            <Card
+              to="/calendar"
+              art={<Poster day={Number(entry.date.slice(8))} month={months[Number(entry.date.slice(5, 7)) - 1]} tone={tones[i]} />}
+              tag={entry.category}
+              title={entry.title}
+              foot={[dateLabel(entry.date), entry.status]}
+            />
           </li>
         ))}
       </ul>

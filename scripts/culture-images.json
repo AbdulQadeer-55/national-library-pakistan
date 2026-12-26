@@ -489,22 +489,6 @@
   },
   {
     "region": "islamabad",
-    "shot": "detail",
-    "source": "https://commons.wikimedia.org/wiki/File:National_Library_of_Pakistan-Front_View.jpg",
-    "credit": "Raiasadmehdi",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "alt": "The National Library of Pakistan on Constitution Avenue",
-    "focus": [
-      0.5,
-      0.22
-    ],
-    "grade": {
-      "colour": 0.98
-    }
-  },
-  {
-    "region": "islamabad",
     "shot": "craft",
     "source": "https://commons.wikimedia.org/wiki/File:Faisal_Masjid_From_Damn_e_koh.jpg",
     "credit": "Abdul Baqi",

@@ -24,7 +24,7 @@ export function AdministrationPage() {
       </PageHead>
       <div className="wings">
         {wings.map(([wing, purpose, extra], i) => (
-          <section key={wing} data-tone={(['white', 'mist', 'gold'] as const)[i]}>
+          <section key={wing} data-tone={(['mist', 'white', 'gold'] as const)[i]}>
             <div className="wrap">
               <div><h2>{wing}</h2><p>{purpose}</p></div>
               <ul>
@@ -67,7 +67,7 @@ export function UnitPage({ slug }: { slug: string }) {
           </div>
         </div>
       </section>
-      <Band tone="mist" title="Contact the section"><OfficeContacts path={'/administration/' + slug} /></Band>
+      <Band title="Contact the section" look="split" tone="mist"><OfficeContacts path={'/administration/' + slug} /></Band>
       {slug === 'computer-section' && <Band className="developer-band"><DeveloperCard /></Band>}
       <nav className="unit-next wrap" aria-label="Other departments">
         <Link to={'/administration/' + previous[1]}><ArrowLeft size={22} aria-hidden="true" /><span><small>Previous</small>{previous[0]}</span></Link>

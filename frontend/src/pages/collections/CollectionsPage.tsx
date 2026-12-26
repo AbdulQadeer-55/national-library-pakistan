@@ -18,7 +18,7 @@ export default function CollectionsPage() {
         title="Half a million ways in"
         here="Collections"
         lead="Books, newspapers, manuscripts, theses and microfilm: the published and handwritten record of Pakistan."
-        aside={<Figure picture={libraryPicture('collections/collection-shelves.webp', 'Rows of books on library shelves')} />}
+        photo={libraryPicture('collections/collection-shelves.webp', 'Rows of books on library shelves')}
       >
         <Button to="/catalogue">Search the catalogue</Button>
       </PageHead>
@@ -34,7 +34,7 @@ export default function CollectionsPage() {
         </ol>
         <p className="small">Figures from the Library’s published resource inventory. These published categories do not add up to the 500,000 total.</p>
       </Band>
-      <Band title="Start somewhere" tone="mist">
+      <Band title="Start somewhere" look="split" tone="mist">
         <Rows
           items={[
             ['Manuscripts', 'Turn the pages of the handwritten tradition and open the full catalogue.', '/manuscripts'],
