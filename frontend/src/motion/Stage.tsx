@@ -34,7 +34,7 @@ export function Rise({
   id,
   className = '',
 }: {
-  as?: 'h1' | 'h2' | 'p'
+  as?: 'h1' | 'h2' | 'h3' | 'p'
   text: string
   id?: string
   className?: string
@@ -46,7 +46,7 @@ export function Rise({
     text.split(' ').flatMap((word, index) => [
       index ? ' ' : '',
       <span className="rise-word" key={index}>
-        <span style={{ transitionDelay: `${index * 70}ms` }}>{word}</span>
+        <span style={{ transitionDelay: `${Math.min(index, 9) * 55}ms` }}>{word}</span>
       </span>,
     ]),
   )

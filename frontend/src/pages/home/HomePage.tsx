@@ -1,225 +1,237 @@
 import { useEffect, useRef, useState } from 'react'
-import type { FormEvent } from 'react'
+import type { CSSProperties, FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Pause, Play } from 'lucide-react'
-import { siteConfig } from '@/config/site'
-import { resources } from '@/data/library'
-import { cultures, culturePath } from '@/data/cultures'
+import OpenStatus from '@/components/contact/OpenStatus'
+import RegionCard, { themeStyle } from '@/components/ui/RegionCard'
+import Carousel from '@/components/ui/Carousel'
+import { Icon } from '@/components/ui/Icon'
+import { Band, Button, Facts, IconGrid } from '@/components/ui/Kit'
+import { Photo } from '@/components/ui/Photo'
+import { catalogueSearch } from '@/config/site'
 import type { CultureShot } from '@/data/cultureImages'
-import CultureCard, { themeStyle } from '@/components/culture/CultureCard'
-import CulturePhoto from '@/components/culture/CulturePhoto'
-import LibraryMapLink from '@/components/contact/LibraryMapLink'
-import AnimatedNumber from '@/motion/AnimatedNumber'
+import { cultures, culturePath } from '@/data/cultures'
+import { folios } from '@/data/folios'
+import { libraryPicture, regionPicture } from '@/data/pictures'
+import type { Picture } from '@/data/pictures'
 import { useMotionPreferences } from '@/motion/preferences'
 import { Rise, useScrollStage } from '@/motion/Stage'
 import { CalendarHighlights } from '@/pages/calendar/CalendarPage'
 import { NewsHighlights } from '@/pages/news/NewsPages'
+import LibraryMap from '@/three/LibraryMap'
+import LibraryModel from '@/three/LibraryModel'
 
-const services = [
-  ['Research and discover', 'Books and scholarly resources in the national collection.', '/collections'],
-  ['For publishers', 'ISBN registration and legal deposit.', '/isbn'],
-  ['Reader services', 'Reading facilities and research assistance.', '/administration/reader-services'],
-  ['Manuscripts', 'The published catalogue of handwritten heritage.', '/manuscripts'],
-  ['Children’s library', 'Books, computers and storytelling for ages 7 to 13.', '/children-library'],
-] as const
-
-// [text] or [text, region, photograph]: a picture set into the sentence.
-const statement: readonly (readonly [string] | readonly [string, string, CultureShot])[] = [
-  ['From'], ['the'], ['Karakoram', 'gilgit-baltistan', 'place'], ['to'], ['the'], ['coast', 'balochistan', 'hero'],
-  ['Pakistan'], ['speaks'], ['in'], ['many'], ['voices.', 'sindh', 'people'],
-  ['We'], ['keep'], ['them'], ['in'], ['print.', 'khyber-pakhtunkhwa', 'craft'],
+const SECONDS = 6
+const dusk = (width: number) => `${import.meta.env.BASE_URL}images/optimized/nlp-dusk-${width}.webp`
+const library: Picture = {
+  id: 'library',
+  src: dusk(2172),
+  srcSet: [800, 1400, 2172].map((width) => `${dusk(width)} ${width}w`).join(', '),
+  thumb: dusk(800),
+  width: 2172,
+  height: 1222,
+  alt: 'The National Library of Pakistan at dusk, its windows lit (illustration)',
+  caption: 'The National Library at dusk',
+}
+const slides: readonly { id: string; name: string; caption: string; path: string; picture?: Picture; style?: CSSProperties }[] = [
+  { id: 'library', name: 'The Library', caption: 'The National Library at dusk (illustration)', path: '/infrastructure', picture: library },
+  ...cultures.map((culture) => {
+    const picture = regionPicture(culture.slug, 'landmark')
+    return { id: culture.slug, name: culture.shortName, caption: picture?.alt ?? culture.name, path: culturePath(culture.slug), picture, style: themeStyle(culture) }
+  }),
 ]
-
-const gallery: readonly (readonly [string, CultureShot, number])[] = [
-  ['punjab', 'craft', -110], ['gilgit-baltistan', 'people', -30], ['sindh', 'craft', -160],
-  ['khyber-pakhtunkhwa', 'people', -70], ['azad-jammu-kashmir', 'craft', -40],
-  ['balochistan', 'craft', -140], ['punjab', 'place', -90],
-]
-const stats = ['Total collections', 'Rare books', 'Manuscripts', 'Ph.D. theses']
-  .map((label) => resources.find(([name]) => name === label))
-  .filter((entry) => entry !== undefined)
 
 function Hero() {
   const { reduced } = useMotionPreferences()
   const [slide, setSlide] = useState(0)
   const [paused, setPaused] = useState(false)
-  // Only the first photograph competes with the initial page load.
-  const [ready, setReady] = useState(1)
+  // Only the first picture competes with the initial page load.
+  const [seen, setSeen] = useState(() => new Set([0]))
   const [query, setQuery] = useState('')
   const running = !paused && !reduced
+  const show = (index: number) => {
+    setSlide(index)
+    setSeen((previous) => new Set(previous).add(index).add((index + 1) % slides.length))
+  }
   useEffect(() => {
     if (!running) return
-    const load = window.setTimeout(() => setReady((n) => Math.max(n, 2)), 1500)
-    const timer = window.setInterval(() => {
-      if (document.hidden) return
-      setSlide((current) => {
-        const next = (current + 1) % cultures.length
-        setReady((n) => Math.max(n, Math.min(next + 2, cultures.length)))
-        return next
-      })
-    }, 4600)
+    const timer = window.setTimeout(() => {
+      if (!document.hidden) show((slide + 1) % slides.length)
+    }, SECONDS * 1000)
+    const preload = window.setTimeout(() => setSeen((previous) => new Set(previous).add((slide + 1) % slides.length)), 2500)
     return () => {
-      window.clearTimeout(load)
-      window.clearInterval(timer)
+      window.clearTimeout(timer)
+      window.clearTimeout(preload)
     }
-  }, [running])
-  const active = cultures[slide]
+  }, [running, slide])
+  const active = slides[slide]
   function search(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!query.trim()) return
-    const url = new URL('/index.php', siteConfig.catalogueUrl)
-    url.searchParams.set('keywords', query.trim())
-    url.searchParams.set('search', 'search')
-    window.location.assign(url.toString())
+    if (query.trim()) window.location.assign(catalogueSearch(query))
   }
   return (
-    <section className="home-hero" aria-labelledby="hero-title" style={themeStyle(active)}>
-      <div className="home-hero-slides" aria-hidden="true">
-        {cultures.map((culture, i) => (
-          <div key={culture.slug} data-active={i === slide}>
-            {i < ready && <CulturePhoto slug={culture.slug} shot="hero" sizes="100vw" eager={i === 0} decorative />}
+    <section className="hero" aria-labelledby="hero-title" data-slide={active.id}>
+      <div className="hero-slides" aria-hidden="true">
+        {slides.map((item, i) => (
+          <div key={item.id} data-active={i === slide}>
+            {seen.has(i) && <Photo picture={item.picture} pattern={item.id} sizes="100vw" eager={i === 0} decorative />}
           </div>
         ))}
       </div>
-      <div className="home-hero-title">
-        <Rise as="h1" id="hero-title" text="Many cultures. One library." />
-        <p>The National Library of Pakistan keeps the written memory of every region.</p>
-      </div>
-      <div className="home-hero-foot">
-        <Link to={culturePath(active.slug)} className="home-hero-region">
-          <strong>{active.name}</strong>
-          <span lang="ur" dir="rtl">{active.urdu}</span>
-        </Link>
-        <section className="home-search" aria-label="Search the catalogue">
+      <div className="wrap hero-body">
+        <Rise as="h1" id="hero-title" text="Pakistan’s memory, open to every reader" />
+        <section className="hero-search" aria-label="Search the catalogue">
           <form onSubmit={search}>
             <label htmlFor="hero-query" className="sr-only">Title, author, ISBN or keyword</label>
-            <input
-              id="hero-query"
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Title, author, ISBN or keyword"
-              required
-            />
-            <button type="submit">
-              <span>Search books</span>
-              <i aria-hidden="true"><ArrowRight size={18} /></i>
-            </button>
+            <Icon name="catalogue" size={30} />
+            <input id="hero-query" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Title, author, ISBN or keyword" required />
+            <button type="submit">Search</button>
           </form>
         </section>
-        {!reduced && (
-          <button type="button" className="home-hero-pause" onClick={() => setPaused(!paused)}>
-            {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
-            {paused ? 'Play slideshow' : 'Pause slideshow'}
-          </button>
-        )}
+      </div>
+      <div className="wrap hero-foot">
+        <p>
+          <Link to={active.path}>{active.caption} <ArrowRight size={17} aria-hidden="true" /></Link>
+          {!reduced && (
+            <button type="button" onClick={() => setPaused(!paused)}>
+              {paused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
+              {paused ? 'Play slideshow' : 'Pause slideshow'}
+            </button>
+          )}
+        </p>
+        <ul className="hero-thumbs">
+          {slides.map((item, i) => (
+            <li key={item.id} style={item.style}>
+              <button type="button" aria-label={`Show ${item.name}`} aria-current={i === slide ? 'true' : undefined} onClick={() => { setPaused(true); show(i) }}>
+                {item.picture && <img src={item.picture.thumb} alt="" width={320} height={200} decoding="async" />}
+                <span>{item.name}</span>
+                <i data-running={running && i === slide} style={{ animationDuration: `${SECONDS}s` }} />
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
 }
 
+// [text] or [text, region, photograph]: a picture set into the sentence.
+const statement: readonly (readonly [string] | readonly [string, string, CultureShot])[] = [
+  ['Every'], ['book'], ['published', 'sindh', 'craft'], ['in'], ['Pakistan'], ['belongs'], ['here,'],
+  ['from'], ['the'], ['Karakoram', 'gilgit-baltistan', 'wide'], ['to'], ['the'], ['coast.', 'balochistan', 'wide'],
+  ['We'], ['keep'], ['a'], ['copy', 'khyber-pakhtunkhwa', 'detail'], ['for'], ['whoever'], ['needs'], ['it'], ['next.'],
+]
+
+const treasures = [
+  ['Manuscripts', '580 handwritten works, listed in a 57-page catalogue.', '/manuscripts', folios[0].picture],
+  ['Rare books', 'Ten thousand early and uncommon printed books.', '/rare-books', libraryPicture('bindings/tie-1600.webp', 'Rare books')],
+  ['Newspapers', '56,000 bound volumes of the country’s daily record.', '/newspapers', libraryPicture('digital-services/book-digitization.webp', 'Newspapers')],
+  ['National bibliography', 'What Pakistan published, edition by edition, from 1947.', '/bibliography', libraryPicture('collections/rare-books-detail.webp', 'National bibliography')],
+  ['The collections', 'Theses, gazettes, microfiche and whole libraries given by scholars.', '/collections', libraryPicture('collections/antique-display.webp', 'The collections')],
+] as const
+
 export default function HomePage() {
   const words = useRef<HTMLElement>(null)
-  const scatter = useRef<HTMLElement>(null)
   useScrollStage(words)
-  useScrollStage(scatter)
   return (
     <div className="home">
       <Hero />
-      <section className="home-statement" ref={words}>
-        <div className="site-container">
+      <section className="statement" ref={words}>
+        <div className="wrap">
           <h2>
             {statement.map(([text, slug, shot], i) => (
               <span data-fill key={i}>
                 {text}{' '}
                 {slug && shot && (
-                  <>
-                    <span className="statement-photo">
-                      <CulturePhoto slug={slug} shot={shot} sizes="220px" decorative />
-                    </span>{' '}
-                  </>
+                  <><span className="statement-photo"><Photo picture={regionPicture(slug, shot)} pattern={slug} sizes="240px" decorative /></span>{' '}</>
                 )}
               </span>
             ))}
           </h2>
         </div>
       </section>
-      <section className="home-cultures" aria-label="Cultures of Pakistan">
-        <div className="site-container culture-grid">
-          {cultures.map((culture) => <CultureCard key={culture.slug} culture={culture} />)}
-        </div>
+
+      <Band title="What brings you here?" className="home-doors" id="library-services">
+        <IconGrid
+          items={[
+            ['Find a book', 'Search the online catalogue.', '/catalogue'],
+            ['Become a member', 'Apply from home.', '/membership'],
+            ['See manuscripts', 'Zoom into the handwritten tradition.', '/manuscripts'],
+            ['Get an ISBN', 'Register and publish.', '/isbn'],
+            ['Bring a child', 'Stories and 3,000 books.', '/children-library'],
+            ['Plan a visit', 'Hours, map and floors.', '/contact'],
+            ['Meet the regions', 'Craft, poetry and places.', '/cultures'],
+            ['Deposit a book', 'Keep one copy for the nation.', '/legal-deposit'],
+          ]}
+        />
+      </Band>
+
+      <Band tone="mist" title="Walk around the Library" className="home-model" intro="Turn the building, step under its arch, or light every window." action={<Button to="/infrastructure">See each floor</Button>}>
+        <LibraryModel />
+      </Band>
+
+      <section className="treasures" data-tone="night">
+        <div className="wrap band-head"><Rise text="Kept for centuries, opened for you" /></div>
+        <Carousel label="Treasures of the Library">
+          {treasures.map(([title, text, path, picture]) => (
+            <Link to={path} key={path} data-tilt data-cursor="Open" className="treasure">
+              <span className="treasure-photo frame" data-frame="jharokha"><Photo picture={picture} sizes="(max-width: 800px) 80vw, 400px" decorative /></span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </Link>
+          ))}
+        </Carousel>
       </section>
+
+      <Band className="home-figures" title="One year at the Library" intro="July 2025 to June 2026.">
+        <Facts items={[['Readers used the reading and research rooms', '270,000+'], ['ISBNs given to Pakistani publications', '7,897'], ['Publishers registered for the first time', '372'], ['Students visited from across Pakistan', '7,000+']]} />
+        <p className="small">Source: <a href="https://heritage.pakistan.gov.pk/SiteImage/Misc/files/YB%202526_compressed.pdf#page=54" target="_blank" rel="noopener noreferrer">National Heritage &amp; Culture Division, Year Book 2025–26, page 54</a>.</p>
+      </Band>
+
+      <Band tone="night" title="Where Pakistan reads" className="home-map" intro="Follow the Indus from the glaciers to the sea, and stop at the libraries on the way.">
+        <LibraryMap />
+        <p className="small">Terrain and rivers only. This is not a political map and draws no boundaries.</p>
+      </Band>
+
+      <section className="regions" aria-labelledby="regions-title">
+        <div className="wrap band-head">
+          <Rise id="regions-title" text="Seven regions, many languages, one shelf" />
+          <Button to="/cultures" look="quiet">Cultures of Pakistan</Button>
+        </div>
+        <Carousel label="Regions of Pakistan">{cultures.map((culture) => <RegionCard key={culture.slug} culture={culture} />)}</Carousel>
+      </section>
+
+      <NewsHighlights />
       <CalendarHighlights />
-      <section className="home-scatter" ref={scatter} aria-labelledby="scatter-title">
-        {gallery.map(([slug, shot, speed], i) => (
-          <div key={i} data-speed={speed} className="scatter-item">
-            <CulturePhoto slug={slug} shot={shot} sizes="(max-width: 700px) 46vw, 30vw" />
-          </div>
-        ))}
-        <div className="scatter-title">
-          <Rise id="scatter-title" text="Heritage by hand" />
-          <Link className="pill-link" to="/cultures">
-            All cultures <ArrowRight aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
-      <section id="library-services" className="home-services">
-        <div className="site-container">
-          <Rise text="Your library, at your service" />
-          <ol>
-            {services.map(([title, text, path], i) => (
-              <li key={path}>
-                <Link to={path} className="service-row">
-                  <i aria-hidden="true">{String(i + 1).padStart(2, '0')}</i>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                  <b aria-hidden="true"><ArrowRight size={22} /></b>
-                </Link>
-              </li>
-            ))}
-          </ol>
-          <dl className="home-stats">
-            {stats.map(([label, value]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd><AnimatedNumber value={value} /></dd>
-              </div>
-            ))}
-          </dl>
-          <p className="home-stats-source">Collection figures from the Library’s published resource statistics.</p>
-        </div>
-      </section>
-      <section className="home-verse" aria-label="A verse on knowledge">
-        <figure className="site-container">
+
+      <section className="verse" aria-label="A verse on knowledge">
+        <figure className="wrap">
           <blockquote>
             <p lang="ar" dir="rtl" className="verse-arabic">رَبِّ زِدْنِي عِلْمًا</p>
             <p lang="ur" dir="rtl" className="verse-urdu">اے میرے رب! میرے علم میں اضافہ فرما۔</p>
             <p>My Lord, increase me in knowledge.</p>
           </blockquote>
-          <figcaption>
-            <a href="https://quran.com/20/114" target="_blank" rel="noopener noreferrer">
-              Surah Taha · 20:114 (excerpt)
-            </a>
-          </figcaption>
+          <figcaption><a href="https://quran.com/20/114" target="_blank" rel="noopener noreferrer">Surah Taha 20:114 (excerpt)</a></figcaption>
         </figure>
       </section>
-      <NewsHighlights />
-      <section className="home-visit">
-        <div className="site-container">
+
+      <section className="visit">
+        <div className="visit-photo" data-reveal="uncover">
+          <Photo picture={regionPicture('islamabad', 'detail') ?? libraryPicture('originals/nlp-facade.webp', 'The National Library of Pakistan, Islamabad')} sizes="100vw" />
+        </div>
+        <div className="wrap">
           <div>
-            <Rise text="Come and read with us" />
-            <p>Constitution Avenue, G-5/3, Islamabad.</p>
-            <div className="culture-links">
-              <Link to="/contact" className="pill-link">
-                Contact &amp; opening hours <ArrowRight aria-hidden="true" />
-              </Link>
-              <LibraryMapLink />
+            <Rise text="Your seat is waiting" />
+            <OpenStatus />
+            <div className="actions">
+              <Button to="/contact">Hours and directions</Button>
+              <Button to="/infrastructure" look="quiet">See inside</Button>
             </div>
           </div>
-          <dl>
-            <div><dt>Monday to Saturday</dt><dd>8 AM – 9 PM</dd></div>
-            <div><dt>Prayer and lunch break</dt><dd>1 – 1:30 PM</dd></div>
-            <div><dt>Friday break</dt><dd>12:30 – 2 PM</dd></div>
+          <dl className="hours">
+            <div><dt>Monday to Saturday</dt><dd>8 AM to 9 PM</dd></div>
+            <div><dt>Daily break</dt><dd>1 to 1:30 PM</dd></div>
+            <div><dt>Friday break</dt><dd>12:30 to 2 PM</dd></div>
             <div><dt>Sunday</dt><dd>Closed</dd></div>
           </dl>
         </div>

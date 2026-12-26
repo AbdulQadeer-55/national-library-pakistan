@@ -22,17 +22,17 @@ test('editorial motion finishes with readable content and accurate, stable stati
   await page.goto('/#/')
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'full')
   const heading = page.getByRole('heading', { level: 1 })
-  await expect(heading).toHaveAccessibleName('Many cultures. One library.')
-  await expect(heading.locator('.rise-word')).toHaveCount(4)
+  await expect(heading).toHaveAccessibleName('Pakistan’s memory, open to every reader')
+  await expect(heading.locator('.rise-word')).toHaveCount(6)
   await expect
     .poll(() =>
       page
-        .locator('.home-hero h1 .rise-word > span')
+        .locator('.hero h1 .rise-word > span')
         .first()
         .evaluate((node) => node.getAnimations().length),
     )
     .toBe(0)
-  const number = page.locator('.home-stats .motion-number').first()
+  const number = page.locator('.home-figures .motion-number').first()
   await number.scrollIntoViewIfNeeded()
   const initialWidth = await number.evaluate(
     (node) => node.getBoundingClientRect().width,
@@ -48,7 +48,7 @@ test('editorial motion finishes with readable content and accurate, stable stati
   )
   expect(
     await page
-      .locator('.home-verse')
+      .locator('.verse')
       .evaluate((node) => node.getAnimations({ subtree: true }).length),
   ).toBe(0)
   expect(
@@ -126,7 +126,7 @@ test('animated calendar keeps month controls, route focus and reduced-motion fal
     .getByRole('link', { name: 'Our history' })
     .click()
   await expect(page.locator('main')).toBeFocused()
-  await expect(page.locator('.heritage-timeline')).toBeVisible()
+  await expect(page.locator('.timeline')).toBeVisible()
 })
 
 test('quiet devices omit image parallax and counters retain their final values', async ({
@@ -143,18 +143,13 @@ test('quiet devices omit image parallax and counters retain their final values',
     'data-motion-quality',
     'quiet',
   )
-  const number = page.locator('.home-stats .motion-number').first()
+  const number = page.locator('.home-figures .motion-number').first()
   await number.scrollIntoViewIfNeeded()
   expect(await number.locator('.motion-number-visual').textContent()).toBe(
     await number.locator('.motion-number-reserve').textContent(),
   )
-  await page.locator('.scatter-item').first().scrollIntoViewIfNeeded()
-  expect(
-    await page
-      .locator('.scatter-item')
-      .first()
-      .evaluate((node) => getComputedStyle(node).transform),
-  ).toBe('none')
+  await page.goto('/#/cultures/punjab')
+  expect(await page.locator('[data-speed]').first().evaluate((node) => node.style.transform)).toBe('')
 })
 
 test('native animation API failure leaves headings, services and institutional content visible', async ({
@@ -167,10 +162,10 @@ test('native animation API failure leaves headings, services and institutional c
   })
   await page.goto('/#/')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-  await expect(page.locator('.service-row').first()).toBeVisible()
+  await expect(page.locator('.home-doors .icon-card').first()).toBeVisible()
   await page.goto('/#/digital-transformation')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-  await expect(page.locator('main')).toContainText('Making knowledge easier to reach.')
+  await expect(page.locator('main')).toContainText('Making knowledge easier to reach')
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,

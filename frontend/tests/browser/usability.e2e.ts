@@ -46,13 +46,13 @@ test('navigation supports keyboard disclosure and focuses the destination', asyn
   if (testInfo.project.name !== 'desktop')
     await page.getByRole('button', { name: 'Menu', exact: true }).click()
   const trigger = page.getByRole('button', {
-    name: 'Research & find',
+    name: 'Collections',
     exact: true,
   })
   await trigger.focus()
   await page.keyboard.press('ArrowDown')
   const catalogue = page
-    .locator('#nav-panel-1')
+    .locator('#nav-panel-0')
     .getByRole('link', { name: 'Online catalogue', exact: true })
   await expect(catalogue).toBeFocused()
   await page.keyboard.press('Escape')
@@ -92,7 +92,7 @@ test('directory and calendar filters give meaningful empty states', async ({
 }) => {
   await page.goto('/#/contact')
   await page.getByRole('searchbox', { name: 'Search offices' }).fill('ISBN')
-  await expect(page.locator('.office-directory .office-card')).toHaveCount(1)
+  await expect(page.locator('.office-directory .office')).toHaveCount(1)
   await page
     .getByRole('searchbox', { name: 'Search offices' })
     .fill('no-office')
@@ -158,8 +158,107 @@ test('missing editorial images keep their layout and accessible description', as
     name: 'Rows of books on library shelves. Image unavailable.',
     exact: true,
   })
-  await fallback.scrollIntoViewIfNeeded()
   await expect(fallback).toBeVisible()
-  const frame = await page.locator('.nlp-photo-frame').first().boundingBox()
-  expect(frame?.height).toBeGreaterThan(100)
+  expect((await fallback.boundingBox())!.height).toBeGreaterThan(100)
+})
+
+test('membership application moves through its steps, sends once and explains failure', async ({ page }) => {
+  let succeed = false
+  let sent: Record<string, string> = {}
+  await page.route('**/api/feedback.php', async (route) => {
+    if (route.request().method() === 'POST') sent = route.request().postDataJSON()
+    await route.fulfill({
+      status: succeed ? 200 : 503,
+      contentType: 'application/json',
+      body: JSON.stringify(route.request().method() === 'GET' ? { csrf: 'local-test' } : { ok: true, reference: 'LOCAL-TEST' }),
+    })
+  })
+  await page.goto('/#/membership')
+  await page.getByRole('button', { name: 'Continue' }).click()
+  await expect(page.getByRole('heading', { name: 'About you' })).toBeVisible()
+  await page.getByLabel('Full name').fill('Test Reader')
+  await page.getByLabel('Email address').fill('reader@example.com')
+  await page.getByLabel('City').fill('Quetta')
+  await page.getByRole('button', { name: 'Continue' }).click()
+  await expect(page.getByRole('heading', { name: 'Your reading' })).toBeFocused()
+  await page.getByLabel('Which describes you best?').selectOption('Student')
+  await page.getByText('Literature', { exact: true }).click()
+  await page.getByRole('button', { name: 'Continue' }).click()
+  await expect(page.locator('.summary')).toContainText('Quetta')
+  await page.getByRole('checkbox').check()
+  await page.getByRole('button', { name: 'Send application' }).click()
+  await expect(page.getByRole('alert')).toContainText('currently unavailable')
+  succeed = true
+  await page.getByRole('button', { name: 'Send application' }).click()
+  await expect(page.getByText('LOCAL-TEST')).toBeVisible()
+  expect(sent.category).toBe('Membership application')
+  expect(sent.message).toContain('Interests: Literature')
+})
+
+test('manuscript viewer zooms, pans and turns pages from the keyboard', async ({ page }) => {
+  await page.goto('/#/manuscripts')
+  const viewer = page.getByRole('region', { name: 'Manuscript viewer' })
+  await viewer.locator('.viewer-stage').focus()
+  await page.keyboard.press('+')
+  await expect(viewer.getByLabel('Zoom level')).toHaveText('160%')
+  await page.keyboard.press('ArrowRight')
+  await expect(viewer.locator('.viewer-leaf img')).toHaveAttribute('style', /translate\(-70px, 0px\)/)
+  await viewer.getByRole('button', { name: 'Next folio' }).click()
+  await expect(viewer.getByRole('heading')).toHaveText('A great hornbill')
+  await expect(viewer.getByLabel('Zoom level')).toHaveText('100%')
+})
+
+test('every page fits the viewport without sideways scrolling', async ({ page }) => {
+  await page.goto('/#/site-directory')
+  await page.locator('.index-list a').first().waitFor()
+  const paths = await page.locator('.index-list a').evaluateAll((links) => links.map((link) => link.getAttribute('href')!))
+  expect(paths.length).toBeGreaterThan(50)
+  test.slow()
+  const wide: string[] = []
+  for (const path of paths) {
+    await page.goto('/' + path)
+    await page.locator(`main[data-path="${path.replace('#', '')}"] h1`).waitFor()
+    if (!(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))) wide.push(path)
+  }
+  expect(wide).toEqual([])
+})
+
+test('carousels move with their buttons and stop at both ends', async ({ page }) => {
+  await page.goto('/#/')
+  const carousel = page.getByRole('group', { name: 'Latest news' })
+  const back = carousel.getByRole('button', { name: 'Previous, Latest news' })
+  const next = carousel.getByRole('button', { name: 'Next, Latest news' })
+  await carousel.scrollIntoViewIfNeeded()
+  await expect(back).toBeDisabled()
+  await next.click()
+  await expect(back).toBeEnabled()
+  await carousel.getByRole('list').evaluate((node) => { node.scrollLeft = node.scrollWidth })
+  await expect(next).toBeDisabled()
+})
+
+test('every news story shows its own photograph', async ({ page }) => {
+  await page.goto('/#/events')
+  await page.locator('.story').first().waitFor()
+  const missing = await page.locator('.story').evaluateAll((stories) => stories.filter((story) => !story.querySelector('img')).map((story) => story.textContent))
+  expect(missing).toEqual([])
+  await page.goto('/#/events/indonesian-corner')
+  await page.getByRole('button', { name: /Show photograph 2/ }).click()
+  await expect(page.locator('.slideshow-caption')).toContainText('signed agreement')
+})
+
+test('the library map works from its list of cities, with or without WebGL', async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+      return type.startsWith('webgl') ? null : Reflect.apply(original, this, [type, ...rest])
+    } as typeof original
+  })
+  await page.goto('/#/library-directory')
+  const map = page.locator('.library-map')
+  await map.scrollIntoViewIfNeeded()
+  await expect(map.locator('.scene')).toHaveAttribute('data-state', 'unavailable')
+  await expect(map.locator('.scene-poster')).toBeVisible()
+  await map.getByRole('list', { name: 'Cities' }).getByRole('button', { name: 'Lahore' }).click()
+  await expect(map.getByRole('heading', { name: 'Punjab Public Library' })).toBeVisible()
+  await expect(map.getByRole('heading', { name: 'Quaid-e-Azam Library' })).toBeVisible()
 })
