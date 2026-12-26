@@ -2,16 +2,9 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { Send, Mail, ShieldCheck } from 'lucide-react'
+import { feedbackCategories } from '@/data/feedback'
 import '@/styles/feedback.css'
-const types = [
-  'General enquiry',
-  'Suggestion',
-  'Complaint',
-  'Accessibility issue',
-  'Technical issue',
-  'Reader services',
-  'ISBN or legal deposit',
-]
+
 export default function FeedbackPage() {
   const [busy, setBusy] = useState(false)
   const [status, setStatus] = useState('')
@@ -111,7 +104,7 @@ export default function FeedbackPage() {
               <option value="" disabled>
                 Select a category
               </option>
-              {types.map((t) => (
+              {feedbackCategories.map((t) => (
                 <option key={t}>{t}</option>
               ))}
             </select>

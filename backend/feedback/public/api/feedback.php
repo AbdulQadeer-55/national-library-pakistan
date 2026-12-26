@@ -25,7 +25,8 @@ if (($data['website']??'')!=='' || ($data['consent']??'')!=='yes') fail(400,'Ple
 $fields=['name'=>[2,100],'email'=>[3,254],'category'=>[3,100],'subject'=>[3,150],'message'=>[10,3000]];
 foreach($fields as $key=>[$min,$max]) { $val=$data[$key]??null; if(!is_string($val)||!preg_match('//u',$val)) fail(400,'Invalid form field.'); $val=trim($val); $n=preg_match_all('/./us',$val); if($n<$min||$n>$max||preg_match('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/',$val)) fail(400,'Check the required fields and length limits.'); if($key!=='message'&&preg_match('/[\r\n]/',$val)) fail(400,'Invalid form field.'); $data[$key]=$val; }
 if (!filter_var($data['email'],FILTER_VALIDATE_EMAIL)) fail(400,'Enter a valid email address.');
-$categories=['General enquiry','Suggestion','Complaint','Accessibility issue','Technical issue','Membership or reader services','ISBN or legal deposit'];
+// Keep in step with frontend/src/data/feedback.ts. The longer reader services name is what older cached pages send.
+$categories=['General enquiry','Suggestion','Complaint','Accessibility issue','Technical issue','Reader services','Membership or reader services','ISBN or legal deposit'];
 if(!in_array($data['category'],$categories,true)) fail(400,'Choose a valid category.');
 if(time()-(int)($_SESSION['last_attempt']??0)<30) fail(429,'Please wait before trying again.');
 $_SESSION['last_attempt']=time();
