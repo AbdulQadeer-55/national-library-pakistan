@@ -60,6 +60,7 @@ describe('public routes', () => {
     }
     const officeIds = new Set(officeContacts.map((office) => office.id))
     for (const office of officeContacts) {
+      expect(office.email ?? '').not.toMatch(/^(postmaster|noreply)@/)
       if (office.path) expect(paths.has(office.path)).toBe(true)
     }
     for (const [path, ids] of Object.entries(pageOfficeIds)) {

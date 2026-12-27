@@ -6,5 +6,6 @@ return [
   'encryption' => 'tls', // tls (STARTTLS) or ssl (implicit TLS).
   'username' => '',
   'password' => '',
-  'from' => '', // Authorized sender address; not a visitor address.
+  'from' => 'noreply@nlp.gov.pk', // Sender. The account above must be allowed to send as it.
+  'to' => 'apstodg@nlp.gov.pk', // Who receives the forms. If you change it, update the privacy page too.
 ];

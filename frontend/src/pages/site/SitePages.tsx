@@ -54,6 +54,8 @@ export function AccessibilityPage() {
           <p>Menus, slideshows, the manuscript viewer and the organogram work from the keyboard. Moving pictures can be paused, and animation stops when your device asks for reduced motion.</p>
           <h2>What is not finished</h2>
           <p>The website has not yet been formally certified against an accessibility standard, and some linked PDFs may be hard to read with a screen reader.</p>
+          <h2>Need help?</h2>
+          <p>If something on this website does not work for you, write to <a href="mailto:support@nlp.gov.pk">support@nlp.gov.pk</a>.</p>
         </div>
         <div className="actions"><Button to="/feedback">Report a problem</Button></div>
       </Band>

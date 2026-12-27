@@ -8,7 +8,7 @@ const keywords: Record<string, string> = {
     'books resources newspapers journals theses holdings statistics',
   '/bibliography': 'publications published editions years archive',
   '/contact':
-    'opening hours time timings telephone phone email address visit directions location map google maps',
+    'opening hours time timings reception security emergency holiday telephone phone email address visit directions location map google maps',
   '/infrastructure': 'building facilities auditorium floor rooms seats visit',
   '/isbn': 'publishers publishing book number registration application forms',
   '/legal-deposit':

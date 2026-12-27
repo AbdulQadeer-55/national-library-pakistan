@@ -48,11 +48,12 @@ if(($state[$ip]['count']??0)>=5||count($state)>=10000&&!isset($state[$ip])) {flo
 $state[$ip]??=['count'=>0,'until'=>$now+3600];$state[$ip]['count']++;
 rewind($fp);ftruncate($fp,0);$written=fwrite($fp,json_encode($state));fflush($fp);flock($fp,LOCK_UN);fclose($fp);
 if($written===false)fail(503,'Feedback is temporarily unavailable.');
+$to=$cfg['to']??'';if(!filter_var($to,FILTER_VALIDATE_EMAIL))$to='apstodg@nlp.gov.pk';
 require $private.'/vendor/autoload.php';
 $ref='NLP-'.strtoupper(bin2hex(random_bytes(6)));
 try {
  $mail=new PHPMailer(true); $mail->isSMTP(); $mail->Host=$cfg['host'];$mail->Port=(int)($cfg['port']??587);$mail->SMTPAuth=true;$mail->Username=$cfg['username'];$mail->Password=$cfg['password'];$mail->SMTPSecure=$cfg['encryption']==='ssl'?PHPMailer::ENCRYPTION_SMTPS:PHPMailer::ENCRYPTION_STARTTLS;$mail->Timeout=15;$mail->CharSet='UTF-8';
- $mail->setFrom($cfg['from'],'NLP website feedback');$mail->addAddress('apstodg@nlp.gov.pk');$mail->addReplyTo($data['email'],$data['name']);$mail->isHTML(false);
+ $mail->setFrom($cfg['from'],'NLP website feedback');$mail->addAddress($to);$mail->addReplyTo($data['email'],$data['name']);$mail->isHTML(false);
  $mail->Subject='[NLP '.$ref.'] '.$data['category'];
  $mail->Body="Reference: $ref\nName: {$data['name']}\nEmail: {$data['email']}\nCategory: {$data['category']}\nSubject: {$data['subject']}\n\n{$data['message']}";
  $mail->send();reply(200,['ok'=>true,'reference'=>$ref]);
