@@ -53,4 +53,5 @@ export const landmarks: readonly Landmark[] = [
 ]
 export const regionLandmarks = landmarks.filter((landmark) => landmark !== library)
 export const landmarkFor = (path: string) => regionLandmarks.find((landmark) => landmark.path === path)
+export const nightUrl = (slug: string) => landmarkUrl(slug + '-night')
 export const landmarkUrl = (slug: string) => `${import.meta.env.BASE_URL}images/landmarks/${slug}.svg`

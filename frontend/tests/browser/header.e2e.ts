@@ -28,6 +28,8 @@ test('both names stand beside the emblem and nothing in the header collides', as
 
 test('the menu steps aside while reading down and returns on the way up or by keyboard', async ({ page }) => {
   await page.goto('/#/isbn')
+  // The page itself must be there: content that arrives later moves the reader.
+  await page.getByRole('heading', { level: 1 }).waitFor()
   const top = () => page.locator('.nav-bar').evaluate((node) => node.getBoundingClientRect().bottom)
   await expect.poll(top).toBeGreaterThan(40)
   await page.evaluate(() => scrollTo({ top: 900, behavior: 'instant' }))
