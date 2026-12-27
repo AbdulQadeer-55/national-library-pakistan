@@ -8,53 +8,88 @@
 .nav-card .landmark { flex: none; width: 44px; margin: -4px 0; }
 
 /* ---- Skyline ---- */
-.skyline { position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; min-height: max(100svh, 620px); color: #fff; --fg: #fff; --lean: 0; background: linear-gradient(#06231a, #0a4a3a 26%, #137a6a 46%, #f0806a 70%, #f9b64e 84%, #ffd98a); }
+.skyline { position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; min-height: max(100svh, 620px); color: #fff; --fg: #fff; --lean: 0; background: var(--night);
+  --far: #7d5a9c; --mid: #4d3f86; --near: #17654f; --snow: #fff; --river: #0f8f96; --wave: #7fe0dc; --stars: .8; --clouds: 0; --moon: 0; --sun: 1; --sun-s: 1; --sun-x: 50%; --sun-y: 13%; --bird: #06231a; }
+.skyline[data-scene='dawn'] { --far: #8f78ad; --mid: #6b6aa3; --near: #2b7a68; --river: #2f8fa6; --wave: #ffd9c2; --stars: .25; --clouds: .55; --sun-x: 27%; --sun-y: 16%; }
+.skyline[data-scene='day'] { --far: #7f9fd0; --mid: #5b82bd; --near: #2c8f5f; --river: #1187a8; --wave: #a9ecf5; --stars: 0; --clouds: .95; --sun-x: 13%; --sun-y: 53%; --sun-s: .56; --bird: #0b2b4a; }
+.skyline[data-scene='night'] { --far: #1f4152; --mid: #17303f; --near: #0b3a2c; --snow: #a9c0c8; --river: #0a4552; --wave: #3f8f97; --stars: 1; --moon: 1; --sun: 0; --sun-y: -30%; --bird: transparent; }
+.skyline-sky { inset: 0; animation: scene-in 1600ms ease both; background: linear-gradient(#06231a, #0a4a3a 26%, #137a6a 46%, #f0806a 70%, #f9b64e 84%, #ffd98a); }
+.skyline-sky[data-sky='dawn'] { background: linear-gradient(#2c4680, #55609f 30%, #94749f 48%, #eb9f98 64%, #ffcf9b 80%, #ffe6b8); }
+.skyline-sky[data-sky='day'] { background: linear-gradient(#0c57a3, #2079c6 34%, #4a9fdf 54%, #a5daf2 78%, #e2f4ee); }
+.skyline-sky[data-sky='night'] { background: linear-gradient(#020f0d, #06261f 38%, #0d4439 68%, #1a5f4e); }
+.skyline-hills path { transition: fill 1600ms; }
+.hill-far { fill: var(--far); } .hill-mid { fill: var(--mid); } .hill-near { fill: var(--near); } .hill-snow { fill: var(--snow); }
+.skyline-moon { left: 80%; bottom: 62%; width: clamp(46px, 5vw, 96px); aspect-ratio: 1; border-radius: 50%; background: #fbf7e2; box-shadow: 0 0 70px 26px rgb(251 247 226 / .22); opacity: var(--moon); translate: 0 calc((1 - var(--moon)) * 60px); transition: opacity 1600ms, translate 1600ms var(--ease); }
+.skyline-cloud { width: clamp(90px, 13vw, 250px); fill: #fff; opacity: var(--clouds); left: 15%; top: 40%; transition: opacity 1600ms; animation: cloud 70s ease-in-out infinite alternate; }
+.skyline-cloud + .skyline-cloud { left: 76%; top: 21%; width: clamp(110px, 16vw, 310px); animation-duration: 90s; }
+.skyline-cloud + .skyline-cloud + .skyline-cloud { left: 87%; top: 41%; width: clamp(60px, 8vw, 150px); animation-duration: 60s; }
+@keyframes cloud { to { transform: translateX(7vw); } }
 .skyline-scenery, .skyline-scenery > * { position: absolute; }
 .skyline-scenery { inset: 0; z-index: -1; }
-.skyline-star { width: 3px; height: 3px; border-radius: 50%; background: #fff; animation: star 3.4s ease-in-out infinite alternate; }
+.skyline-star { width: 3px; height: 3px; border-radius: 50%; background: #fff; scale: var(--stars); transition: scale 1600ms; animation: star 3.4s ease-in-out infinite alternate; }
 @keyframes star { from { opacity: .1; } to { opacity: .95; } }
-.skyline-sun { left: 50%; bottom: 13%; width: clamp(150px, 18vw, 330px); aspect-ratio: 1; border-radius: 50%; translate: -50% 0; background: #ffe9b0; box-shadow: 0 0 0 clamp(18px, 2.6vw, 44px) rgb(255 233 176 / .33), 0 0 0 clamp(42px, 6vw, 100px) rgb(255 233 176 / .17); }
+.skyline-sun { left: var(--sun-x); bottom: var(--sun-y); opacity: var(--sun); transition: left 1600ms var(--ease), bottom 1600ms var(--ease), opacity 1200ms, scale 1600ms var(--ease); width: clamp(150px, 18vw, 330px); aspect-ratio: 1; border-radius: 50%; translate: -50% 0; scale: var(--sun-s); background: #ffe9b0; box-shadow: 0 0 0 clamp(18px, 2.6vw, 44px) rgb(255 233 176 / .33), 0 0 0 clamp(42px, 6vw, 100px) rgb(255 233 176 / .17); }
 .skyline-hills { left: -3%; bottom: 12%; width: 106%; height: 44%; transform: translateX(calc(var(--lean) * -18px)); transition: transform 900ms var(--ease); }
 .skyline-hills.is-near { bottom: 8%; height: 27%; transform: translateX(calc(var(--lean) * -34px)); }
 .skyline-bird { top: 26%; left: -8%; width: 34px; animation: bird 34s linear infinite; }
 .skyline-bird + .skyline-bird { top: 32%; width: 24px; animation-duration: 41s; animation-delay: -14s; }
-.skyline-bird path { fill: none; stroke: #06231a; stroke-width: 3; stroke-linecap: round; transform-origin: 50% 0; animation: flap 700ms ease-in-out infinite alternate; }
+.skyline-bird path { fill: none; stroke: var(--bird); stroke-width: 3; stroke-linecap: round; transform-origin: 50% 0; animation: flap 700ms ease-in-out infinite alternate; }
 @keyframes bird { to { left: 108%; margin-top: -8vh; } }
 @keyframes flap { to { transform: scaleY(.45); } }
-.skyline-body { display: grid; justify-items: center; text-align: center; padding-top: clamp(7rem, 15vh, 10rem); }
-.skyline h1 { max-width: 8em; font-size: clamp(3.3rem, min(11.2vw, 21vh), 12.5rem); line-height: .82; }
+.skyline-body { display: grid; justify-items: center; text-align: center; padding-top: clamp(6.2rem, 11.5vh, 10rem); }
+.skyline h1 { max-width: 8em; font-size: clamp(3.3rem, min(11.2vw, 17vh), 12.5rem); line-height: .82; }
 .skyline-body .hero-search { margin-top: clamp(1.1rem, 3vh, 2rem); }
-.skyline-marks { display: grid; grid-template-columns: repeat(3, 1fr) 1.75fr repeat(4, 1fr); align-items: end; margin-top: auto; padding: 1.5rem 1.2vw 0; transform: translateX(calc(var(--lean) * -8px)); transition: transform 900ms var(--ease); }
+.skyline-marks { display: grid; grid-template-columns: repeat(3, 1fr) 1.9fr repeat(4, 1fr); width: min(100%, 205vh); margin-inline: auto; align-items: end; margin-top: auto; padding: .6rem 1.2vw 0; transform: translateX(calc(var(--lean) * -8px)); transition: transform 900ms var(--ease); }
 .skyline-marks li { position: relative; min-width: 0; margin-inline: -4%; }
 .skyline-marks li:hover, .skyline-marks li:focus-within { z-index: 3; }
-.skyline-marks a { position: relative; display: block; transform-origin: 50% 100%; transition: transform 700ms cubic-bezier(.3, 1.6, .5, 1); }
-.skyline-marks a:is(:hover, :focus-visible) { transform: translateY(-10px) scale(1.12); }
-[data-motion='full'] .skyline-marks .landmark { transform-origin: 50% 100%; animation: rise-up 1.1s cubic-bezier(.3, 1.5, .5, 1) calc(var(--i) * 110ms + 150ms) both; }
+.skyline-marks a { position: relative; display: block; }
+.skyline-marks .landmark { transform-origin: 50% 100%; transition: translate 700ms cubic-bezier(.3, 1.6, .5, 1), scale 700ms cubic-bezier(.3, 1.6, .5, 1); }
+.skyline-marks a:is(:hover, :focus-visible) .landmark { translate: 0 -8px; scale: 1.1; }
+[data-motion='full'] .skyline-marks .landmark { animation: rise-up 1.1s cubic-bezier(.3, 1.5, .5, 1) calc(var(--i) * 110ms + 150ms) both; }
 @keyframes rise-up { from { opacity: 0; transform: translateY(60%) scale(.7); } to { opacity: 1; transform: none; } }
-.skyline-marks span { position: absolute; left: 50%; bottom: calc(100% + 4px); translate: -50% 12px; opacity: 0; white-space: nowrap; padding: .55rem 1.1rem .65rem; border-radius: 12px; background: #fff; color: var(--ink); font-size: .95rem; font-weight: 600; line-height: 1.25; text-align: center; pointer-events: none; transition: opacity 200ms, translate 500ms var(--ease); }
-.skyline-marks li:first-child span { left: 0; translate: 0 12px; }
-.skyline-marks li:last-child span { left: auto; right: 0; translate: 0 12px; }
-.skyline-marks b { display: block; font: 800 1.2rem/1.05 var(--display); font-stretch: 86%; letter-spacing: -.02em; text-transform: uppercase; }
-.skyline-marks a:is(:hover, :focus-visible) span { opacity: 1; translate: -50% 0; }
-.skyline-marks li:is(:first-child, :last-child) a:is(:hover, :focus-visible) span { translate: 0 0; }
-.skyline-river { position: relative; z-index: 1; height: clamp(36px, 4.8vw, 76px); margin-top: -6px; background: #0f8f96; }
+.skyline-marks li[data-library='true'] { margin-inline: 3%; }
+/* A promenade along the river carries the names. It reaches past both edges, because the row leans. */
+.skyline-marks { position: relative; }
+.skyline-marks::after { content: ''; position: absolute; z-index: -1; inset: auto -100vw 0; height: var(--names); background: var(--night); }
+.skyline { --names: clamp(62px, 5vw, 84px); }
+.skyline-marks span { display: grid; align-content: center; height: var(--names); padding-inline: 7%; font-size: clamp(.78rem, .5rem + .42vw, 1.02rem); line-height: 1.2; text-align: center; color: #c9dcc8; transition: color 200ms; }
+.skyline-marks b { font: 800 clamp(.95rem, .5rem + .68vw, 1.4rem)/1.05 var(--display); font-stretch: 84%; letter-spacing: -.015em; color: #fff; transition: color 200ms; }
+.skyline-marks a:is(:hover, :focus-visible) b { color: var(--gold); }
+.skyline-river { position: relative; z-index: 1; height: clamp(36px, 4vw, 64px); background: var(--river); transition: background-color 1600ms; }
 .skyline-river > svg:first-child { position: absolute; inset: 0; width: 200%; height: 100%; animation: river 16s linear infinite; }
-.skyline-river > svg:first-child path { fill: none; stroke: #7fe0dc; stroke-width: 3; opacity: .75; }
+.skyline-river > svg:first-child path { fill: none; stroke: var(--wave); stroke-width: 3; opacity: .75; }
 @keyframes river { to { transform: translateX(-50%); } }
 .skyline-boat { position: absolute; bottom: 12%; left: 100%; width: clamp(48px, 6vw, 96px); animation: sail 44s linear -9s infinite; }
 @keyframes sail { to { left: -12%; } }
 .skyline-pause { position: absolute; z-index: 2; right: var(--gutter); bottom: .3rem; display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding-inline: 1rem; border-radius: 99px; background: rgb(6 35 26 / .82); color: #fff; font-size: .88rem; font-weight: 600; }
+.skyline > .scene-times { top: auto; right: auto; left: var(--gutter); bottom: .3rem; z-index: 2; padding: .15rem; }
+.skyline > .scene-times button { width: 42px; height: 42px; }
+/* Once the night drawing has faded in, the day one leaves. */
+.skyline-marks .landmark { visibility: visible; }
+.skyline[data-scene='night'] .skyline-marks .landmark:not(.is-night) { visibility: hidden; transition: visibility 0s 1600ms; }
+.skyline-marks .is-night { position: absolute; inset: 0 0 auto; }
+[data-motion='full'] .skyline-marks .landmark.is-night { animation: scene-in 1600ms ease both; }
 .skyline-pause:hover { background: var(--night); }
-.skyline[data-still='true'] :is(.skyline-star, .skyline-bird, .skyline-bird path, .skyline-boat, .skyline-river > svg) { animation-play-state: paused; }
+.skyline[data-still='true'] :is(.skyline-star, .skyline-cloud, .skyline-bird, .skyline-bird path, .skyline-boat, .skyline-river > svg) { animation-play-state: paused; }
 @media (max-width: 900px) {
   .skyline h1 { font-size: clamp(3.3rem, 16vw, 7.5rem); }
-  .skyline-marks { grid-template-columns: repeat(3, 34vw) 56vw repeat(4, 34vw); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-snap-type: x proximity; padding-top: 4rem; }
+  .skyline-marks { width: auto; margin-inline: 0; grid-template-columns: repeat(3, 34vw) 56vw repeat(4, 34vw); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-snap-type: x proximity; padding-top: 2rem; }
+  .skyline-marks::after { display: none; }
+  .skyline-marks span { background: var(--night); }
+  .skyline-marks li, .skyline-marks li[data-library='true'] { margin-inline: 0; }
   .skyline-marks li { scroll-snap-align: center; }
   .skyline-river { height: 60px; }
-  .skyline-pause { bottom: 8px; }
+  .skyline-pause, .skyline > .scene-times { bottom: 7px; }
+  .skyline[data-scene='day'] { --sun-x: 20%; --sun-y: 40%; --sun-s: .7; }
+  .skyline-moon { left: 68%; bottom: 46%; }
+  .skyline-cloud { left: 34%; top: 43%; }
+  .skyline-cloud + .skyline-cloud { left: 70%; top: 37%; }
+  .skyline-cloud + .skyline-cloud + .skyline-cloud { display: none; }
   .skyline-hills { left: -90%; width: 200%; height: 36%; }
   .skyline-hills.is-near { height: 25%; }
 }
+
+@media (max-width: 480px) { .skyline-pause { padding: 0; width: 46px; justify-content: center; } .skyline-pause span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 
 /* ---- Journey ---- */
 .journey { background: var(--night); }

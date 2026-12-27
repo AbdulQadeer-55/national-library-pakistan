@@ -18,7 +18,8 @@ White like the Library's building, with the green of the flag and marigold.
 - **Signature:** one drawn landmark for each region and the Library (`src/data/landmarks.ts`). They form the homepage skyline (`Skyline`) and journey (`Journey`), the footer bookshelf (`Bookshelf`) and the loader (`PopUpBook`). Redraw them with `node scripts/generate-landmarks.mjs`; never add a political border.
 - **Event photographs:** a photograph fills a space only when it is at least 1,100 pixels wide. Smaller ones are framed prints (`.print`), shown whole and near their own size.
 - **News:** `useNews()` joins the written stories in `src/data/news.ts` with the live feed from `backend/news/update.php`.
-- **Library scene:** `LibraryScene` shows the building at dawn, day, sunset or night, from the sun over Islamabad (`src/lib/islamabadTime.ts`). Make the pictures again with `scripts/generate-library-scenes.py`. Keep words off the building.
+- **Header:** it hides while the visitor scrolls down and returns on the way up, on focus and on a new page. Marigold belongs to Membership alone there.
+- **Library scene:** `LibraryScene` and the homepage `Skyline` share `useScene()`. The generator writes a `-night` drawing of each landmark. `LibraryScene` shows the building at dawn, day, sunset or night, from the sun over Islamabad (`src/lib/islamabadTime.ts`). Make the pictures again with `scripts/generate-library-scenes.py`. Keep words off the building.
 - **Building pictures:** use `libraryByDay` and `libraryAtDusk` from `src/data/pictures.ts`. They are edited illustrations.
 - **Icons:** `src/components/ui/Icon.tsx`. `iconFor(path)` gives each page its icon.
 - **Regions:** colours in `src/data/cultures.ts`, patterns from `scripts/generate-craft-patterns.py`.

@@ -20,15 +20,16 @@ punjab(){let s='';const a='#E4573D',b='#C23E2C',w='#FFF0DC',v='#F3CDB4';
  s+=dome(150,124,31,w,v)+R(112,124,76,126,a)+R(150,124,38,126,b).replace('/>',' opacity=".4"/>')+cren(112,124,76,7,w,9)+R(112,128,76,4,w)+R(120,138,60,112,w)+R(124,142,52,108,a)+arch(150,46,150,250,w)+arch(150,38,157,250,'#5a1420')+arch(150,18,198,250,lit);
  for(const x of[112,188])s+=R(x-4,112,8,138,w,2)+dome(x,112,6,w,v);return s},
 sindh(){let s='';const a='#D98A45',b='#B7642D',c='#F0B36B',d='#8E3B22';
- s+=C(226,84,34,'#F7B21A').replace('/>',' opacity=".95"/>');
  // palm
  s+=L('M36 250C40 214 34 190 44 156','#7a4526',6)+[[-34,6],[-26,-14],[-6,-24],[18,-20],[32,-4],[30,14]].map(([x,y])=>P(`M44 156Q${44+x*.5} ${156+y-10} ${44+x} ${156+y+8}Q${44+x*.4} ${156+y+4} 44 156Z`,'#1D8A5B')).join('');
+ // The stupa is drawn larger than its first outline, to stand level with its neighbours.
+ s+='<g transform="translate(166 250) scale(1.14 1.2) translate(-166 -250)">';
  s+=P('M64 250V214H86V190H110V168H212V190H238V214H266V250Z',a)+P('M150 168H212V190H238V214H266V250H150Z',b);
  for(const[y,x0,x1]of[[178,112,210],[200,88,236],[208,88,236],[224,66,264],[236,66,264]])s+=L(`M${x0} ${y}H${x1}`,d,1.3);
  for(let y=170,k=0;y<250;y+=8,k++)for(let x=72+(k%2)*9;x<262;x+=18)if((y>214||x>90&&x<234)&&(y>190||x>112&&x<208))s+=L(`M${x} ${y+1}v5`,d,1.1);
  s+=P('M134 250L144 168H168L178 250Z',c);for(let i=0;i<9;i++)s+=L(`M${143-i*1.1} ${174+i*9}h${26+i*2.2}`,d,1.6);
  s+=R(104,160,116,9,c,1)+P('M118 160V120C118 98 134 84 158 82C184 80 206 94 206 118V160Z',a)+P('M158 82C184 80 206 94 206 118V160H166C178 134 176 100 158 82Z',b)+P('M132 92L146 74L158 84L170 70L186 90Z',c);
- for(const y of[108,122,136,150])s+=L(`M118 ${y}H206`,d,1.3);s+=arch(162,20,128,160,d);return s},
+ for(const y of[108,122,136,150])s+=L(`M118 ${y}H206`,d,1.3);s+='<g data-door="">'+arch(162,20,128,160,d)+'</g></g>';return s},
 balochistan(){let s='';const a='#F2791F',b='#C9520F',k='#2B0E08',c='#FFE3C2',g='#1E7A55';
  s+=pine(24,250,120,g,'#155c40')+pine(280,250,104,g,'#155c40');
  s+=R(46,226,208,24,'#B9A08C')+R(46,226,208,5,c);
@@ -72,14 +73,37 @@ islamabad(){let s='';const w='#FFFFFF',v='#BFD0FA',m='#7FA3F2',d='#1648C4',k='#0
 library(){let s='';const w='#FFFDF6',v='#E3E8D8',k='#0B3A29';const X=x=>8+x*.158,Y=y=>250-(548-y)*.36;
  const W=[[188,244],[443,505],[541,608],[825,895],[921,991],[1213,1286],[1317,1388],[1613,1684]];
  s+=R(X(130),Y(206),X(1716)-X(130),250-Y(206),w)+R(X(152),Y(70),X(1724)-X(152),Y(180)-Y(70),w);
- const cx=X(894),rx=584*.158,ry=183*.36;s+=P(`M${cx-rx} 250A${rx} ${ry} 0 0 1 ${cx+rx} 250Z`,k);
- const col=['#F7B21A','#F0614F','#7FA3F2','#C9187F','#fff','#12B5C0','#F2791F'];for(let i=0;i<15;i++){const x=cx-rx+8+i*11.3,t=Math.sqrt(Math.max(0,1-((x+4.5-cx)/rx)**2))*ry-5-(i*5%3)*4;if(t>4)s+=R(x,250-t,9,t,col[i%7])}
+ // Light from the left: a shaded right side, wall panels, and shadows under the roof and canopy.
+ const sh=(x,y,w,h,o)=>R(x,y,w,h,'#5B7F74').replace('/>',` opacity="${o}"/>`);
+ s+=sh(X(1130),Y(70),X(1724)-X(1130),Y(180)-Y(70),.2)+sh(X(1130),Y(206),X(1716)-X(1130),250-Y(206),.2)+sh(X(1500),Y(70),X(1724)-X(1500),Y(180)-Y(70),.16)+sh(X(1500),Y(206),X(1716)-X(1500),250-Y(206),.16);
+ for(const x of[330,680,1100,1460])s+=L(`M${X(x)} ${Y(74)}V${Y(172)}M${X(x)} ${Y(212)}V250`,'#C9D3C2',.9);
+ s+=sh(X(152),Y(70),X(1724)-X(152),3,.3)+sh(X(130),Y(207),X(1716)-X(130),7,.42);
+ const cx=X(894),rx=584*.158,ry=183*.36;s+=P(`M${cx-rx-5} 250A${rx+5} ${ry+5} 0 0 1 ${cx+rx+5} 250Z`,'#C3D0C0')+P(`M${cx-rx} 250A${rx} ${ry} 0 0 1 ${cx+rx} 250Z`,k);
+ s+='<g data-lit="">';const col=['#F7B21A','#F0614F','#7FA3F2','#C9187F','#fff','#12B5C0','#F2791F'];for(let i=0;i<15;i++){const x=cx-rx+8+i*11.3,t=Math.sqrt(Math.max(0,1-((x+4.5-cx)/rx)**2))*ry-5-(i*5%3)*4;if(t>4)s+=R(x,250-t,9,t,col[i%7])}s+='</g>';
  for(const[a,b]of W)s+=R(X(a),Y(112),X(b)-X(a),18,lit)+R(X(a)-1,Y(238),X(b)-X(a),24,lit);
- s+=R(X(22),Y(178),X(1784)-X(22),11,v);for(const[a,b]of W){const c=X((a+b)/2);s+=R(c-10,Y(163),20,16,w,1)+P(`M${c-7} ${Y(209)}a7 9 0 0 1 14 0z`,'#a9bea6')}
+ s+=R(X(22),Y(178),X(1784)-X(22),11,v)+R(X(22),Y(178)+8,X(1784)-X(22),3,'#A9BBAC');for(const[a,b]of W){const c=X((a+b)/2);s+=R(c-10,Y(163),20,16,w,1)+P(`M${c-7} ${Y(209)}a7 9 0 0 1 14 0z`,'#a9bea6')}
  s+=`<text x="150" y="${Y(338)}" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="10.500" fill="${k}">NATIONAL LIBRARY OF PAKISTAN</text>`;return s}};
 
 const names = { punjab: 'punjab', sindh: 'sindh', balochistan: 'balochistan', kp: 'khyber-pakhtunkhwa', gb: 'gilgit-baltistan', ajk: 'azad-jammu-kashmir', islamabad: 'islamabad', library: 'library' }
 const out = new URL('../frontend/public/images/landmarks/', import.meta.url)
 mkdirSync(out, { recursive: true })
-for (const [key, name] of Object.entries(names))
-  writeFileSync(new URL(`${name}.svg`, out), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260">${ART[key]()}</svg>\n`)
+const dim = (hex) => '#' + [[1, .36, 6], [3, .46, 12], [5, .54, 20]].map(([at, share, lift]) => Math.round(parseInt(hex.slice(at, at + 2), 16) * share + lift).toString(16).padStart(2, '0')).join('')
+/** The same drawing after dark: walls take the colour of the night, while lamps, sign and shelves stay bright. */
+function night(art) {
+  return art
+    .replace(/(<g data-door="">.*?fill=")#[0-9a-f]{6}/is, `$1${lit}`)
+    .split(/(<g data-lit="">.*?<\/g>)/s)
+    .map((part) => part.startsWith('<g data-lit') ? part : part
+      .replace(/(<text[^>]*fill=")#[0-9a-f]{6}/gi, '$1#ffe9b0')
+      .replace(/(fill|stroke)="(#[0-9a-f]{6}|#fff)"/gi, (whole, kind, colour) => {
+        const full = colour.length === 4 ? '#ffffff' : colour
+        return [lit.toLowerCase(), '#f7b21a', '#ffe9b0'].includes(full.toLowerCase()) ? whole : `${kind}="${dim(full)}"`
+      }))
+    .join('')
+}
+const save = (name, art) => writeFileSync(new URL(`${name}.svg`, out), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260">${art}</svg>\n`)
+for (const [key, name] of Object.entries(names)) {
+  const art = ART[key]()
+  save(name, art)
+  save(name + '-night', night(art))
+}
