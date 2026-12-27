@@ -2,8 +2,9 @@ import { responsivePhoto } from '@/components/media/responsivePhoto'
 import { cultureImages, shots } from './cultureImages'
 import type { CultureShot } from './cultureImages'
 import { photoCredits } from './photoCredits'
+import type { Scene } from '@/lib/islamabadTime'
 
-const building = (time: 'day' | 'dusk', caption: string): Picture => {
+const building = (time: Scene | 'dusk', caption: string): Picture => {
   const url = (width: number) => `${import.meta.env.BASE_URL}images/optimized/nlp-${time}-${width}.webp`
   return {
     id: 'library-' + time,
@@ -18,6 +19,7 @@ const building = (time: 'day' | 'dusk', caption: string): Picture => {
 }
 /** Edited views of the Library's front, used wherever the building is shown. */
 export const libraryByDay = building('day', 'The National Library of Pakistan (illustration)')
+export const libraryAt = (scene: Scene) => building(scene, 'The National Library of Pakistan (illustration)')
 export const libraryAtDusk = building('dusk', 'The National Library at dusk (illustration)')
 
 /** Everything a slideshow, folio or figure needs to show one photograph. */

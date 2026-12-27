@@ -1,7 +1,7 @@
-import { Cta, PageHead } from '@/components/ui/Kit'
+import { PageHead } from '@/components/ui/Kit'
 import RegionCard from '@/components/ui/RegionCard'
 import { cultures } from '@/data/cultures'
-import { libraryAtDusk } from '@/data/pictures'
+import LibraryScene from '@/components/ui/LibraryScene'
 
 export default function CulturesPage() {
   return (
@@ -10,7 +10,7 @@ export default function CulturesPage() {
       <section className="regions-all">
         <ul className="wrap">{cultures.map((culture) => <li key={culture.slug} data-reveal><RegionCard culture={culture} level={2} /></li>)}</ul>
       </section>
-      <Cta picture={libraryAtDusk} title="Every language has a place here" text="Search the catalogue for books from your region." to="/catalogue" button="Catalogue" />
+      <LibraryScene title="Every language has a place here" text="Search the catalogue for books from your region." to="/catalogue" button="Catalogue" />
     </div>
   )
 }
