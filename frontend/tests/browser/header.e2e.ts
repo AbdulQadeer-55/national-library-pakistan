@@ -42,7 +42,8 @@ test('the menu steps aside while reading down and returns on the way up or by ke
   await expect.poll(top).toBeGreaterThan(40)
 })
 
-test('every landmark is named without pointing at it', async ({ page }) => {
+test('narrow screens name every landmark without pointing at it', async ({ page }) => {
+  await page.setViewportSize({ width: Math.min(page.viewportSize()!.width, 900), height: page.viewportSize()!.height })
   await page.goto('/#/')
   const marks = page.getByRole('list', { name: 'Landmarks of Pakistan' })
   for (const name of ['Mohenjo-daro', 'Ziarat Residency', 'Badshahi Mosque', 'National Library of Pakistan', 'Faisal Mosque', 'Bab-e-Khyber', 'Sharda Peeth', 'Baltit Fort'])
@@ -74,6 +75,7 @@ test('pointing at a landmark raises its name above it', async ({ page }, info) =
   await page.goto('/#/')
   const marks = page.locator('.skyline-marks li')
   await expect(marks).toHaveCount(8)
+  await expect(page.locator('.mark-name').first()).toBeHidden()
   for (const index of [0, 3, 5, 7]) {
     const mark = marks.nth(index)
     await mark.locator('a').hover()

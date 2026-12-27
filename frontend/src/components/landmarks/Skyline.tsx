@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, PointerEvent, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { Pause, Play } from 'lucide-react'
+import { MapPin, Pause, Play } from 'lucide-react'
 import SceneTimes from '@/components/ui/SceneTimes'
 import { landmarks, library, nightUrl } from '@/data/landmarks'
 import { useScene } from '@/lib/useScene'
@@ -57,13 +57,18 @@ export default function Skyline({ children }: { children: ReactNode }) {
       <div className="wrap skyline-body">{children}</div>
       <ul className="skyline-marks" ref={row} aria-label="Landmarks of Pakistan">
         {landmarks.map((landmark, i) => (
-          <li key={landmark.slug} data-library={landmark === library} style={{ '--i': Math.abs(i - 3) } as CSSProperties}>
+          <li key={landmark.slug} data-library={landmark === library} style={{ ...landmark.style, '--i': Math.abs(i - 3) } as CSSProperties}>
             <Link to={landmark.path}>
               <LandmarkArt slug={landmark.slug} />
               {scene === 'night' && <img className="landmark is-night" src={nightUrl(landmark.slug)} alt="" width={300} height={260} draggable={false} />}
               <span className="mark-name"><b>{landmark.short}</b>{landmark === library ? 'Islamabad' : landmark.name}</span>
               {/* The card that rises over a chosen landmark repeats its name, so it is only for the eye. */}
-              <span className="mark-card" aria-hidden="true"><b>{landmark.name}</b>{landmark.place}</span>
+              <span className="mark-card" aria-hidden="true">
+                <i />
+                <span lang="ur" dir="rtl">{landmark.urdu}</span>
+                <b>{landmark.name}</b>
+                <span><MapPin size={16} />{landmark.place}</span>
+              </span>
             </Link>
           </li>
         ))}
