@@ -1,12 +1,14 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Sparkle, Star } from 'lucide-react'
+import LandmarkArt from '@/components/landmarks/LandmarkArt'
 import { Button, Cta, PhotoBand, Trail } from '@/components/ui/Kit'
 import { Photo } from '@/components/ui/Photo'
 import { themeStyle } from '@/components/ui/RegionCard'
 import Slideshow from '@/components/ui/Slideshow'
 import { catalogueSearch } from '@/config/site'
 import { cultures, culturePath } from '@/data/cultures'
+import { landmarkFor } from '@/data/landmarks'
 import type { Culture } from '@/data/cultures'
 import { regionPicture, regionPictures } from '@/data/pictures'
 import { Rise, useScrollStage } from '@/motion/Stage'
@@ -15,7 +17,8 @@ export default function CulturePage({ culture }: { culture: Culture }) {
   const words = useRef<HTMLElement>(null)
   useScrollStage(words)
   const next = cultures[(cultures.indexOf(culture) + 1) % cultures.length]
-  const landmark = regionPicture(culture.slug, 'landmark')
+  const photo = regionPicture(culture.slug, 'landmark')
+  const landmark = landmarkFor(culturePath(culture.slug))
   const people = regionPicture(culture.slug, 'people') ?? regionPicture(culture.slug, 'craft')
   const wide = regionPicture(culture.slug, 'wide')
   return (
@@ -25,9 +28,10 @@ export default function CulturePage({ culture }: { culture: Culture }) {
           <Trail crumbs={[['Cultures', '/cultures']]} here={culture.name} />
           <Rise as="h1" text={culture.name} />
           <p className="lead">{culture.summary}</p>
+          <figure className="culture-landmark"><LandmarkArt slug={culture.slug} /><figcaption>{landmark?.place}</figcaption></figure>
         </div>
       </section>
-      {landmark && <PhotoBand picture={landmark} eager />}
+      {photo && <PhotoBand picture={photo} eager />}
 
       <section className="culture-overview" data-tab="Overview" tabIndex={-1} ref={words}>
         <div className="wrap">

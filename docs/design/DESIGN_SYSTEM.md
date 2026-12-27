@@ -15,7 +15,7 @@ White like the Library's building, with the green of the flag and marigold.
 - **Page order:** a dark title page (`PageHead`), a full-width photograph (`PhotoBand`), then `Band`s. A band is plain with a ruled heading, `split` with a heading that stays in view, or a rounded `panel`. Pages end with `Cta` where one action matters.
 - **Lists:** `Rows`, `Steps`, `Faq`, `Checks`, `Facts` and `Card`, all in `src/components/ui/Kit.tsx`.
 - **Floating bar:** any band with a `tab` appears in `PageBar`.
-- **Signature:** the Library's own front, in the loader (`LibraryMark`) and as a line of light in the footer (`LibraryNeon`).
+- **Signature:** one drawn landmark for each region and the Library (`src/data/landmarks.ts`). They form the homepage skyline (`Skyline`) and journey (`Journey`), the footer bookshelf (`Bookshelf`) and the loader (`PopUpBook`). Redraw them with `node scripts/generate-landmarks.mjs`; never add a political border.
 - **Building pictures:** use `libraryByDay` and `libraryAtDusk` from `src/data/pictures.ts`. They are edited illustrations.
 - **Icons:** `src/components/ui/Icon.tsx`. `iconFor(path)` gives each page its icon.
 - **Regions:** colours in `src/data/cultures.ts`, patterns from `scripts/generate-craft-patterns.py`.

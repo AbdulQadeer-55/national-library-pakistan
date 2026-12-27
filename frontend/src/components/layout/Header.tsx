@@ -5,6 +5,7 @@ import {
   ArrowRight,
 } from 'lucide-react'
 import { navigation } from '@/data/navigation'
+import LandmarkArt from '@/components/landmarks/LandmarkArt'
 import { Icon } from '@/components/ui/Icon'
 import { searchPages } from '@/data/search'
 import { cultures, culturePath } from '@/data/cultures'
@@ -240,7 +241,7 @@ export default function Header() {
                         aria-current={location.pathname === path ? 'page' : undefined}
                         onClick={reset}
                       >
-                        {index > 0 && <i aria-hidden="true">{String(index).padStart(2, '0')}</i>}
+                        {index > 0 && (culture ? <LandmarkArt slug={culture.slug} lazy /> : <i aria-hidden="true">{String(index).padStart(2, '0')}</i>)}
                         <span className="nav-label">{label}</span>
                         {culture && <span className="nav-urdu" lang="ur" dir="rtl" aria-hidden="true">{culture.urdu}</span>}
                         {index === 0 && <b aria-hidden="true"><ArrowRight size={17} /></b>}
