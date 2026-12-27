@@ -4,10 +4,11 @@ import { ArrowRight } from 'lucide-react'
 import Journey from '@/components/landmarks/Journey'
 import Skyline from '@/components/landmarks/Skyline'
 import { Icon } from '@/components/ui/Icon'
-import { Band, Button, Card, Cta, Facts, IconGrid } from '@/components/ui/Kit'
+import { Band, Button, Card, Facts, IconGrid } from '@/components/ui/Kit'
+import LibraryScene from '@/components/ui/LibraryScene'
 import { catalogueSearch } from '@/config/site'
 import { folios } from '@/data/folios'
-import { libraryAtDusk, libraryPicture } from '@/data/pictures'
+import { libraryPicture } from '@/data/pictures'
 import { Rise } from '@/motion/Stage'
 import { CalendarHighlights } from '@/pages/calendar/CalendarPage'
 import { EventPrints, ImportantNotice, NewsHighlights } from '@/pages/news/NewsPages'
@@ -80,7 +81,7 @@ export default function HomePage() {
           <figcaption><a href="https://quran.com/20/114" target="_blank" rel="noopener noreferrer">Surah Taha 20:114 (excerpt)</a></figcaption>
         </figure>
       </section>
-      <Cta picture={libraryAtDusk} title="Ready to take a seat?" text={<>Monday to Saturday, 8 AM to 9 PM.<br />Constitution Avenue, G-5/3, Islamabad.</>} to="/contact" button="Plan your visit" />
+      <LibraryScene title="Ready to take a seat?" to="/contact" button="Plan your visit" />
     </div>
   )
 }

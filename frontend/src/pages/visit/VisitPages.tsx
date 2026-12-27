@@ -1,11 +1,12 @@
 import { ArrowUpRight } from 'lucide-react'
-import { Band, Button, Cta, Facts, Faq, Notice, PageHead, Rows, TextLink, officialSite } from '@/components/ui/Kit'
+import { Band, Button, Facts, Faq, Notice, PageHead, Rows, TextLink, officialSite } from '@/components/ui/Kit'
 import { Photo } from '@/components/ui/Photo'
 import { OfficeDirectory } from '@/components/contact/OfficeContacts'
 import OpenStatus from '@/components/contact/OpenStatus'
 import { libraryPlaces } from '@/data/libraries'
 import SocialLinks from '@/components/contact/SocialLinks'
 import { siteConfig } from '@/config/site'
+import LibraryScene from '@/components/ui/LibraryScene'
 import { libraryAtDusk, libraryByDay, libraryPicture } from '@/data/pictures'
 
 export function ContactPage() {
@@ -45,7 +46,7 @@ export function ContactPage() {
           ]}
         />
       </Band>
-      <Cta picture={libraryAtDusk} title="Bring your curiosity" text="Send your membership application before you come." to="/membership" button="Membership" />
+      <LibraryScene title="Bring your curiosity" text="Send your membership application before you come." to="/membership" button="Membership" />
     </div>
   )
 }
