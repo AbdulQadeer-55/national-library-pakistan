@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the website and arrange it as Plesk needs it, in release/.
 #   release/httpdocs              public files, including api/feedback.php
-#   release/nlp-feedback-private  mail settings and library; never public
+#   release/nlp-feedback-private  mail settings, mail library and news updater; never public
 set -euo pipefail
 cd "$(dirname "$0")/.."
 (cd frontend && npm run build)
@@ -16,6 +16,9 @@ cp backend/feedback/public/api/feedback.php release/httpdocs/api/
 
 cp backend/feedback/composer.json release/nlp-feedback-private/
 cp backend/feedback/config.example.php release/nlp-feedback-private/config.php
+mkdir -p release/nlp-feedback-private/news
+cp backend/news/update.php release/nlp-feedback-private/news/
+cp backend/news/config.example.php release/nlp-feedback-private/news/config.php
 if command -v composer >/dev/null; then
   composer install --working-dir=release/nlp-feedback-private --no-dev --no-interaction --optimize-autoloader
 else

@@ -196,7 +196,7 @@ export function Card({
   pattern?: string
   art?: ReactNode
   tag?: string
-  title: string
+  title: ReactNode
   text?: ReactNode
   foot?: readonly [string, string]
   cursor?: string

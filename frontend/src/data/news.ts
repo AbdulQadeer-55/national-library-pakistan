@@ -1,8 +1,10 @@
+import photoSizes from './eventPhotoSizes.json'
+import type { Picture } from './pictures'
 import { socialLinks } from './socialLinks'
 export const facebookPage = socialLinks[0].url
-export const categories = ['Education','Institutional development','International cooperation','Official visits','Inclusion','Literary heritage','National days'] as const
+export const categories = ['Announcements','Heritage and culture','Education','Institutional development','International cooperation','Official visits','Inclusion','Literary heritage','National days'] as const
 export type NewsCategory = typeof categories[number]
-export type NewsItem = {slug:string; date:string; dateLabel:string; category:NewsCategory; title:string; summary:string; body:string[]; source:string; sourceLabel:string; photo?:{file:string; alt:string; credit:string; url?:string; more?:readonly (readonly [file:string, alt:string])[]}}
+export type NewsItem = {/** Photographs from the live feed, used in place of `photo`. */ pictures?:readonly Picture[]; important?:boolean; urdu?:boolean; slug:string; date:string; dateLabel:string; category:NewsCategory; title:string; summary:string; body:string[]; source:string; sourceLabel:string; photo?:{file:string; alt:string; credit:string; url?:string; more?:readonly (readonly [file:string, alt:string])[]}}
 const yearbook = 'https://heritage.pakistan.gov.pk/SiteImage/Misc/files/YB%202526_compressed.pdf'
 const stories: NewsItem[] = [
  {slug:'library-services-review',date:'2026-11-11',dateLabel:'11 November 2026',category:'Institutional development',title:'Library facilities and digital membership progress reviewed',summary:'A parliamentary committee reviewed improvements to library facilities and the initial digital membership interface.',body:['At its meeting on 11 November 2026, the National Assembly Standing Committee on National Heritage and Culture Division reviewed progress on its recommendations for the National Library of Pakistan.','The committee was informed of improvements to cleanliness and the installation of water coolers, lockers and CCTV cameras. It also received an update on the initial digital membership interface and the voluntary CSS guidance initiative.','The committee requested a further report on the condition of the library elevators. These updates describe reported progress, rather than a public launch of online membership.'],source:'https://www.na.gov.pk/en/pressrelease_detail.php?id=8178',sourceLabel:'National Assembly of Pakistan'},
@@ -21,3 +23,16 @@ const stories: NewsItem[] = [
  {slug:'jordan-ambassador-visit',date:'2025-07-17',dateLabel:'17 July 2025',category:'International cooperation',title:'The Ambassador of Jordan visits',summary:'An introduction to the Library’s services and its care for literary heritage.',body:['The Ambassador of the Hashemite Kingdom of Jordan visited the National Library of Pakistan on 17 July 2025.','The Ambassador was briefed on the Library’s services, initiatives and role in preserving and promoting literary heritage.'],source:yearbook+'#page=55',sourceLabel:'NH&C Division, Year Book 2025–26, p. 55',photo:{file:'jordan-visit.webp',alt:'The Ambassador of Jordan receives a book from the Director General',credit:'NH&C Division, Year Book 2025–26'}}
 ]
 export const news: readonly NewsItem[] = [...stories].sort((a, b) => b.date.localeCompare(a.date))
+
+const availablePhotos = import.meta.glob<string>('/public/images/events/*.webp', { eager: true, query: '?url', import: 'default' })
+/** Every published photograph of an event, in the shape a slideshow needs. */
+export function eventPictures(item: NewsItem): readonly Picture[] {
+  if (item.pictures?.length) return item.pictures
+  const { photo } = item
+  if (!photo) return []
+  return [[photo.file, photo.alt] as const, ...(photo.more ?? [])].flatMap(([file, alt]) => {
+    const src = availablePhotos['/public/images/events/' + file]
+    const [width, height] = photoSizes[file as keyof typeof photoSizes] ?? [960, 540]
+    return src ? [{ id: file, src, thumb: src, width, height, alt, caption: alt, credit: photo.credit, source: photo.url ?? item.source, license: 'official photograph' }] : []
+  })
+}

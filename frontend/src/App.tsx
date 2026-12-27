@@ -7,7 +7,6 @@ import PopUpBook from '@/components/ui/PopUpBook'
 import PageBar from '@/components/ui/PageBar'
 import { cultures, culturePath } from '@/data/cultures'
 import { pageLinks } from '@/data/navigation'
-import { news } from '@/data/news'
 import { sections } from '@/data/sections'
 import Cursor from '@/motion/Cursor'
 import { Curtain, useCurtain } from '@/motion/Curtain'
@@ -77,16 +76,11 @@ function SiteApp() {
   const previousPath = useRef(pathname)
   useMotionSystem(pathname)
   useEffect(() => {
-    const article = pathname.startsWith('/events/')
-      ? news.find((item) => pathname === '/events/' + item.slug)
-      : undefined
-    const title =
-      pathname === '/'
-        ? 'Home'
-        : article?.title ||
-          pageLinks.find(([, path]) => path === pathname)?.[0] ||
-          'Page not found'
-    document.title = title + ' | National Library of Pakistan'
+    // A story names its own page, because it may still be on its way.
+    if (!pathname.startsWith('/events/')) {
+      const title = pathname === '/' ? 'Home' : pageLinks.find(([, path]) => path === pathname)?.[0] || 'Page not found'
+      document.title = title + ' | National Library of Pakistan'
+    }
     if (previousPath.current !== pathname) {
       document.getElementById('main-content')?.focus({ preventScroll: true })
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' })

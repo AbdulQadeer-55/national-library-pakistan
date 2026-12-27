@@ -68,7 +68,7 @@ export default function Slideshow({
         onPointerCancel={() => { start.current = null }}
       >
         {pictures.map((picture, i) => (
-          <div key={picture.id} data-active={i === index} aria-hidden={i !== index}>
+          <div key={picture.id} data-small={picture.width < 1100} data-active={i === index} aria-hidden={i !== index}>
             {seen.has(i) && <Photo picture={picture} sizes="(max-width: 1100px) 100vw, 1100px" />}
           </div>
         ))}
