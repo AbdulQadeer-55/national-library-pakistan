@@ -1,19 +1,21 @@
 export type OfficeContact = { id:string; title:string; email?:string; phone?:string; path?:string; note?:string; /** The post that holds this address, in the organogram. */ post?:string }
 const domain = '@nlp.gov.pk'
+/** The main public number. It is also answered on holidays, in emergencies and when the Library is closed. */
+export const reception = '9213928'
 // postmaster@ and noreply@ are for the mail system, so they are not published.
 export const officeContacts: readonly OfficeContact[] = [
- {id:'info',title:'General enquiries',email:'info'+domain,phone:'9202549'},
+ {id:'info',title:'General enquiries',email:'info'+domain,phone:reception},
  {id:'feedback',title:'Feedback and suggestions',email:'feedback'+domain,path:'/feedback'},
  {id:'support',title:'Help with this website',email:'support'+domain,path:'/accessibility'},
  {id:'dg',post:'director-general',title:'Director General',email:'directorgeneral'+domain,phone:'9202549',path:'/dg-office'},
  {id:'aps',title:'APS to Director General (Feedback & Complaints)',email:'apstodg'+domain,path:'/feedback'},
  {id:'tech',post:'technical-services',title:'Director (Technical)',email:'director.tech'+domain,phone:'9217414',path:'/administration/director-technical'},
- {id:'hrdc',post:'hrdc',title:'Director (HRDC)',email:'director.hrdc'+domain},
+ {id:'hrdc',post:'hrdc',title:'Director (HRDC)',email:'director.hrdc'+domain,phone:'9207456'},
  {id:'ddlib',post:'deputy-director',title:'Deputy Director (Library)',email:'dd.lib'+domain,phone:'9217414'},
  {id:'finance',post:'deputy-director-finance',title:'Deputy Director (Accounts & Finance)',email:'dd.f&a'+domain,phone:'9207447',path:'/administration/cash-accounts'},
- {id:'security',post:'security-officer',title:'Security Officer',email:'securityofficer'+domain,phone:'9213928'},
+ {id:'security',post:'security-officer',title:'Reception / Security Office',email:'securityofficer'+domain,phone:reception},
  {id:'admin',post:'establishment',title:'Assistant Director (Administration)',email:'ad.admin'+domain,phone:'9206436',path:'/administration/administration-section'},
- {id:'isbn',post:'isbn-training',title:'Assistant Director (ISBN)',email:'ad.isbn'+domain,phone:'9207456',path:'/isbn',note:'Published ISBN/HRDC telephone line'},
+ {id:'isbn',post:'isbn-training',title:'Assistant Director (ISBN)',email:'ad.isbn'+domain,phone:'9207456',path:'/isbn'},
  {id:'hrs',title:'Assistant Director (HRS)',email:'ad.hrs'+domain,note:'Office abbreviation retained pending confirmation.'},
  {id:'acq',post:'collection-development',title:'Assistant Director (Acquisition)',email:'ad.acq'+domain,phone:'9225422',path:'/administration/collection-development'},
  {id:'serial',post:'serial-section',title:'Assistant Director (Serial)',email:'ad.serial'+domain,phone:'9225423',path:'/administration/serial-division'},

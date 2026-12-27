@@ -51,6 +51,7 @@ test('the full chart and post list print whatever is selected', async ({ page })
 
 test('every office address can be found and written to', async ({ page }) => {
   await page.goto('/#/contact')
+  await expect(page.getByRole('region', { name: 'Main public number' }).getByRole('link', { name: '+92 51 9213928' })).toHaveAttribute('href', 'tel:+92519213928')
   await page.getByLabel('Search offices').fill('accounts')
   await expect(page.getByRole('link', { name: 'ad.a&f@nlp.gov.pk' })).toHaveAttribute('href', 'mailto:ad.a%26f@nlp.gov.pk')
   await page.getByLabel('Search offices').fill('store')

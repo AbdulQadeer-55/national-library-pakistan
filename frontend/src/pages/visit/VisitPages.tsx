@@ -1,8 +1,9 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Phone } from 'lucide-react'
 import { Band, Button, Facts, Faq, Notice, PageHead, Rows, TextLink, officialSite } from '@/components/ui/Kit'
 import { Photo } from '@/components/ui/Photo'
 import { OfficeDirectory } from '@/components/contact/OfficeContacts'
 import OpenStatus from '@/components/contact/OpenStatus'
+import { reception } from '@/data/officeContacts'
 import { libraryPlaces } from '@/data/libraries'
 import SocialLinks from '@/components/contact/SocialLinks'
 import { siteConfig } from '@/config/site'
@@ -29,6 +30,15 @@ export function ContactPage() {
             <Photo picture={libraryByDay} sizes="(max-width: 900px) 100vw, 55vw" />
             <span>Open in Google Maps <ArrowUpRight size={18} aria-hidden="true" /></span>
           </a>
+        </div>
+      </section>
+      <section className="main-line" data-tone="gold" aria-labelledby="main-line-title">
+        <div className="wrap">
+          <div>
+            <h2 id="main-line-title">Main public number</h2>
+            <p>Reception and Security Office, for general enquiries. Also for help during holidays, emergencies and Library closures.</p>
+          </div>
+          <a href={'tel:+9251' + reception}><Phone aria-hidden="true" />+92 51 {reception}</a>
         </div>
       </section>
       <Band title="Find the right office"><OfficeDirectory /></Band>
