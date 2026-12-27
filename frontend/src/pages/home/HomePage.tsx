@@ -4,11 +4,14 @@ import { ArrowRight } from 'lucide-react'
 import Journey from '@/components/landmarks/Journey'
 import Skyline from '@/components/landmarks/Skyline'
 import { Icon } from '@/components/ui/Icon'
-import { Band, Button, Card, Facts, IconGrid } from '@/components/ui/Kit'
+import { Band, Button, Facts, Go, IconGrid } from '@/components/ui/Kit'
+import { Photo } from '@/components/ui/Photo'
 import LibraryScene from '@/components/ui/LibraryScene'
 import { catalogueSearch } from '@/config/site'
 import { folios } from '@/data/folios'
 import { libraryPicture } from '@/data/pictures'
+import type { Picture } from '@/data/pictures'
+import AnimatedNumber from '@/motion/AnimatedNumber'
 import { Rise } from '@/motion/Stage'
 import { CalendarHighlights } from '@/pages/calendar/CalendarPage'
 import { EventPrints, ImportantNotice, NewsHighlights } from '@/pages/news/NewsPages'
@@ -34,24 +37,51 @@ function Hero() {
   )
 }
 
-const doors = [
-  ['Manuscripts', '/manuscripts', folios[0].picture],
-  ['Rare books', '/rare-books', libraryPicture('collections/antique-display.webp', 'Rare books')],
-  ['Newspapers', '/newspapers', libraryPicture('digital-services/book-digitization.webp', 'Newspapers')],
-  ['Children', '/children-library', libraryPicture('facilities/young-readers.webp', 'Children’s library')],
-] as const
+type Treasure = { figure: string; title: string; text: string; action: string; to: string; picture?: Picture; note?: string }
+/** Figures from the Library's published resource inventory (src/data/library.ts). */
+const treasures: readonly Treasure[] = [
+  { figure: '580', title: 'Manuscripts', text: 'Handwritten in Urdu, Arabic and Persian. Look closely at the art of the page.', action: 'Open the viewer', to: '/manuscripts', picture: folios[0].picture, note: 'Shown as an example: calligraphy by Mir Ali Heravi, The Metropolitan Museum of Art.' },
+  { figure: '10,000', title: 'Rare books', text: 'Old, scarce and special editions.', action: 'See the collection', to: '/rare-books', picture: libraryPicture('collections/antique-display.webp', 'Rare books') },
+  { figure: '56,000', title: 'Newspaper volumes', text: 'The nation’s mornings, bound and in order. 380 titles still arrive.', action: 'Find a newspaper', to: '/newspapers', picture: libraryPicture('digital-services/book-digitization.webp', 'Newspapers') },
+  { figure: '7 to 13', title: 'Children’s library', text: 'For readers of these ages: their own books, room and membership.', action: 'Bring your child', to: '/children-library', picture: libraryPicture('facilities/young-readers.webp', 'Children’s library') },
+  { figure: '6,000', title: 'PhD theses', text: 'Doctoral research, ready for the next scholar.', action: 'Search the catalogue', to: '/catalogue' },
+  { figure: '1947', title: 'National bibliography', text: 'A yearly record of what Pakistan published, from its first year.', action: 'Browse by year', to: '/bibliography' },
+]
+function Treasures() {
+  return (
+    <section className="treasures" aria-labelledby="treasures-title">
+      <div className="wrap treasures-head">
+        <Rise id="treasures-title" text="Half a million reasons to come in" />
+        <p>From handwritten pages to this morning’s newspaper, the Library keeps what Pakistan writes. Come and read it.</p>
+      </div>
+      <ul className="wrap">
+        {treasures.map(({ figure, title, text, action, to, picture, note }) => (
+          <li key={to} data-reveal>
+            <Go to={to} className="treasure" cursor="Open">
+              {picture && <Photo picture={picture} sizes="(max-width: 900px) 92vw, 40vw" decorative />}
+              <span className="treasure-words">
+                {/* A year is a date, so it does not count up. */}
+                <b>{figure === '1947' ? figure : <AnimatedNumber value={figure} />}</b>
+                <h3>{title}</h3>
+                <span>{text}</span>
+                <i>{action}<ArrowRight size={19} aria-hidden="true" /></i>
+                {note && <small>{note}</small>}
+              </span>
+            </Go>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 export default function HomePage() {
   return (
     <div className="home">
       <Hero />
       <ImportantNotice />
       <Journey />
-      <section className="doors" aria-labelledby="doors-title">
-        <div className="wrap"><Rise id="doors-title" text="Kept for centuries, opened for you" /></div>
-        <ul className="wrap">
-          {doors.map(([title, path, picture]) => <li key={path} data-reveal><Card to={path} picture={picture} title={title} sizes="(max-width: 900px) 46vw, 24vw" /></li>)}
-        </ul>
-      </section>
+      <Treasures />
       <NewsHighlights />
       <EventPrints />
       <CalendarHighlights />

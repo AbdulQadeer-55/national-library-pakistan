@@ -274,3 +274,13 @@ test('news filters and pages keep every story reachable', async ({ page }) => {
   await page.getByRole('button', { name: 'Education', exact: true }).click()
   await expect(page.locator('.story')).toHaveCount(1)
 })
+
+test('the homepage collections show their figures and lead to their pages', async ({ page }) => {
+  await page.goto('/#/')
+  const treasures = page.getByRole('region', { name: 'Half a million reasons to come in' })
+  await expect(treasures.getByRole('link')).toHaveCount(6)
+  for (const [figure, path] of [['580', '/manuscripts'], ['10,000', '/rare-books'], ['56,000', '/newspapers'], ['7 to 13', '/children-library'], ['6,000', '/catalogue'], ['1947', '/bibliography']])
+    await expect(treasures.locator(`a[href="#${path}"]`)).toContainText(figure)
+  await treasures.locator('a[href="#/bibliography"]').click()
+  await expect(page.locator('main')).toHaveAttribute('data-path', '/bibliography')
+})

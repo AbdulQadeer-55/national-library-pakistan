@@ -9,13 +9,45 @@
 .hero-search button:hover i { transform: rotate(-45deg); }
 @media (max-width: 600px) { .hero-search button span, .hero-search .icon { display: none; } .hero-search button { padding: 0; } .hero-search button i { width: 46px; height: 46px; } }
 
-.doors { padding-block: clamp(4rem, 8vw, 8rem); background: var(--night); color: #f4f7ee; --fg: #f4f7ee; }
-.doors h2 { max-width: 9em; margin-bottom: clamp(1.8rem, 3.4vw, 3.4rem); font-size: clamp(2.3rem, 1rem + 4.6vw, 6rem); }
-.doors ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.9rem, 1.3vw, 1.5rem); }
-.doors .card { --hover: #dbe6d3; }
-.doors .card h3 { margin-block: 1rem .7rem; font-size: clamp(1.35rem, .9rem + 1.4vw, 2.3rem); }
-@media (max-width: 900px) { .doors h2 { max-width: 9em; margin-bottom: clamp(1.8rem, 3.4vw, 3.4rem); font-size: clamp(2.3rem, 1rem + 4.6vw, 6rem); }
-.doors ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.treasures { padding-block: clamp(4rem, 8vw, 8rem); background: var(--night); color: #f4f7ee; --fg: #f4f7ee; }
+.treasures-head { display: grid; grid-template-columns: 1.5fr 1fr; align-items: end; gap: 1.4rem 4vw; margin-bottom: clamp(1.8rem, 3.4vw, 3.4rem); }
+.treasures h2 { max-width: 11em; font-size: clamp(2.3rem, 1rem + 4.6vw, 6rem); }
+.treasures-head p { max-width: 27em; font-size: clamp(1.1rem, 1rem + .5vw, 1.45rem); line-height: 1.4; color: #c9dcc8; }
+.treasures > ul { display: grid; grid-template-columns: 1.35fr 1fr 1fr; grid-auto-rows: minmax(clamp(270px, 20vw, 380px), auto); gap: clamp(.8rem, 1.1vw, 1.3rem); }
+.treasures li:first-child { grid-row: span 3; }
+.treasures li:last-child { grid-column: span 2; }
+.treasure { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: end; height: 100%; padding: clamp(1.2rem, 1.8vw, 2.1rem); overflow: hidden; border-radius: 16px; background: #0b5d3b; }
+.treasure > img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1300ms var(--ease); }
+.treasure:is(:hover, :focus-visible) > img { transform: scale(1.06); }
+.treasure:has(> img) { background: var(--night); }
+.treasure:has(> img)::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(rgb(6 35 26 / 0) 6%, rgb(6 35 26 / .74) 44%, rgb(6 35 26 / .95) 82%); }
+.treasures li:first-child > .treasure::before { background: linear-gradient(rgb(6 35 26 / 0) 40%, rgb(6 35 26 / .95) 74%); }
+.treasure-words { display: grid; justify-items: start; }
+.treasure b { font: 800 clamp(2.8rem, 1rem + 3.4vw, 5.2rem)/.84 var(--display); font-stretch: 80%; letter-spacing: -.04em; color: var(--gold); }
+.treasure h3 { margin-block: .75rem .4rem; font-size: clamp(1.4rem, 1rem + .9vw, 2.05rem); line-height: 1; }
+.treasure-words > span { max-width: 30em; line-height: 1.4; color: #dbe8da; }
+.treasure i { position: relative; display: inline-flex; align-items: center; gap: .5rem; margin-top: 1rem; padding-bottom: .35rem; font-style: normal; font-weight: 700; }
+.treasure i::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: var(--gold); transform: scaleX(.3); transform-origin: 0 50%; transition: transform 600ms var(--ease); }
+.treasure:is(:hover, :focus-visible) i::after { transform: none; }
+.treasure i svg { transition: transform 500ms var(--ease); }
+.treasure:is(:hover, :focus-visible) i svg { transform: translateX(6px); }
+.treasure small { margin-top: 1rem; font-size: .84rem; line-height: 1.35; color: #c9dcc8; }
+.treasures li:first-child > .treasure b { font-size: clamp(4rem, 1rem + 8vw, 10.5rem); }
+.treasures li:nth-child(5) > .treasure { background: var(--gold); color: var(--night); }
+.treasures li:nth-child(5) > .treasure :is(b, .treasure-words > span) { color: var(--night); }
+.treasures li:nth-child(5) > .treasure i::after { background: var(--night); }
+@media (max-width: 1000px) {
+  .treasures-head { grid-template-columns: minmax(0, 1fr); }
+  .treasures > ul { grid-template-columns: 1fr 1fr; }
+  .treasures li:first-child { grid-row: auto; grid-column: span 2; min-height: 560px; }
+}
+@media (max-width: 600px) {
+  .treasures > ul { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+  .treasures li:is(:first-child, :last-child) { grid-column: auto; }
+  .treasures li { min-height: 270px; }
+  .treasures li:nth-child(n + 5) { min-height: 0; }
+  .treasure { height: 100%; }
+}
 
 .poster { position: relative; display: grid; align-content: start; justify-items: center; padding-top: 9%; background: var(--bg); color: var(--fg); text-align: center; container-type: inline-size; }
 .poster small { font-size: max(.75rem, 3.6cqw); font-weight: 600; }
