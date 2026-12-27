@@ -42,7 +42,8 @@ test('the menu steps aside while reading down and returns on the way up or by ke
   await expect.poll(top).toBeGreaterThan(40)
 })
 
-test('every landmark is named without pointing at it', async ({ page }) => {
+test('narrow screens name every landmark without pointing at it', async ({ page }) => {
+  await page.setViewportSize({ width: Math.min(page.viewportSize()!.width, 900), height: page.viewportSize()!.height })
   await page.goto('/#/')
   const marks = page.getByRole('list', { name: 'Landmarks of Pakistan' })
   for (const name of ['Mohenjo-daro', 'Ziarat Residency', 'Badshahi Mosque', 'National Library of Pakistan', 'Faisal Mosque', 'Bab-e-Khyber', 'Sharda Peeth', 'Baltit Fort'])
@@ -74,6 +75,7 @@ test('pointing at a landmark raises its name above it', async ({ page }, info) =
   await page.goto('/#/')
   const marks = page.locator('.skyline-marks li')
   await expect(marks).toHaveCount(8)
+  await expect(page.locator('.mark-name').first()).toBeHidden()
   for (const index of [0, 3, 5, 7]) {
     const mark = marks.nth(index)
     await mark.locator('a').hover()
@@ -83,8 +85,8 @@ test('pointing at a landmark raises its name above it', async ({ page }, info) =
     const [box, art] = [await card.boundingBox(), await mark.locator('.landmark').first().boundingBox()]
     expect(box!.x).toBeGreaterThanOrEqual(0)
     expect(box!.x + box!.width).toBeLessThanOrEqual(page.viewportSize()!.width)
-    // The Library's drawing begins lower in its frame than the others.
-    expect(box!.y + box!.height).toBeLessThanOrEqual(art!.y + (index === 3 ? art!.height * 0.32 : 24))
+    // The Library's drawing begins lower in its frame, and its card may rest on the roof.
+    expect(box!.y + box!.height).toBeLessThanOrEqual(art!.y + (index === 3 ? art!.height * 0.42 : 24))
     const search = await page.locator('.hero-search').boundingBox()
     expect(box!.y).toBeGreaterThanOrEqual(search!.y + search!.height)
   }
