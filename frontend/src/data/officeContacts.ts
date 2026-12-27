@@ -1,4 +1,4 @@
-export type OfficeContact = { id:string; title:string; email?:string; phone?:string; path?:string; note?:string; /** The post that holds this address, in the organogram. */ post?:string }
+export type OfficeContact = { id:string; title:string; email?:string; phone?:string; path?:string; /** The post that holds this address, in the organogram. */ post?:string }
 const domain = '@nlp.gov.pk'
 /** The main public number. It is also answered on holidays, in emergencies and when the Library is closed. */
 export const reception = '9213928'
@@ -16,7 +16,7 @@ export const officeContacts: readonly OfficeContact[] = [
  {id:'security',post:'security-officer',title:'Reception / Security Office',email:'securityofficer'+domain,phone:reception},
  {id:'admin',post:'establishment',title:'Assistant Director (Administration)',email:'ad.admin'+domain,phone:'9206436',path:'/administration/administration-section'},
  {id:'isbn',post:'isbn-training',title:'Assistant Director (ISBN)',email:'ad.isbn'+domain,phone:'9207456',path:'/isbn'},
- {id:'hrs',title:'Assistant Director (HRS)',email:'ad.hrs'+domain,note:'Office abbreviation retained pending confirmation.'},
+ {id:'hrs',title:'Assistant Director (Human Resource Services)',email:'ad.hrs'+domain},
  {id:'acq',post:'collection-development',title:'Assistant Director (Acquisition)',email:'ad.acq'+domain,phone:'9225422',path:'/administration/collection-development'},
  {id:'serial',post:'serial-section',title:'Assistant Director (Serial)',email:'ad.serial'+domain,phone:'9225423',path:'/administration/serial-division'},
  {id:'nbu',post:'nbu',title:'Assistant Director (National Bibliographical Unit)',email:'ad.nbu'+domain,phone:'9217657',path:'/administration/national-bibliographical-unit'},
