@@ -59,3 +59,7 @@ frontend/dist/
 frontend/test-results/
 frontend/playwright-report/
 frontend/node_modules/
+
+# News updater settings and state hold an access token
+/backend/news/config.php
+/backend/news/archive.json*

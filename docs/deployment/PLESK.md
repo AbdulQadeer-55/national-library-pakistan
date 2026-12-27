@@ -18,6 +18,7 @@ Server folders when finished:
 └── nlp-feedback-private/      beside them, never inside
     ├── config.php
     ├── composer.json
+    ├── news/                  the news updater; see NEWS.md
     └── vendor/
 ```
 
@@ -30,6 +31,8 @@ Server folders when finished:
 5. **Upload the private folder.** Go up one level, beside `httpdocs`, and extract `nlp-feedback-private.zip` there. Edit `config.php` with the mail server, port, encryption, username, password and sender address. PHP must be able to **write** to this folder, because it stores a small counter against spam.
 6. **Add SSL and test.** Issue a certificate for the subdomain, turn on the redirect from HTTP to HTTPS, and go through the checks below.
 7. **Go live.** With approval, repeat step 4 in `httpdocs`. Move the old files to a dated folder **outside** `httpdocs` first. Old addresses such as `/about_nlp.html` and `/downloads/…` stop working unless those files are kept: the new website still links to some of them, so keep them in place until each one is replaced.
+
+For news that updates itself, continue with [NEWS.md](NEWS.md).
 
 ## Checks
 

@@ -1,17 +1,16 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { ArrowRight } from 'lucide-react'
 import Journey from '@/components/landmarks/Journey'
 import Skyline from '@/components/landmarks/Skyline'
 import { Icon } from '@/components/ui/Icon'
 import { Band, Button, Card, Cta, Facts, IconGrid } from '@/components/ui/Kit'
-import { Photo } from '@/components/ui/Photo'
 import { catalogueSearch } from '@/config/site'
 import { folios } from '@/data/folios'
 import { libraryAtDusk, libraryPicture } from '@/data/pictures'
-import { Rise, useScrollStage } from '@/motion/Stage'
+import { Rise } from '@/motion/Stage'
 import { CalendarHighlights } from '@/pages/calendar/CalendarPage'
-import { eventPicture, NewsHighlights } from '@/pages/news/NewsPages'
+import { EventPrints, ImportantNotice, NewsHighlights } from '@/pages/news/NewsPages'
 
 function Hero() {
   const [query, setQuery] = useState('')
@@ -40,17 +39,11 @@ const doors = [
   ['Newspapers', '/newspapers', libraryPicture('digital-services/book-digitization.webp', 'Newspapers')],
   ['Children', '/children-library', libraryPicture('facilities/young-readers.webp', 'Children’s library')],
 ] as const
-const collage: readonly (readonly [slug: string, speed: number])[] = [
-  ['independence-day-seminar', -120], ['seerat-seminar', -40], ['romanian-bookshelf', -170], ['beyond-the-syllabus', -70],
-  ['ukrainian-bookshelf', -30], ['karachi-regional-office-visit', -140], ['wild-pakistan-workshop', -90],
-]
-
 export default function HomePage() {
-  const action = useRef<HTMLElement>(null)
-  useScrollStage(action)
   return (
     <div className="home">
       <Hero />
+      <ImportantNotice />
       <Journey />
       <section className="doors" aria-labelledby="doors-title">
         <div className="wrap"><Rise id="doors-title" text="Kept for centuries, opened for you" /></div>
@@ -58,17 +51,9 @@ export default function HomePage() {
           {doors.map(([title, path, picture]) => <li key={path} data-reveal><Card to={path} picture={picture} title={title} sizes="(max-width: 900px) 46vw, 24vw" /></li>)}
         </ul>
       </section>
-      <CalendarHighlights />
-      <section className="collage" ref={action} aria-labelledby="collage-title">
-        {collage.map(([slug, speed]) => (
-          <div key={slug} data-speed={speed}><Photo picture={eventPicture(slug)} sizes="(max-width: 700px) 46vw, 30vw" /></div>
-        ))}
-        <div className="collage-title">
-          <Rise id="collage-title" text="The Library in action" />
-          <Button to="/who-we-are" look="gold">The Library</Button>
-        </div>
-      </section>
       <NewsHighlights />
+      <EventPrints />
+      <CalendarHighlights />
       <Band title="What you can do here" tone="mist" look="panel" id="library-services">
         <IconGrid
           items={[

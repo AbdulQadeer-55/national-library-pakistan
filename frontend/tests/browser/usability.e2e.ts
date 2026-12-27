@@ -219,9 +219,9 @@ test('every page fits the viewport without sideways scrolling', async ({ page })
 
 test('carousels move with their buttons and stop at both ends', async ({ page }) => {
   await page.goto('/#/')
-  const carousel = page.getByRole('group', { name: 'Latest news' })
-  const back = carousel.getByRole('button', { name: 'Previous, Latest news' })
-  const next = carousel.getByRole('button', { name: 'Next, Latest news' })
+  const carousel = page.getByRole('group', { name: 'The Library in action' })
+  const back = carousel.getByRole('button', { name: 'Previous, The Library in action' })
+  const next = carousel.getByRole('button', { name: 'Next, The Library in action' })
   await carousel.scrollIntoViewIfNeeded()
   await expect(back).toBeDisabled()
   await next.click()
@@ -265,6 +265,8 @@ test('the floating bar appears on scroll and moves between sections', async ({ p
 })
 
 test('news filters and pages keep every story reachable', async ({ page }) => {
+  // Count the written stories only; the live feed grows by itself.
+  await page.route('**/media/news/feed.json', (route) => route.fulfill({ status: 404 }))
   await page.goto('/#/events')
   await expect(page.locator('.story')).toHaveCount(9)
   await page.getByRole('button', { name: 'Page 2' }).click()
