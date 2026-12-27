@@ -9,6 +9,8 @@ export type Landmark = {
   /** What the drawing shows. */
   place: string
   text: string
+  /** The place alone, short enough to stand under its drawing. */
+  short: string
   path: string
   style: CSSProperties
 }
@@ -30,7 +32,7 @@ const region = (slug: string): Landmark => {
   const culture = cultures.find((item) => item.slug === slug)!
   const [place, high, low, onSky] = details[slug]
   return {
-    slug, place, name: culture.name, urdu: culture.urdu, text: culture.summary, path: culturePath(slug),
+    slug, place, short: place.split(',')[0].replace('Quaid-e-Azam Residency', 'Ziarat Residency'), name: culture.name, urdu: culture.urdu, text: culture.summary, path: culturePath(slug),
     style: style(slug, culture.theme.bg, culture.theme.ink, high, low, onSky),
   }
 }
@@ -39,6 +41,7 @@ export const library: Landmark = {
   name: 'The Library',
   urdu: 'قومی کتب خانہ',
   place: 'National Library, Islamabad',
+  short: 'National Library of Pakistan',
   text: 'Every book published in the country, kept for whoever needs it next.',
   path: '/who-we-are',
   style: style('library', '#0b5d3b', '#ffffff', '#0b5d3b', '#7fbf8f', '#ffffff'),

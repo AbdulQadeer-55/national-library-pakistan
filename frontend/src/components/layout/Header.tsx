@@ -6,7 +6,6 @@ import {
 } from 'lucide-react'
 import { navigation } from '@/data/navigation'
 import LandmarkArt from '@/components/landmarks/LandmarkArt'
-import { Icon } from '@/components/ui/Icon'
 import { searchPages } from '@/data/search'
 import { cultures, culturePath } from '@/data/cultures'
 
@@ -28,6 +27,7 @@ export default function Header() {
   const [mobile, setMobile] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [query, setQuery] = useState('')
+  const [away, setAway] = useState(false)
   const header = useRef<HTMLElement>(null)
   const triggers = useRef<(HTMLButtonElement | null)[]>([])
   const searchTrigger = useRef<HTMLButtonElement>(null)
@@ -127,6 +127,34 @@ export default function Header() {
     document.addEventListener('keydown', openSearch)
     return () => document.removeEventListener('keydown', openSearch)
   }, [])
+  // The bar steps aside while the visitor reads down, and returns on the way up.
+  useEffect(() => {
+    let last = window.scrollY
+    let height = document.documentElement.scrollHeight
+    let frame = 0
+    const read = () => {
+      frame = 0
+      const y = window.scrollY
+      // When a late picture or font settles above the reader, the browser moves
+      // the page by exactly that much. That is not the reader scrolling.
+      const change = document.documentElement.scrollHeight - height
+      height += change
+      if (change && Math.abs(y - last - change) < 4) {
+        last = y
+        return
+      }
+      if (Math.abs(y - last) < 8) return
+      setAway(y > last && y > 260)
+      last = y
+    }
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(read) }
+    window.addEventListener('scroll', schedule, { passive: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+    }
+  }, [])
+  useEffect(() => setAway(false), [location.pathname])
   const normalized = query.trim().toLowerCase()
   const results = searchPages(query)
   const currentGroup = navigation.findIndex((group) =>
@@ -139,6 +167,8 @@ export default function Header() {
     <header
       className="nav-shell"
       ref={header}
+      data-away={away && active === null && !mobile && !searchOpen}
+      onFocus={() => setAway(false)}
       onBlur={(event) => {
         if (
           event.relatedTarget instanceof Node &&
@@ -267,7 +297,7 @@ export default function Header() {
               setMobile(false)
             }}
           >
-            <Icon name="catalogue" size={24} />
+            <Search size={20} aria-hidden="true" /><span aria-hidden="true">Search</span>
           </button>
           <Link to="/membership" onClick={reset} className="nav-cta">
             <span>Membership</span>

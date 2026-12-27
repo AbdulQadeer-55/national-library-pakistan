@@ -25,3 +25,44 @@ test('both names stand beside the emblem and nothing in the header collides', as
   }
   await expect(page.locator('.nav-brand [lang="ur"]')).toBeVisible()
 })
+
+test('the menu steps aside while reading down and returns on the way up or by keyboard', async ({ page }) => {
+  await page.goto('/#/isbn')
+  const top = () => page.locator('.nav-bar').evaluate((node) => node.getBoundingClientRect().bottom)
+  await expect.poll(top).toBeGreaterThan(40)
+  await page.evaluate(() => scrollTo({ top: 900, behavior: 'instant' }))
+  await expect.poll(top).toBeLessThanOrEqual(0)
+  await page.evaluate(() => scrollTo({ top: 860, behavior: 'instant' }))
+  await expect.poll(top).toBeGreaterThan(40)
+  await page.evaluate(() => scrollTo({ top: 1000, behavior: 'instant' }))
+  await expect.poll(top).toBeLessThanOrEqual(0)
+  await page.locator('.nav-brand').evaluate((node) => (node as HTMLElement).focus({ preventScroll: true }))
+  await expect.poll(top).toBeGreaterThan(40)
+})
+
+test('every landmark is named without pointing at it', async ({ page }) => {
+  await page.goto('/#/')
+  const marks = page.getByRole('list', { name: 'Landmarks of Pakistan' })
+  for (const name of ['Mohenjo-daro', 'Ziarat Residency', 'Badshahi Mosque', 'National Library of Pakistan', 'Faisal Mosque', 'Bab-e-Khyber', 'Sharda Peeth', 'Baltit Fort'])
+    await expect(marks.getByText(name, { exact: true })).toBeVisible()
+  const crowded = await marks.locator('a').evaluateAll((links) => links.filter((link) => link.querySelector('span')!.scrollWidth > link.clientWidth + 1 || link.querySelector('span')!.scrollHeight > link.querySelector('span')!.clientHeight + 1).length)
+  expect(crowded).toBe(0)
+})
+
+test('a page that changes size above the reader does not call the menu back', async ({ page }) => {
+  await page.goto('/#/isbn')
+  await page.getByRole('heading', { level: 1 }).waitFor()
+  // Room above the reader that will shrink, as when a late font or picture settles.
+  await page.evaluate(() => {
+    const room = Object.assign(document.createElement('div'), { id: 'room' })
+    room.style.height = '300px'
+    document.querySelector('main')!.prepend(room)
+  })
+  await page.evaluate(() => scrollTo({ top: 1200, behavior: 'instant' }))
+  const top = () => page.locator('.nav-bar').evaluate((node) => node.getBoundingClientRect().bottom)
+  await expect.poll(top).toBeLessThanOrEqual(0)
+  await page.evaluate(() => { document.getElementById('room')!.style.height = '100px' })
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(1100)
+  await page.waitForTimeout(700)
+  expect(await top()).toBeLessThanOrEqual(0)
+})

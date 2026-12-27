@@ -54,7 +54,7 @@ export default function Skyline({ children }: { children: ReactNode }) {
           <li key={landmark.slug} data-library={landmark === library} style={{ '--i': Math.abs(i - 3) } as CSSProperties}>
             <Link to={landmark.path}>
               <LandmarkArt slug={landmark.slug} />
-              <span><b>{landmark.name}</b>{landmark.place}</span>
+              <span><b>{landmark.short}</b>{landmark === library ? 'Islamabad' : landmark.name}</span>
             </Link>
           </li>
         ))}
