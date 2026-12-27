@@ -24,7 +24,7 @@ Website redevelopment for the **National Library of Pakistan**, under the **Nati
 
 The project brings together an editorial visual identity, responsive layouts, and accessible interface design to support the library’s public-facing digital experience.
 
-> **Status:** In development. Backend, database, and hosting arrangements remain subject to NTC confirmation.
+> **Status:** In development. Hosting arrangements remain subject to NTC confirmation.
 
 ## Design Direction
 
@@ -42,8 +42,9 @@ The project brings together an editorial visual identity, responsive layouts, an
 | Styling | Tailwind CSS |
 | Unit testing | Vitest |
 | Browser testing | Playwright |
-| Backend & database | Pending NTC hosting confirmation |
-| Proposed hosting | NTC Windows Server with Plesk |
+| Forms and email | PHP 8.2 or newer with PHPMailer |
+| Database | None yet |
+| Hosting | Plesk on Windows (IIS), see the [upload guide](docs/deployment/PLESK.md) |
 
 ## Getting Started
 

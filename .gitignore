@@ -54,6 +54,7 @@ src-backup-*/
 /C:*lighthouse.*/
 
 # Generated frontend files
+/release/
 frontend/dist/
 frontend/test-results/
 frontend/playwright-report/

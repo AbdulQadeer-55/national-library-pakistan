@@ -27,7 +27,7 @@ test('editorial motion finishes with readable content and accurate, stable stati
   await expect
     .poll(() =>
       page
-        .locator('.hero h1 .rise-word > span')
+        .locator('.skyline h1 .rise-word > span')
         .first()
         .evaluate((node) => node.getAnimations().length),
     )

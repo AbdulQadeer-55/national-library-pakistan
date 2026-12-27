@@ -92,7 +92,7 @@ Private SMTP configuration, Composer dependencies and rate-limit storage belong
 outside the public document root, as described in
 [the feedback setup](../../README-PHASE-9.md).
 
-[package-feedback.sh](../../scripts/package-feedback.sh) builds the frontend and
+[package-plesk.sh](../../scripts/package-plesk.sh) builds the frontend and
 copies only the public PHP entry point into the output. No configured database,
 authentication system, admin application or AI service is implemented. The
 remaining top-level service/deployment folders mostly contain empty scaffolding.

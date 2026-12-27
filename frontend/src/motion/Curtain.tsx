@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Location } from 'react-router-dom'
-import LibraryMark from '@/components/ui/LibraryMark'
+import PopUpBook from '@/components/ui/PopUpBook'
+import { landmarkFor, landmarks, library } from '@/data/landmarks'
 import { useMotionPreferences } from './preferences'
 
 const COVER = 420
-const HOLD = 160
+const HOLD = 420
 type Phase = 'idle' | 'cover' | 'reveal'
 
 /**
@@ -41,11 +42,13 @@ export function useCurtain(location: Location) {
   return { shown: instant ? location : shown, phase }
 }
 
-export function Curtain({ phase }: { phase: Phase }) {
+/** The page being opened decides which landmark stands up from the book. */
+export function Curtain({ phase, path }: { phase: Phase; path: string }) {
   if (phase === 'idle') return null
+  const landmark = landmarkFor(path) ?? (path === '/' ? library : landmarks[[...path].reduce((sum, letter) => sum + letter.charCodeAt(0), 0) % landmarks.length])
   return (
     <div className="curtain" data-phase={phase} aria-hidden="true">
-      <div><LibraryMark /><p>National Library of Pakistan</p></div>
+      <div><PopUpBook slug={landmark.slug} /><p>{landmark === library ? 'National Library of Pakistan' : landmark.place}</p></div>
     </div>
   )
 }

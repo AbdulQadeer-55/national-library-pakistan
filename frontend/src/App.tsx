@@ -3,7 +3,7 @@ import type { ComponentType } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Footer from '@/components/layout/Footer'
 import Header from '@/components/layout/Header'
-import LibraryMark from '@/components/ui/LibraryMark'
+import PopUpBook from '@/components/ui/PopUpBook'
 import PageBar from '@/components/ui/PageBar'
 import { cultures, culturePath } from '@/data/cultures'
 import { pageLinks } from '@/data/navigation'
@@ -89,7 +89,7 @@ function SiteApp() {
     document.title = title + ' | National Library of Pakistan'
     if (previousPath.current !== pathname) {
       document.getElementById('main-content')?.focus({ preventScroll: true })
-      window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
       previousPath.current = pathname
     }
   }, [pathname])
@@ -101,7 +101,7 @@ function SiteApp() {
         id="main-content"
         tabIndex={-1}
       >
-        <Suspense fallback={<div className="page-loading" role="status"><LibraryMark /><p>Opening the page</p></div>}>
+        <Suspense fallback={<div className="page-loading" role="status"><PopUpBook /><p>Opening the page</p></div>}>
           <Routes location={shown}>
             <Route path="/" element={<HomePage />} />
             {Object.entries(pages).map(([path, Page]) => <Route key={path} path={path} element={<Page />} />)}
@@ -118,7 +118,7 @@ function SiteApp() {
       </main>
       <PageBar path={pathname} />
       <Footer />
-      <Curtain phase={phase} />
+      <Curtain phase={phase} path={location.pathname} />
       <Cursor />
     </div>
   )

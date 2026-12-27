@@ -12,6 +12,7 @@ import './styles/layout.css'
 import './styles/components.css'
 import './styles/pages.css'
 import './styles/regions.css'
+import './styles/landmarks.css'
 import App from './App'
 
 createRoot(document.getElementById('root')!).render(

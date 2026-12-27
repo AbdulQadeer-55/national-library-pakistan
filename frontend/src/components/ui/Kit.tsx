@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Search } from 'lucide-react'
 import { Rise, useScrollStage } from '@/motion/Stage'
 import AnimatedNumber from '@/motion/AnimatedNumber'
+import { Hem } from '@/components/landmarks/Skyline'
 import type { Picture } from '@/data/pictures'
 import { Icon, iconFor } from './Icon'
 import { Credit, Photo } from './Photo'
@@ -107,6 +108,7 @@ export function PageHead({
           </div>
           {aside && <div className="page-head-aside">{aside}</div>}
         </div>
+        {tone === 'night' && <Hem />}
       </section>
       {photo && <PhotoBand picture={photo} eager />}
     </>

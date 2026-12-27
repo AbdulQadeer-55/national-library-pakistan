@@ -1,18 +1,23 @@
-/* The Library's front: its arch draws itself and books rise behind it. */
-.nlp-screen { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; background: #06231a; color: #fff; }
+/* A pop-up book: each landmark of Pakistan stands up from the open page. */
+.nlp-screen { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 26px; background: #06231a; color: #fff; }
 .nlp-screen p { margin: 0; text-transform: uppercase; font: 700 19px/1.5 "Instrument Sans Variable", Arial, sans-serif; }
-.nlp-mark { width: min(230px, 56vw); height: auto; overflow: visible; }
-.nlp-mark-wall { fill: #06231a; }
-.nlp-mark-line { fill: none; stroke: #f7b21a; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; animation: nlp-draw 900ms cubic-bezier(.6, 0, .2, 1) both; }
-.nlp-mark-books rect { fill: #fff; transform-box: fill-box; transform-origin: 50% 100%; animation: nlp-rise 1.5s cubic-bezier(.3, 1.3, .5, 1) infinite alternate both; }
-.nlp-mark-books [data-tone='1'] { fill: #f7b21a; }
-.nlp-mark-books [data-tone='2'] { fill: #e9552f; }
-.nlp-mark-books [data-tone='3'] { fill: #7fbf8f; }
-.nlp-mark-books rect:nth-child(1), .nlp-mark-books rect:nth-child(9) { animation-delay: -.3s; }
-.nlp-mark-books rect:nth-child(2), .nlp-mark-books rect:nth-child(8) { animation-delay: -.45s; }
-.nlp-mark-books rect:nth-child(3), .nlp-mark-books rect:nth-child(7) { animation-delay: -.6s; }
-.nlp-mark-books rect:nth-child(4), .nlp-mark-books rect:nth-child(6) { animation-delay: -.75s; }
-.nlp-mark-books rect:nth-child(5) { animation-delay: -.9s; }
-@keyframes nlp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes nlp-rise { from { transform: scaleY(.12); } to { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .nlp-mark * { animation: none; } }
+.pop-book { position: relative; width: min(380px, 78vw); aspect-ratio: 1.42; perspective: 900px; }
+.pop-book-pages { position: absolute; inset: auto 0 0; height: 46%; display: flex; transform: rotateX(58deg); transform-origin: 50% 100%; filter: drop-shadow(0 20px 14px rgb(0 0 0 / .5)); }
+.pop-book-pages i { flex: 1; background: #fff6e2; border: 5px solid #f7b21a; box-shadow: inset 0 0 30px rgb(201 154 74 / .4); }
+.pop-book-pages i:first-child { border-right: 0; border-radius: 10px 0 0 10px; }
+.pop-book-pages i:last-child { border-left: 2px solid #d9b169; border-radius: 0 10px 10px 0; }
+.pop-book img { position: absolute; left: 12%; bottom: 19%; width: 76%; height: auto; opacity: 0; transform-origin: 50% 100%; animation: pop-leaf 10.4s infinite both; }
+.pop-book[data-single='true'] img { animation: pop-up 620ms cubic-bezier(.3, 1.6, .5, 1) 180ms both; }
+@keyframes pop-leaf {
+  0% { opacity: 0; transform: rotateX(92deg) scale(.7); animation-timing-function: cubic-bezier(.3, 1.6, .5, 1); }
+  .6% { opacity: 1; }
+  5% { transform: none; }
+  10.5% { opacity: 1; transform: none; animation-timing-function: ease-in; }
+  12.4% { opacity: 1; transform: rotateX(94deg) scale(.7); }
+  12.5%, 100% { opacity: 0; transform: rotateX(94deg) scale(.7); }
+}
+@keyframes pop-up { from { opacity: 1; transform: rotateX(92deg) scale(.7); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .pop-book img { animation: none; }
+  .pop-book img:last-child { opacity: 1; }
+}
