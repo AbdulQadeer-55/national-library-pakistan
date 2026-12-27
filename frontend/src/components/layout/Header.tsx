@@ -171,16 +171,15 @@ export default function Header() {
       </a>
       <div className="nav-bar">
         <Link to="/" className="nav-brand" onClick={reset}>
+          {/* English reads towards the emblem from the left, and Urdu from the right. */}
+          <strong>National Library <span>of Pakistan</span></strong>
           <img
             src={import.meta.env.BASE_URL + 'images/optimized/nlp-logo.webp'}
             alt=""
-            width="46"
-            height="46"
+            width="54"
+            height="54"
           />
-          <span>
-            <strong>National Library of Pakistan</strong>
-            <small lang="ur" dir="rtl">قومی کتب خانہ پاکستان</small>
-          </span>
+          <strong lang="ur" dir="rtl">قومی کتب خانہ <span>پاکستان</span></strong>
         </Link>
         <nav
           className={'nav-menu' + (mobile ? ' is-open' : '')}
