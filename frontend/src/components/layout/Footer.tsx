@@ -29,7 +29,7 @@ export default function Footer() {
             <address>
               <a href={siteConfig.mapUrl} target="_blank" rel="noopener noreferrer">Constitution Avenue, G-5/3, Islamabad <ArrowUpRight size={15} aria-hidden="true" /></a>
               <a href="tel:+92519202549">+92 51 9202549</a>
-              <a href="mailto:apstodg@nlp.gov.pk">apstodg@nlp.gov.pk</a>
+              <a href="mailto:info@nlp.gov.pk">info@nlp.gov.pk</a>
             </address>
             <SocialLinks compact />
           </div>

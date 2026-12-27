@@ -2,7 +2,7 @@ import { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, X } from 'lucide-react'
 import { SearchField } from '@/components/ui/Kit'
-import { officeContacts } from '@/data/officeContacts'
+import { mailto, officeContacts } from '@/data/officeContacts'
 import { payScales, reportingPath } from '@/data/organization'
 import type { OrganizationNode, PayScale } from '@/data/organization'
 import { sections } from '@/data/sections'
@@ -82,7 +82,7 @@ export default function Organogram({ root }: { root: OrganizationNode }) {
   const line = selected ? reportingPath(root, selected) : []
   const post = line.at(-1)
   const page = post && pageFor(post.id)
-  const office = officeFor(page?.path)
+  const office = officeContacts.find((entry) => entry.post === post?.id) ?? officeFor(page?.path)
   return (
     <div className="organogram">
       <div className="organogram-tools">
@@ -124,7 +124,7 @@ export default function Organogram({ root }: { root: OrganizationNode }) {
           <p>{post.unit ? `Led by the ${post.title}` : ''} <Scale value={post.scale} /></p>
           <ol className="reporting">{line.map((step) => <li key={step.id}>{step.title}{step.unit && <small>{step.unit}</small>}</li>)}</ol>
           {post.children && <p className="small">{post.children.length} {post.children.length === 1 ? 'post reports' : 'posts report'} here directly.</p>}
-          {office?.email && <p><a href={'mailto:' + office.email}>{office.email}</a></p>}
+          {office?.email && <p><a href={mailto(office.email)}>{office.email}</a></p>}
           {page && <Link className="text-link" to={page.path}>{page.name} <ArrowRight size={17} aria-hidden="true" /></Link>}
         </aside>
       )}

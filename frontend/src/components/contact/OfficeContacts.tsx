@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Mail, Phone } from 'lucide-react'
 import { SearchField } from '@/components/ui/Kit'
-import { officeContacts, pageOfficeIds } from '@/data/officeContacts'
+import { mailto, officeContacts, pageOfficeIds } from '@/data/officeContacts'
 import type { OfficeContact } from '@/data/officeContacts'
 
 function Office({ office, showPage = false }: { office: OfficeContact; showPage?: boolean }) {
@@ -10,7 +10,7 @@ function Office({ office, showPage = false }: { office: OfficeContact; showPage?
     <article className="office">
       <h3>{showPage && office.path ? <Link to={office.path}>{office.title} <ArrowRight size={17} aria-hidden="true" /></Link> : office.title}</h3>
       {office.email && (
-        <a href={'mailto:' + encodeURIComponent(office.email).replace(/%40/g, '@')}><Mail size={16} aria-hidden="true" /> {office.email}</a>
+        <a href={mailto(office.email)}><Mail size={16} aria-hidden="true" /> {office.email}</a>
       )}
       {office.phone && <a href={'tel:+9251' + office.phone}><Phone size={16} aria-hidden="true" /> +92 51 {office.phone}</a>}
       {!office.email && !office.phone && <p className="small">Reach this office through the main switchboard.</p>}
@@ -38,7 +38,7 @@ export function OfficeDirectory() {
   )
   return (
     <div className="office-directory">
-      <SearchField id="office-query" label="Search offices" value={query} onChange={setQuery} placeholder="e.g. ISBN, accounts, programmer" />
+      <SearchField id="office-query" label="Search offices" value={query} onChange={setQuery} placeholder="e.g. ISBN, accounts, store" />
       <p role="status" className="small">{list.length} {list.length === 1 ? 'office' : 'offices'}</p>
       <div className="offices">{list.map((office) => <Office key={office.id} office={office} showPage />)}</div>
       {!list.length && <p>No offices match your search.</p>}

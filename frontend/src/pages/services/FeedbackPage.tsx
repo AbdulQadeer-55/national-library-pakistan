@@ -52,7 +52,7 @@ export default function FeedbackPage() {
           </form>
           <aside className="side-note">
             <h2>Prefer email?</h2>
-            <p>Write to <a href="mailto:apstodg@nlp.gov.pk">apstodg@nlp.gov.pk</a>.</p>
+            <p>Write to <a href="mailto:feedback@nlp.gov.pk">feedback@nlp.gov.pk</a>.</p>
             <h2>Keep it safe</h2>
             <p>Please leave out CNIC numbers, passwords and confidential documents. <Link to="/privacy">How we use your details</Link>.</p>
             <h2>Need a department?</h2>
