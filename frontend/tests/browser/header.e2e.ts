@@ -85,8 +85,8 @@ test('pointing at a landmark raises its name above it', async ({ page }, info) =
     const [box, art] = [await card.boundingBox(), await mark.locator('.landmark').first().boundingBox()]
     expect(box!.x).toBeGreaterThanOrEqual(0)
     expect(box!.x + box!.width).toBeLessThanOrEqual(page.viewportSize()!.width)
-    // The Library's drawing begins lower in its frame than the others.
-    expect(box!.y + box!.height).toBeLessThanOrEqual(art!.y + (index === 3 ? art!.height * 0.32 : 24))
+    // The Library's drawing begins lower in its frame, and its card may rest on the roof.
+    expect(box!.y + box!.height).toBeLessThanOrEqual(art!.y + (index === 3 ? art!.height * 0.42 : 24))
     const search = await page.locator('.hero-search').boundingBox()
     expect(box!.y).toBeGreaterThanOrEqual(search!.y + search!.height)
   }

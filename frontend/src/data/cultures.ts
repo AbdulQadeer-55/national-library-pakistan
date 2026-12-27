@@ -87,7 +87,7 @@ export const cultures: readonly Culture[] = [
       { title: 'Shaikh Ayaz', text: 'A leading voice of modern Sindhi poetry who also translated Latif into Urdu.' },
     ],
     music: [
-      { title: 'Alghoza', text: 'Paired wooden flutes played together by a single musician.' },
+      { title: 'Yaktaro and alghoza', text: 'A one-stringed drone for the singer, and paired wooden flutes played by a single musician.' },
       { title: 'The singers of Bhit Shah', text: 'Fakirs perform Latif’s poetry with the danburo at his shrine.' },
       { title: 'Sindhi Culture Day', text: 'Each December, ajrak and embroidered topi fill the streets.' },
     ],

@@ -4,17 +4,19 @@ import { Link } from 'react-router-dom'
 import { MapPin, Pause, Play } from 'lucide-react'
 import SceneTimes from '@/components/ui/SceneTimes'
 import { landmarks, library, nightUrl } from '@/data/landmarks'
+import { symbolUrl } from '@/data/symbols'
 import { useScene } from '@/lib/useScene'
 import { useMotionPreferences } from '@/motion/preferences'
 import LandmarkArt from './LandmarkArt'
+import River from './River'
 
 const stars = Array.from({ length: 24 }, (_, i) => ({ left: `${(i * 37) % 100}%`, top: `${(i * 19) % 31}%`, animationDelay: `${(i % 7) * 0.4}s` }))
-const wave = (y: number, height: number) => `M0 ${y}` + `q30 ${-height} 60 0t60 0`.repeat(24)
 
 /** The country under the present sky of Islamabad, from the coast to the Karakoram, along the Indus. */
 export default function Skyline({ children }: { children: ReactNode }) {
   const { reduced } = useMotionPreferences()
   const { scene, layers, choose } = useScene()
+  const [near, setNear] = useState<string>()
   const [still, setStill] = useState(false)
   const [visible, setVisible] = useState(true)
   const root = useRef<HTMLElement>(null)
@@ -58,7 +60,7 @@ export default function Skyline({ children }: { children: ReactNode }) {
       <ul className="skyline-marks" ref={row} aria-label="Landmarks of Pakistan">
         {landmarks.map((landmark, i) => (
           <li key={landmark.slug} data-library={landmark === library} style={{ ...landmark.style, '--i': Math.abs(i - 3) } as CSSProperties}>
-            <Link to={landmark.path}>
+            <Link to={landmark.path} onPointerEnter={() => setNear(landmark.slug)} onPointerLeave={() => setNear(undefined)}>
               <LandmarkArt slug={landmark.slug} />
               {scene === 'night' && <img className="landmark is-night" src={nightUrl(landmark.slug)} alt="" width={300} height={260} draggable={false} />}
               <span className="mark-name"><b>{landmark.short}</b>{landmark === library ? 'Islamabad' : landmark.name}</span>
@@ -66,6 +68,7 @@ export default function Skyline({ children }: { children: ReactNode }) {
               <span className="mark-card" aria-hidden="true">
                 <i />
                 <span lang="ur" dir="rtl">{landmark.urdu}</span>
+                <img src={symbolUrl(landmark.slug)} alt="" width={120} height={120} loading="lazy" />
                 <b>{landmark.name}</b>
                 <span><MapPin size={16} />{landmark.place}</span>
               </span>
@@ -73,10 +76,7 @@ export default function Skyline({ children }: { children: ReactNode }) {
           </li>
         ))}
       </ul>
-      <div className="skyline-river" aria-hidden="true">
-        <svg viewBox="0 0 2880 70" preserveAspectRatio="none"><path d={wave(18, 9) + wave(42, 8)} /></svg>
-        <svg className="skyline-boat" viewBox="0 0 100 70"><path d="M50 4V48H14Z" fill="#fff" /><path d="M54 14V48H84Z" fill="#f0614f" /><path d="M4 52H96L82 68H18Z" fill="#7b4322" /><path d="M8 56H92" stroke="#f7b21a" strokeWidth="3" /></svg>
-      </div>
+      <River near={near} />
       <SceneTimes label="See the skyline at another time of day" scene={scene} choose={choose} />
       {!reduced && (
         <button type="button" className="skyline-pause" onClick={() => setStill(!still)}>

@@ -37,7 +37,7 @@
 @keyframes bird { to { left: 108%; margin-top: -8vh; } }
 @keyframes flap { to { transform: scaleY(.45); } }
 .skyline-body { display: grid; justify-items: center; text-align: center; padding-top: clamp(6.2rem, 11.5vh, 10rem); }
-.skyline h1 { max-width: 8em; font-size: clamp(3.3rem, min(11.2vw, 17vh), 12.5rem); line-height: .82; }
+.skyline h1 { max-width: 8em; font-size: clamp(3.3rem, min(11.2vw, 14.8vh), 12.5rem); line-height: .82; }
 .skyline-body .hero-search { margin-top: clamp(1.1rem, 3vh, 2rem); }
 .skyline-marks { display: grid; grid-template-columns: repeat(3, 1fr) 1.9fr repeat(4, 1fr); width: min(100%, 205vh); margin-inline: auto; align-items: end; margin-top: auto; padding: .6rem 1.2vw 0; transform: translateX(calc(var(--lean) * -8px)); transition: transform 900ms var(--ease); }
 .skyline-marks li { position: relative; min-width: 0; margin-inline: -4%; }
@@ -55,12 +55,13 @@
 .mark-name b { font: 800 clamp(.95rem, .5rem + .68vw, 1.4rem)/1.05 var(--display); font-stretch: 84%; letter-spacing: -.015em; color: #fff; transition: color 200ms; }
 .skyline-marks a:is(:hover, :focus-visible) .mark-name b { color: var(--gold); }
 /* Its foot clears the landmark, which grows by an eighth as the card appears. */
-.mark-card { position: absolute; left: 50%; bottom: calc(100% + 18px); margin-bottom: 11%; display: grid; justify-items: center; --cloth: 16px; min-width: 210px; padding: 1.4rem 1.5rem 1rem; border-radius: 18px; background: #fff; color: var(--ink); filter: drop-shadow(0 18px 22px rgb(4 22 15 / .42)); text-align: center; white-space: nowrap; pointer-events: none; opacity: 0; translate: -50% 46px; scale: .5; rotate: -7deg; transform-origin: 50% 100%; transition: opacity 160ms, translate 620ms cubic-bezier(.3, 1.7, .5, 1), scale 620ms cubic-bezier(.3, 1.7, .5, 1), rotate 620ms cubic-bezier(.3, 1.7, .5, 1); }
+.mark-card { position: absolute; left: 50%; bottom: calc(100% + 12px); margin-bottom: 8%; display: grid; --symbol: 70px; grid-template-columns: var(--symbol) auto; column-gap: .9rem; justify-items: start; --cloth: 13px; padding: 1.2rem 1.4rem .7rem .9rem; border-radius: 18px; background: #fff; color: var(--ink); filter: drop-shadow(0 18px 22px rgb(4 22 15 / .42)); text-align: center; white-space: nowrap; pointer-events: none; opacity: 0; translate: -50% 46px; scale: .5; rotate: -7deg; transform-origin: 50% 100%; transition: opacity 160ms, translate 620ms cubic-bezier(.3, 1.7, .5, 1), scale 620ms cubic-bezier(.3, 1.7, .5, 1), rotate 620ms cubic-bezier(.3, 1.7, .5, 1); }
 /* The region's own cloth along the top. */
 .mark-card > i { position: absolute; inset: 0; border-radius: 18px; clip-path: inset(0 0 calc(100% - var(--cloth))); background: var(--pat) center top / 34px; }
-.mark-card > [lang] { margin-bottom: .35rem; font: 600 1.18rem/2 var(--urdu); color: var(--c); }
-.mark-card b { font: 800 1.72rem/1 var(--display); font-stretch: 84%; letter-spacing: -.025em; text-transform: uppercase; }
-.mark-card > span:last-child { display: inline-flex; align-items: center; gap: .3rem; margin-top: .5rem; font-size: .98rem; font-weight: 600; color: #47604f; }
+.mark-card > img { grid-area: 1 / 1 / span 3; align-self: center; width: var(--symbol); height: var(--symbol); }
+.mark-card > [lang] { grid-column: 2; font: 600 1.02rem/1.7 var(--urdu); color: var(--c); }
+.mark-card b { grid-column: 2; font: 800 1.55rem/1 var(--display); font-stretch: 84%; letter-spacing: -.025em; text-transform: uppercase; }
+.mark-card > span:last-child { grid-column: 2; display: inline-flex; align-items: center; gap: .3rem; margin-top: .3rem; font-size: .95rem; font-weight: 600; color: #47604f; }
 .mark-card svg { color: var(--c); }
 .mark-card::after { content: ''; position: absolute; top: calc(100% - 9px); left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 0 0 5px; background: #fff; rotate: 45deg; }
 .skyline-marks a:is(:hover, :focus-visible) .mark-card { opacity: 1; translate: -50% 0; scale: 1; rotate: 0deg; }
@@ -69,10 +70,11 @@
 .skyline-marks a:is(:hover, :focus-visible) .landmark { filter: drop-shadow(0 0 22px color-mix(in srgb, var(--s1) 70%, #ffe9b0)); }
 .skyline-marks:has(a:is(:hover, :focus-visible)) li:not(:hover, :focus-within) .landmark { filter: brightness(.72) saturate(.85); }
 /* The Library's drawing is empty above its roof, so its card comes down to meet it. */
-.skyline-marks li[data-library='true'] .mark-card { margin-bottom: -20%; }
+.skyline-marks li[data-library='true'] .mark-card { margin-bottom: -29%; }
 @media (max-height: 800px) {
-  .mark-card { --cloth: 10px; padding: 1.05rem 1.1rem .6rem; min-width: 170px; }
+  .mark-card { --cloth: 9px; --symbol: 46px; padding: .85rem 1.1rem .5rem .7rem; }
   .mark-card > [lang] { display: none; }
+  .mark-card > img { grid-row: 1 / span 2; }
   .mark-card b { font-size: 1.3rem; }
   .mark-card > span:last-child { margin-top: .25rem; font-size: .88rem; }
 }
@@ -82,14 +84,78 @@
 .skyline-marks li:is(:first-child, :last-child) a:is(:hover, :focus-visible) .mark-card { translate: 0 0; }
 .skyline-marks li:first-child .mark-card::after { left: 32%; }
 .skyline-marks li:last-child .mark-card::after { left: 68%; }
-.skyline-river { position: relative; z-index: 1; height: clamp(36px, 4vw, 64px); background: var(--river); transition: background-color 1600ms; }
-.skyline-river > svg:first-child { position: absolute; inset: 0; width: 200%; height: 100%; animation: river 16s linear infinite; }
-.skyline-river > svg:first-child path { fill: none; stroke: var(--wave); stroke-width: 3; opacity: .75; }
+.river { --water: clamp(128px, 16.5vh, 178px); --boat: calc(var(--water) * .8); position: relative; z-index: 1; height: var(--water); overflow: clip; background: var(--river); transition: background-color 1600ms; }
+.river-water, .river-water > * { position: absolute; inset: 0; }
+.river-water { pointer-events: none; }
+.river-water svg { width: 200%; height: 100%; animation: river 22s linear infinite; }
+.river-water svg + svg { animation-duration: 15s; }
+.river-water path { fill: color-mix(in srgb, var(--river) 82%, #021d2b); transition: fill 1600ms; }
+.river-water svg + svg path { fill: color-mix(in srgb, var(--river) 68%, #021d2b); }
+.river-water.is-front { inset: auto 0 0; height: 24px; }
+.river-water.is-front svg { height: 200px; animation-duration: 11s; }
+.river-water.is-front path { fill: color-mix(in srgb, var(--river) 52%, #021d2b); }
 @keyframes river { to { transform: translateX(-50%); } }
-.skyline-boat { position: absolute; bottom: 12%; left: 100%; width: clamp(48px, 6vw, 96px); animation: sail 44s linear -9s infinite; }
-@keyframes sail { to { left: -12%; } }
-.skyline-pause { position: absolute; z-index: 2; right: var(--gutter); bottom: .3rem; display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding-inline: 1rem; border-radius: 99px; background: rgb(6 35 26 / .82); color: #fff; font-size: .88rem; font-weight: 600; }
-.skyline > .scene-times { top: auto; right: auto; left: var(--gutter); bottom: .3rem; z-index: 2; padding: .15rem; }
+/* Sandstone steps lead down from the Library. */
+.river-ghat { inset: 0 0 auto !important; height: 24px; background: linear-gradient(#c9a36a, #c9a36a) 0 0 / 100% 8px no-repeat, linear-gradient(#ead5a8, #ead5a8) 45.500% 8px / 24% 5px no-repeat, linear-gradient(#d3b780, #d3b780) 45.400% 13px / 27% 5px no-repeat, linear-gradient(#b8965c, #b8965c) 45.300% 18px / 30% 5px no-repeat; }
+.skyline[data-scene='night'] .river-ghat { filter: brightness(.45) saturate(.7); }
+/* The sun or the moon, broken up by the water. */
+.river-glow { inset: 14px auto 0 calc(var(--shine, 50%) - 90px) !important; width: 180px; background: repeating-linear-gradient(#fff1bf 0 3px, transparent 3px 13px); mask: radial-gradient(closest-side, #000, transparent); opacity: .75; transition: left 1600ms var(--ease), opacity 1600ms; animation: glint 2.6s ease-in-out infinite alternate; }
+@keyframes glint { to { transform: scaleX(1.25) skewX(8deg); } }
+.skyline[data-scene='dawn'] { --shine: 27%; }
+.skyline[data-scene='day'] { --shine: 13%; }
+.skyline[data-scene='night'] { --shine: 82%; }
+.fleet { position: absolute; inset: 0; overflow: hidden; }
+.fleet > div { display: flex; width: max-content; height: 100%; animation: fleet 96s linear infinite; }
+.fleet:is(:hover, :focus-within, [data-paused='true']) > div { animation-play-state: paused; }
+/* Without motion there is one still fleet to swipe through. */
+[data-motion='reduced'] .fleet { overflow-x: auto; scrollbar-width: thin; }
+[data-motion='reduced'] .fleet ul[aria-hidden] { display: none; }
+@keyframes fleet { from { transform: translateX(-50%); } to { transform: none; } }
+.fleet ul { display: flex; flex: none; }
+.fleet li { width: max(12.5vw, 186px); }
+.fleet li:nth-child(even) { padding-top: 10px; }
+.fleet button { position: relative; display: grid; justify-items: center; width: 100%; padding-top: 4px; color: #fff; }
+.boat { position: relative; display: block; width: var(--boat); animation: bob 3.6s ease-in-out calc(var(--i) * -.7s) infinite alternate; transition: translate 500ms cubic-bezier(.3, 1.6, .5, 1), scale 500ms cubic-bezier(.3, 1.6, .5, 1); transform-origin: 50% 90%; }
+@keyframes bob { from { transform: translateY(-3px) rotate(-2.4deg); } to { transform: translateY(4px) rotate(2.4deg); } }
+.boat img { display: block; width: 50%; height: auto; margin: 0 auto -9%; filter: drop-shadow(0 3px 4px rgb(4 22 15 / .35)); }
+.boat svg { position: relative; display: block; width: 100%; height: auto; overflow: visible; }
+.boat-sash { fill: var(--c); }
+.boat-lamp { fill: #f7b21a; }
+.skyline[data-scene='night'] .boat-lamp { fill: #ffe49a; filter: drop-shadow(0 0 7px #ffcf5a) drop-shadow(0 0 16px #ffb52e); }
+.fleet button > span:last-child { position: relative; z-index: 1; margin-top: -3px; padding: .16rem .75rem .22rem; border-radius: 99px; background: rgb(6 35 26 / .84); font-size: .84rem; font-weight: 650; white-space: nowrap; transition: background-color 200ms, color 200ms; }
+.fleet button:is(:hover, :focus-visible) .boat, .fleet li[data-near='true'] .boat { translate: 0 -6px; scale: 1.14; }
+.fleet button:is(:hover, :focus-visible) > span:last-child, .fleet li[data-near='true'] button > span:last-child { background: var(--gold); color: var(--night); }
+
+/* ---- The story of a symbol ---- */
+.story-card { width: min(880px, calc(100vw - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); margin: auto; padding: 0; overflow: auto; border: 0; border-radius: 24px; background: #fff; color: var(--ink); }
+.story-card::backdrop { background: rgb(3 18 13 / .72); backdrop-filter: blur(5px); }
+.story-card > div { position: relative; display: grid; grid-template-columns: .86fr 1fr; }
+[data-motion='full'] .story-card { animation: story-in 720ms cubic-bezier(.3, 1.5, .5, 1) both; }
+[data-motion='full'] .story-card::backdrop { animation: scene-in 300ms both; }
+@keyframes story-in { from { opacity: 0; transform: translateY(35vh) scale(.35) rotate(-9deg); } 45% { opacity: 1; } }
+.story-picture { position: relative; display: grid; place-items: center; min-height: 420px; overflow: hidden; background: linear-gradient(var(--s1), var(--s2)); }
+.story-picture > i { position: absolute; inset: 0 0 auto; height: 30px; background: var(--pat) center / 46px; }
+.story-picture img { position: relative; width: 72%; height: auto; }
+[data-motion='full'] .story-picture img { animation: symbol-in 900ms cubic-bezier(.3, 1.6, .5, 1) both, bob 3.6s ease-in-out 900ms infinite alternate; }
+@keyframes symbol-in { from { opacity: 0; transform: scale(.3) rotate(-25deg); } }
+.story-picture svg { position: absolute; inset: auto 0 0; width: 100%; height: 92px; }
+.story-picture path { fill: #0f8f96; }
+.story-picture path + path { fill: #0b6f78; }
+.story-words { padding: clamp(1.5rem, 3vw, 2.6rem); }
+.story-words > p:first-child { padding-inline-end: 3rem; font-weight: 700; color: var(--green); }
+.story-words h2 { margin-top: .3rem; font-size: clamp(2.1rem, 1.4rem + 2vw, 3.3rem); line-height: .92; }
+.story-words > [lang] { width: fit-content; margin-block: .2rem .5rem; font: 600 1.65rem/1.9 var(--urdu); color: var(--soft); }
+.story-words > p:not(:first-child, [lang]) { margin-bottom: .8rem; font-size: 1.08rem; line-height: 1.5; }
+.story-words ul { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: 1.1rem 1.4rem; }
+.story-words li { padding: .28rem .85rem .34rem; border-radius: 99px; background: #e6efdf; font-size: .92rem; font-weight: 600; }
+.story-words > div { display: flex; align-items: center; gap: .5rem; }
+.story-words > div > button { display: grid; place-items: center; width: 46px; height: 46px; border: 1.5px solid #b9cbb0; border-radius: 50%; }
+.story-words > div > .button { margin-inline-end: auto; }
+.story-card button:hover { background: var(--gold); border-color: var(--gold); }
+.story-close { position: absolute; top: 1rem; right: 1rem; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #e6efdf; }
+@media (max-width: 700px) { .story-card > div { grid-template-columns: minmax(0, 1fr); } .story-picture { min-height: 230px; } .story-picture img { width: 46%; } .story-picture svg { height: 50px; } }
+.skyline-pause { position: absolute; z-index: 2; right: var(--gutter); top: calc(clamp(6.2rem, 13vh, 8.2rem) + 54px); display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding-inline: 1rem; border-radius: 99px; background: rgb(6 35 26 / .82); color: #fff; font-size: .88rem; font-weight: 600; }
+.skyline > .scene-times { top: clamp(6.2rem, 13vh, 8.2rem); right: var(--gutter); left: auto; bottom: auto; z-index: 2; padding: .15rem; }
 .skyline > .scene-times button { width: 42px; height: 42px; }
 /* Once the night drawing has faded in, the day one leaves. */
 .skyline-marks .landmark { visibility: visible; }
@@ -97,7 +163,7 @@
 .skyline-marks .is-night { position: absolute; inset: 0 0 auto; }
 [data-motion='full'] .skyline-marks .landmark.is-night { animation: scene-in 1600ms ease both; }
 .skyline-pause:hover { background: var(--night); }
-.skyline[data-still='true'] :is(.skyline-star, .skyline-cloud, .skyline-bird, .skyline-bird path, .skyline-boat, .skyline-river > svg) { animation-play-state: paused; }
+.skyline[data-still='true'] :is(.skyline-star, .skyline-cloud, .skyline-bird, .skyline-bird path, .river svg, .river-glow, .fleet > div, .boat) { animation-play-state: paused; }
 @media (max-width: 900px) {
   .skyline h1 { font-size: clamp(3.3rem, 16vw, 7.5rem); }
   .skyline-marks { width: auto; margin-inline: 0; grid-template-columns: repeat(3, 34vw) 56vw repeat(4, 34vw); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-snap-type: x proximity; padding-top: 2rem; }
@@ -105,8 +171,9 @@
   .mark-card { display: none; }
   .skyline-marks li, .skyline-marks li[data-library='true'] { margin-inline: 0; }
   .skyline-marks li { scroll-snap-align: center; }
-  .skyline-river { height: 60px; }
-  .skyline-pause, .skyline > .scene-times { bottom: 7px; }
+  .river { --water: 196px; --boat: 138px; }
+  .skyline-pause, .skyline > .scene-times { top: auto; bottom: 7px; }
+  .skyline > .scene-times { right: auto; left: var(--gutter); }
   .skyline[data-scene='day'] { --sun-x: 20%; --sun-y: 40%; --sun-s: .7; }
   .skyline-moon { left: 68%; bottom: 46%; }
   .skyline-cloud { left: 34%; top: 43%; }
@@ -116,7 +183,7 @@
   .skyline-hills.is-near { height: 25%; }
 }
 
-@media (max-width: 480px) { .skyline-pause { padding: 0; width: 46px; justify-content: center; } .skyline-pause span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 1500px) { .skyline-pause { padding: 0; width: 46px; justify-content: center; } .skyline-pause span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 
 /* ---- Journey ---- */
 .journey { background: var(--night); }

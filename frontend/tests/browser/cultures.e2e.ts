@@ -53,7 +53,7 @@ test.describe('with full motion', () => {
 
   test('the skyline can be paused', async ({ page }) => {
     await page.goto('/#/')
-    const river = () => page.locator('.skyline-river > svg').first().evaluate((node) => getComputedStyle(node).animationPlayState)
+    const river = () => page.locator('.river-water svg').first().evaluate((node) => getComputedStyle(node).animationPlayState)
     await expect.poll(river).toBe('running')
     await page.getByRole('button', { name: 'Pause animation' }).click()
     await expect.poll(river).toBe('paused')
