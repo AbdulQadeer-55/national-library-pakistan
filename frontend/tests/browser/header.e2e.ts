@@ -46,8 +46,8 @@ test('every landmark is named without pointing at it', async ({ page }) => {
   await page.goto('/#/')
   const marks = page.getByRole('list', { name: 'Landmarks of Pakistan' })
   for (const name of ['Mohenjo-daro', 'Ziarat Residency', 'Badshahi Mosque', 'National Library of Pakistan', 'Faisal Mosque', 'Bab-e-Khyber', 'Sharda Peeth', 'Baltit Fort'])
-    await expect(marks.getByText(name, { exact: true })).toBeVisible()
-  const crowded = await marks.locator('a').evaluateAll((links) => links.filter((link) => link.querySelector('span')!.scrollWidth > link.clientWidth + 1 || link.querySelector('span')!.scrollHeight > link.querySelector('span')!.clientHeight + 1).length)
+    await expect(marks.locator('.mark-name').getByText(name, { exact: true })).toBeVisible()
+  const crowded = await marks.locator('a').evaluateAll((links) => links.filter((link) => link.querySelector('.mark-name')!.scrollWidth > link.clientWidth + 1 || link.querySelector('.mark-name')!.scrollHeight > link.querySelector('.mark-name')!.clientHeight + 1).length)
   expect(crowded).toBe(0)
 })
 
@@ -67,4 +67,26 @@ test('a page that changes size above the reader does not call the menu back', as
   await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(1100)
   await page.waitForTimeout(700)
   expect(await top()).toBeLessThanOrEqual(0)
+})
+
+test('pointing at a landmark raises its name above it', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'Narrow and touch screens show the names below.')
+  await page.goto('/#/')
+  const marks = page.locator('.skyline-marks li')
+  await expect(marks).toHaveCount(8)
+  for (const index of [0, 3, 5, 7]) {
+    const mark = marks.nth(index)
+    await mark.locator('a').hover()
+    const card = mark.locator('.mark-card')
+    await expect(card).toHaveCSS('opacity', '1')
+    await page.waitForTimeout(750)
+    const [box, art] = [await card.boundingBox(), await mark.locator('.landmark').first().boundingBox()]
+    expect(box!.x).toBeGreaterThanOrEqual(0)
+    expect(box!.x + box!.width).toBeLessThanOrEqual(page.viewportSize()!.width)
+    // The Library's drawing begins lower in its frame than the others.
+    expect(box!.y + box!.height).toBeLessThanOrEqual(art!.y + (index === 3 ? art!.height * 0.32 : 24))
+    const search = await page.locator('.hero-search').boundingBox()
+    expect(box!.y).toBeGreaterThanOrEqual(search!.y + search!.height)
+  }
+  await expect(page.locator('.mark-card').nth(5)).toHaveCSS('opacity', '0')
 })

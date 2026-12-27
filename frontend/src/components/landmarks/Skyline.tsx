@@ -61,7 +61,9 @@ export default function Skyline({ children }: { children: ReactNode }) {
             <Link to={landmark.path}>
               <LandmarkArt slug={landmark.slug} />
               {scene === 'night' && <img className="landmark is-night" src={nightUrl(landmark.slug)} alt="" width={300} height={260} draggable={false} />}
-              <span><b>{landmark.short}</b>{landmark === library ? 'Islamabad' : landmark.name}</span>
+              <span className="mark-name"><b>{landmark.short}</b>{landmark === library ? 'Islamabad' : landmark.name}</span>
+              {/* The card that rises over a chosen landmark repeats its name, so it is only for the eye. */}
+              <span className="mark-card" aria-hidden="true"><b>{landmark.name}</b>{landmark.place}</span>
             </Link>
           </li>
         ))}
