@@ -162,7 +162,7 @@ test('native animation API failure leaves headings, services and institutional c
   })
   await page.goto('/#/')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-  await expect(page.locator('.doors .card').first()).toBeVisible()
+  await expect(page.locator('a.treasure').first()).toBeVisible()
   await page.goto('/#/digital-transformation')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(page.locator('main')).toContainText('Making knowledge easier to reach')
